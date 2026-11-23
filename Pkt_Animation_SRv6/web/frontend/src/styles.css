@@ -1,0 +1,245 @@
+/* Windows 7 (Aero) theme. Controls, windows and tabs come from 7.css (scoped to .win7);
+   this file adds the app layout, the desktop background and the network-specific parts. */
+:root {
+  --bg: #f0f0f0; --panel: #ffffff; --ink: #1e2b38; --muted: #5f6f7f; --line: #c0c9d3; --soft: #f5f8fb;
+  --brand: #1e395b; --accent: #2a6fb5; --amber: #e0a12c; --amber-soft: #fff4d8;
+  --srv6: #7a3fb8; --srv6-soft: #f2eafb; --ipv6: #2a6fb5; --ipv6-soft: #e3effa; --l2: #5b6b7a;
+  --ok: #1f8f4c; --observed: #2f7fd0; --inferred: #d4890f; --unknown: #8a96a3;
+  font-family: "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif; font-size: 13px; color: var(--ink);
+}
+* { box-sizing: border-box; }
+/* Windows 7-style desktop: deep blue with soft light blooms (pure CSS, no image). */
+body { margin: 0; min-height: 100dvh; color: var(--ink);
+  background: radial-gradient(ellipse 60% 50% at 78% 108%, #6fd3ff 0%, #2f9be3 30%, transparent 70%),
+              radial-gradient(ellipse 50% 40% at 12% -8%, #3b8fd8 0%, transparent 70%),
+              linear-gradient(165deg, #10457f 0%, #1c66ad 48%, #0d3b6e 100%) fixed; }
+.win7 { --w7-font: 12.5px "Segoe UI", "Noto Sans", "Helvetica Neue", Arial, sans-serif; font: var(--w7-font); }
+.win7 button { font: var(--w7-font); }
+.win7 button:has(svg) { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+label { display: flex; align-items: center; gap: 6px; }
+h1, h4, p { margin: 0; }
+.mono { font-family: Consolas, ui-monospace, "DejaVu Sans Mono", monospace; font-size: 11.5px; }
+
+.app { display: flex; flex-direction: column; height: 100dvh; }
+/* Explorer-style command bar across the top. */
+.topbar { display: flex; align-items: center; gap: 20px; padding: 7px 14px; flex-wrap: wrap; color: var(--brand);
+  background: linear-gradient(#fbfdff 0%, #eef5fc 48%, #dde9f6 52%, #e8f1fa 100%);
+  border-bottom: 1px solid #9fb9d3; box-shadow: inset 0 1px #fff, 0 1px 6px #0a2a5040; }
+.brand { display: flex; align-items: center; gap: 9px; }
+.brand svg { color: #2a6fb5; filter: drop-shadow(0 1px 0 #fff); }
+.brand h1 { font-size: 17px; font-weight: 600; white-space: nowrap; text-shadow: 0 1px 0 #fff; }
+.ping-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; flex: 1; }
+.ping-bar label { font-size: 12px; color: var(--brand); }
+.ping-bar select { max-width: 260px; }
+.ping-bar button[type="submit"] { min-width: 86px; font-weight: 600; }
+.job-status { font-size: 12px; color: #3c5a78; margin-left: auto; max-width: 420px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.job-status.bad { color: #b3261e; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.workspace { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 410px; gap: 14px; padding: 14px; }
+/* A panel = a Win7 window whose body fills the remaining height. */
+.panel-window { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.panel-window > .title-bar { flex: none; }
+.panel-window > .window-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; padding: 6px; }
+.canvas-column > .window-body { background: #eef3f8; }
+.topology { position: relative; flex: 1; min-height: 360px; background: #fbfdff; border: 1px solid #a9b9c9; border-radius: 2px; overflow: hidden;
+  box-shadow: inset 0 1px 3px #0b2b4f1f; }
+.canvas-tools { position: absolute; z-index: 5; top: 8px; left: 10px; right: 10px; display: flex; align-items: center; gap: 10px;
+  font-size: 11.5px; color: var(--muted); pointer-events: none; }
+.canvas-tools button { pointer-events: all; margin-left: auto; }
+.empty { position: absolute; inset: 45% 10% auto; text-align: center; color: var(--muted); z-index: 3; }
+
+/* Device = a round ring with the icon inside and its name in a pill on the ring's lower edge.
+   Geometry (used by Topology.tsx ICON_CENTER and PhysicalEdge.tsx): icon centre (50, 31), ring radius 40,
+   name pill from 27 to 49 px below the centre. Cables plug into the ring or the pill. */
+.device { position: relative; width: 100px; height: 104px; padding-top: 4px; }
+.icon-wrap { position: relative; width: 68px; height: 54px; margin: 0 auto; }
+.icon-wrap::before { content: ''; position: absolute; left: 50%; top: 50%; width: 80px; height: 80px; transform: translate(-50%, -50%);
+  box-sizing: border-box; border-radius: 50%; border: 1.5px solid #9db3c9;
+  /* Aero "glass button" look: bright top, soft blue bottom, thin inner highlight. */
+  background: radial-gradient(circle at 50% 22%, #ffffff 0%, #f7fbff 45%, #e4eef8 80%, #d3e2f1 100%);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -2px 6px #b9cfe499, 0 2px 5px #0b2b4f30;
+  transition: border-color .35s ease, box-shadow .35s ease, background .35s ease; }
+.icon-wrap .equipment-icon { position: relative; display: block; width: 60px; height: 45px; margin: 4px auto 0; }
+.device-name { position: absolute; left: 50%; top: 79px; transform: translateX(-50%); max-width: 132px; height: 22px; line-height: 20px;
+  padding: 0 7px; border-radius: 11px; background: #fff; border: 1px solid #b4c3d1; font-size: 14px; font-weight: 700;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .35s ease, border-color .35s ease; }
+.device.on-path .icon-wrap::before, .device.on-path .device-name { border-color: var(--accent); }
+.device.on-path .device-name { color: var(--accent); }
+.device.active .icon-wrap::before { border-color: #e39a12; background: #fff6dc; box-shadow: 0 0 0 3px #f2c35a88, 0 0 20px 4px #f2c35a77; }
+.device.active .device-name { border-color: #e39a12; color: #8a5a00; background: #fff6dc; }
+.react-flow__handle { opacity: 0; pointer-events: none; }
+.cable { stroke: #4f6275 !important; stroke-width: 2.6 !important; stroke-linecap: round; transition: stroke .35s ease, stroke-width .35s ease; }
+.cable.visited { stroke: var(--accent) !important; stroke-width: 4 !important; }
+.cable.active { stroke: #e39a12 !important; stroke-width: 6 !important; }
+.port-label rect { fill: #fff; stroke: #e39a12; stroke-width: 1.5; }
+.port-label text { font-size: 11px; font-weight: 600; fill: var(--ink); font-family: ui-monospace, monospace; }
+
+/* The packet: one element moved by requestAnimationFrame (see Topology.tsx). */
+.mover { position: absolute; left: 0; top: 0; z-index: 1000; will-change: transform; pointer-events: none; }
+/* The envelope rides ON the cable (centred on it), like a PDU in a packet simulator. */
+.win7 .packet-envelope { position: absolute; left: -17px; top: -12px; width: 34px; height: 24px; padding: 0; pointer-events: all;
+  display: grid; place-items: center; background: #ffd965; border: 2px solid #b47d14; border-radius: 5px; color: #5d430c;
+  box-shadow: 0 3px 10px #18395066; transition: background .3s ease, border-color .3s ease, color .3s ease; }
+.win7 .packet-envelope.reply { background: #9fe3b4; border-color: #2a7a46; color: #17462a; }
+.win7 .packet-envelope.encap { background: #d7c2f5; border-color: #6b35a8; color: #3f1d6b; }
+.win7 .packet-envelope:hover { background: #ffe58f !important; }
+.packet-envelope span { position: absolute; left: 50%; top: -19px; transform: translateX(-50%); border-radius: 8px; background: var(--brand);
+  color: #fff; padding: 1px 6px; font-size: 10px; white-space: nowrap; }
+
+.playback { display: flex; align-items: center; gap: 6px; padding: 5px 8px; flex-wrap: wrap;
+  background: linear-gradient(#fdfeff, #e9f1f9 50%, #dce8f4 51%, #e6eff8); border: 1px solid #a9b9c9; border-radius: 2px; }
+.win7 .playback button { min-width: 34px; height: 28px; padding: 0 8px; }
+.win7 .playback .play { min-width: 52px; }
+.speed { font-size: 11.5px; color: var(--muted); }
+.speed input { width: 120px; }
+.step-count { font-size: 12px; font-weight: 600; }
+
+.sidebar > .window-body { padding: 0; gap: 0; background: #fff; overflow: hidden; }
+.picker { padding: 8px 10px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; background: #f3f7fb; }
+/* Ping tabs use 7.css tab styling; a small coloured dot shows whether the reply was captured. */
+.win7 menu.pings { flex-wrap: wrap; margin: 0; }
+.win7 .ping-tab { padding: 3px 10px; }
+.ping-tab::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; background: #8a96a3; vertical-align: 1px; }
+.ping-tab.replied::before { background: var(--ok); }
+.ping-tab.no_reply_captured::before, .ping-tab.request_not_captured::before { background: #d9534f; }
+.direction { display: flex; }
+.direction button { flex: 1; border-radius: 0; font-size: 12px; }
+.direction button:first-child { border-radius: 6px 0 0 6px; }
+.direction button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+.direction button[aria-pressed="true"] { background: var(--ipv6-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.journey-summary { font-size: 12px; color: var(--muted); }
+.journey-summary .replied { color: var(--ok); font-weight: 600; }
+.journey-summary .no_reply_captured, .journey-summary .request_not_captured { color: #c0392b; font-weight: 600; }
+.warnings { font-size: 11px; background: var(--amber-soft); border: 1px solid #ecd39a; border-radius: 6px; }
+.warnings summary { padding: 6px 8px; cursor: pointer; display: flex; align-items: center; gap: 5px; }
+.warnings ul { margin: 0; padding: 0 12px 8px 26px; }
+
+.event-list { flex: 1; min-height: 120px; overflow: auto; }
+.win7 .event-list table { width: 100%; border: 0; border-collapse: collapse; font-size: 12px; table-layout: auto; }
+/* Explorer "details view" header and rows. */
+.win7 .event-list th { position: sticky; top: 0; text-align: left; font-weight: 400; font-size: 12px; color: #1e395b; padding: 5px 8px;
+  background: linear-gradient(#fff, #f3f6f9 50%, #e8eef4); border-bottom: 1px solid #d5dde5; border-right: 1px solid #e3e9ef; z-index: 1; }
+.win7 .event-list td { padding: 4px 8px; border-bottom: 1px solid #f0f3f6; cursor: pointer; }
+.win7 .event-list tr:hover td { background: linear-gradient(#f5faff, #e5f3fd); }
+/* Selected row: Windows 7 blue selection. */
+.win7 .event-list tr.current td { background: linear-gradient(#dcebfc, #c1dcfc); border-bottom-color: #84acdd; }
+.win7 .row-button { border: 0; background: transparent !important; padding: 0; font-weight: 600; }
+.event-kind { font-size: 11px; padding: 2px 6px; border-radius: 4px; }
+.event-kind.srv6 { background: var(--srv6-soft); color: var(--srv6); font-weight: 600; }
+.event-kind.ipv6 { background: var(--ipv6-soft); color: var(--ipv6); }
+.event-kind.l2 { background: #eef1f4; color: var(--l2); }
+.event-kind.endpoint { background: #e7f6ee; color: #18794a; }
+.event-kind.gap { background: #f3f3f3; color: #777; }
+
+.empty-panel { padding: 24px; color: var(--muted); text-align: center; }
+
+@media (max-width: 1100px) { .workspace { grid-template-columns: minmax(0, 1fr) 340px; } }
+@media (max-width: 760px) {
+  .app { height: auto; }
+  .topbar { padding: 10px 16px; }
+  .job-status { margin-left: 0; white-space: normal; }
+  .workspace { display: flex; flex-direction: column; padding: 8px 16px; }
+  .topology { height: 420px; flex: none; }
+  .sidebar { max-height: none; }
+  .event-list { max-height: 420px; }
+  .ping-bar select { max-width: 150px; }
+}
+@media (prefers-reduced-motion: reduce) { .spin { animation: none; } .cable, .icon-wrap::before { transition: none; } }
+
+/* Cable ports */
+.port-dot { fill: #fff; stroke: #4f6275; stroke-width: 2; transition: stroke .35s ease, fill .35s ease; }
+.port-dot.visited { stroke: var(--accent); fill: var(--accent); }
+.port-dot.active { stroke: #e39a12; fill: #e39a12; }
+
+/* Event list: one flow per ping */
+.event-list tr.reply-start td { border-top: 2px solid var(--line); }
+.packet-tag.request { color: var(--accent); }
+.packet-tag.reply { color: #18794a; }
+.sidebar-hint { margin: 0; padding: 7px 10px; font-size: 11px; color: var(--muted); border-top: 1px solid var(--line); background: var(--soft); }
+
+/* PDU Information window (Packet Tracer style) */
+.pdu { width: min(760px, 94vw); max-height: 92dvh; padding: 0; border: 0; background: transparent; color: var(--ink); overflow: visible; }
+.pdu[open] { display: flex; flex-direction: column; }
+.pdu::backdrop { background: #0d233940; }
+.pdu-window { display: flex; flex-direction: column; min-height: 0; max-height: 92dvh; box-shadow: 0 18px 60px #04182f80 !important; }
+.pdu-window-body { display: flex; flex-direction: column; min-height: 0; padding: 8px 8px 0; }
+.win7 menu.pdu-tabs { flex: none; }
+.pdu-body { overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: #fff; border: 1px solid #898c95; margin-bottom: 8px; position: relative; z-index: 2; }
+.pdu-info { background: #fff; border: 1px solid #b9c5d0; padding: 6px 8px; font-size: 12.5px; line-height: 1.5; }
+.osi { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.osi-col h3 { margin: 0 0 3px; font-size: 12.5px; }
+.osi-arrow { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); color: #b9c5d0; }
+.win7 .osi-cell { display: block; width: 100%; text-align: left; border-radius: 0; margin-bottom: 2px; padding: 4px 6px; font-size: 11.5px;
+  line-height: 1.35; background: #e9edf1; border: 1px solid #b9c5d0; min-height: 22px; overflow-wrap: anywhere; justify-content: flex-start; }
+.win7 .osi-cell.unused { color: #a7b2bc; }
+.win7 .osi-cell:disabled { opacity: 1; cursor: default; }
+.win7 .osi-cell.selected { background: #fff6b8; border-color: #c9ad2c; }
+.osi-story { margin: 0; background: #fff; border: 1px solid #b9c5d0; min-height: 110px; padding: 10px 10px 10px 30px; font-size: 13px; line-height: 1.6; }
+.osi-nav { display: flex; justify-content: flex-end; gap: 6px; }
+.win7 .osi-nav button { min-width: 130px; }
+.pdu-formats h4 { font-size: 12px; font-weight: 500; margin: 0 0 6px; }
+.changed-key { color: #a15c00; }
+.pdu-section { background: #fff; border: 1px solid #c9d3dc; padding: 8px 10px; margin-bottom: 8px; }
+.pdu-section-title { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 2px; }
+.pdu-section-title span { color: var(--muted); }
+.ruler { display: grid; font-size: 10px; color: var(--muted); height: 14px; }
+.field-row { display: grid; }
+.field { border: 2px solid #1d2a36; margin: -1px; padding: 6px 4px; text-align: center; font-size: 11px; font-family: ui-monospace, monospace;
+  overflow-wrap: anywhere; background: #fff; }
+.field.tall { padding: 14px 4px; }
+.field.novalue { color: #8796a5; }
+.field.active { background: #f2eafb; color: var(--srv6); font-weight: 700; }
+.field.changed { background: #fff1c2; font-weight: 700; }
+.pdu-note { margin: 6px 0 0; font-size: 11.5px; color: var(--srv6); }
+@media (max-width: 760px) { .osi { grid-template-columns: 1fr; gap: 10px; } .osi-arrow { display: none; } .field { font-size: 9.5px; } }
+.visit-tag { margin-left: 6px; font-size: 10px; padding: 1px 5px; border-radius: 8px; background: #eef1f4; color: var(--muted); white-space: nowrap; }
+
+/* Cable filling in behind the travelling packet. */
+.cable.active.filling { stroke: #9aa9b7 !important; stroke-width: 3 !important; stroke-dasharray: 6 6; }
+.cable-fill { fill: none; stroke: #e39a12; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: cable-fill linear forwards; pointer-events: none; }
+@keyframes cable-fill { to { stroke-dashoffset: 0; } }
+
+/* Action badge above the active device: appears when the packet arrives. */
+.action-badge { position: absolute; left: 50%; top: 106px; transform: translateX(-50%); opacity: 0; white-space: nowrap;
+  padding: 2px 8px; border-radius: 10px; background: #183950; color: #fff; font-size: 11px; font-weight: 700;
+  box-shadow: 0 2px 8px #18395055; animation: badge-fade .3s linear forwards; pointer-events: none; z-index: 2; }
+@keyframes badge-fade { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cable-fill { animation: none; stroke-dashoffset: 0; } .action-badge { animation: none; opacity: 1; transform: translateX(-50%); } }
+
+/* SRv6 header strip under the map: DA + (segment list; SL), as in RFC 8986 illustrations. */
+.segment-strip { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; background: var(--panel);
+  border: 1px solid var(--line); border-radius: 8px; font-size: 12px; }
+.strip-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.segment-strip .op { padding: 2px 9px; border-radius: 6px; font-weight: 800; letter-spacing: .04em; color: #fff; background: #5d7286; }
+.segment-strip .op small { font-weight: 600; letter-spacing: 0; opacity: .85; }
+.segment-strip .op.push { background: #6b35a8; } .segment-strip .op.next { background: #b7791f; }
+.segment-strip .op.pop { background: #2a7a46; } .segment-strip .op.continue { background: #1f6db3; }
+.strip-field { color: var(--muted); } .strip-field b { font-size: 13px; color: var(--ink); }
+.chips { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; flex-wrap: wrap; }
+.chip { display: flex; align-items: center; gap: 6px; padding: 3px 8px 3px 4px; border: 1.5px solid var(--line); border-radius: 14px;
+  background: #fff; transition: background .3s ease, border-color .3s ease, opacity .3s ease; }
+.chip .n { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #dfe7ee; font-size: 10px; font-weight: 800; }
+.chip .owner { font-weight: 700; } .chip .sid { color: var(--muted); font-size: 11px; }
+.chip.done { opacity: .6; } .chip.done .n { background: #2a7a46; color: #fff; }
+.chip.active { border-color: #e39a12; background: #fff6dc; box-shadow: 0 0 0 2px #f2c35a66; }
+.chip.active .n { background: #e39a12; color: #fff; }
+.segment-strip .meaning { margin: 0; color: var(--ink); line-height: 1.4; }
+
+/* Numbered SRv6 waypoint on a device (top-left of its ring). */
+.waypoint { position: absolute; left: 4px; top: -6px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: #fff; border: 2px solid #b7791f; color: #8a5a00; font-size: 12px; font-weight: 800; z-index: 2;
+  transition: background .3s ease, color .3s ease, border-color .3s ease; }
+.waypoint.active { background: #e39a12; border-color: #e39a12; color: #fff; }
+.waypoint.done { background: #2a7a46; border-color: #2a7a46; color: #fff; }
+
+/* 7.css gives every button a 75px minimum width and an Aero face; these buttons are not dialog buttons. */
+.win7 .packet-envelope { min-width: 0; }
+.win7 .row-button { min-width: 0; border: 0; box-shadow: none; background: none !important; padding: 0; justify-content: flex-start;
+  text-align: left; color: inherit; font-weight: 600; }
+.win7 .row-button:focus { outline: none; }
+.win7 .react-flow__controls { box-shadow: 0 1px 4px #0b2b4f40; border-radius: 3px; }
+.win7 .react-flow__controls-button { min-width: 0; width: 28px; height: 26px; padding: 0; border-radius: 0; }
+.win7 .react-flow__controls-button svg { max-width: 11px; max-height: 11px; }

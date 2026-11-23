@@ -1,0 +1,502 @@
+name: srv6-lab
+
+topology:
+  defaults:
+    binds:
+      - ../deployment/tools/install-tshark.sh:/opt/lab-tools/install-tshark.sh:ro
+    sysctls:
+      net.ipv6.conf.all.forwarding: "1"
+
+  nodes:
+
+    # =========================
+    # Ingress
+    # =========================
+    edge1:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/SRv6/edge1.conf:/etc/frr/frr.conf
+        - ../configs/SRv6/daemons:/etc/frr/daemons
+        - ../deployment/srv6_bash/edge1.sh:/bash/srv6_bash/edge1.sh
+      exec:
+        - /usr/lib/frr/frrinit.sh start
+        - bash /bash/srv6_bash/edge1.sh
+        - sh /opt/lab-tools/install-tshark.sh
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    # =========================
+    # egress
+    # =========================
+    edge4:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/SRv6/edge4.conf:/etc/frr/frr.conf
+        - ../configs/SRv6/daemons:/etc/frr/daemons
+        - ../deployment/srv6_bash/edge4.sh:/bash/srv6_bash/edge4.sh
+      exec:
+        - /usr/lib/frr/frrinit.sh start
+        - bash /bash/srv6_bash/edge4.sh
+        - sh /opt/lab-tools/install-tshark.sh
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    # =========================
+    # Spine Routers
+    # =========================
+    R2:
+      kind: linux
+      image: frr-usid:10.6.0
+      cpu: 0.5
+      memory: 256Mi
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/SRv6/R2.conf:/etc/frr/frr.conf
+        - ../configs/SRv6/daemons:/etc/frr/daemons
+        - ../deployment/srv6_bash/R2.sh:/bash/srv6_bash/R2.sh
+      exec:
+        - /usr/lib/frr/frrinit.sh start
+        - bash /bash/srv6_bash/R2.sh
+        - sh /opt/lab-tools/install-tshark.sh
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    R3:
+      kind: linux
+      image: frr-usid:10.6.0
+      cpu: 0.5
+      memory: 256Mi
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/SRv6/R3.conf:/etc/frr/frr.conf
+        - ../configs/SRv6/daemons:/etc/frr/daemons
+        - ../deployment/srv6_bash/R3.sh:/bash/srv6_bash/R3.sh
+      exec:
+        - /usr/lib/frr/frrinit.sh start
+        - bash /bash/srv6_bash/R3.sh
+        - sh /opt/lab-tools/install-tshark.sh
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    R7:
+      kind: linux
+      image: frr-usid:10.6.0
+      cpu: 0.5
+      memory: 256Mi
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/SRv6/R7.conf:/etc/frr/frr.conf
+        - ../configs/SRv6/daemons:/etc/frr/daemons
+        - ../deployment/srv6_bash/R7.sh:/bash/srv6_bash/R7.sh
+      exec:
+        - /usr/lib/frr/frrinit.sh start
+        - bash /bash/srv6_bash/R7.sh
+        - sh /opt/lab-tools/install-tshark.sh
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    # =========================
+    # Leaf Routers
+    # =========================
+    R1:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/SRv6/R1.conf:/etc/frr/frr.conf
+        - ../configs/SRv6/daemons:/etc/frr/daemons
+        - ../deployment/srv6_bash/R1.sh:/bash/srv6_bash/R1.sh
+      exec:
+        - /usr/lib/frr/frrinit.sh start
+        - bash /bash/srv6_bash/R1.sh
+        - sh /opt/lab-tools/install-tshark.sh
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    R4:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/SRv6/R4.conf:/etc/frr/frr.conf
+        - ../configs/SRv6/daemons:/etc/frr/daemons
+        - ../deployment/srv6_bash/R4.sh:/bash/srv6_bash/R4.sh
+      exec:
+        - /usr/lib/frr/frrinit.sh start
+        - bash /bash/srv6_bash/R4.sh
+        - sh /opt/lab-tools/install-tshark.sh
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    R5:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/SRv6/R5.conf:/etc/frr/frr.conf
+        - ../configs/SRv6/daemons:/etc/frr/daemons
+        - ../deployment/srv6_bash/R5.sh:/bash/srv6_bash/R5.sh
+      exec:
+        - /usr/lib/frr/frrinit.sh start
+        - bash /bash/srv6_bash/R5.sh
+        - sh /opt/lab-tools/install-tshark.sh
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    R6:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/SRv6/R6.conf:/etc/frr/frr.conf
+        - ../configs/SRv6/daemons:/etc/frr/daemons
+        - ../deployment/srv6_bash/R6.sh:/bash/srv6_bash/R6.sh
+      exec:
+        - /usr/lib/frr/frrinit.sh start
+        - bash /bash/srv6_bash/R6.sh
+        - sh /opt/lab-tools/install-tshark.sh
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    R8:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/SRv6/R8.conf:/etc/frr/frr.conf
+        - ../configs/SRv6/daemons:/etc/frr/daemons
+        - ../deployment/srv6_bash/R8.sh:/bash/srv6_bash/R8.sh
+      exec:
+        - /usr/lib/frr/frrinit.sh start
+        - bash /bash/srv6_bash/R8.sh
+        - sh /opt/lab-tools/install-tshark.sh
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    R9:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/SRv6/R9.conf:/etc/frr/frr.conf
+        - ../configs/SRv6/daemons:/etc/frr/daemons
+        - ../deployment/srv6_bash/R9.sh:/bash/srv6_bash/R9.sh
+      exec:
+        - /usr/lib/frr/frrinit.sh start
+        - bash /bash/srv6_bash/R9.sh
+        - sh /opt/lab-tools/install-tshark.sh
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    # =========================
+    # Service Function Chain
+    # =========================
+
+    firewall:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/SRv6/firewall.conf:/etc/frr/frr.conf
+        - ../configs/SRv6/daemons:/etc/frr/daemons
+        - ../deployment/srv6_bash/FW1.sh:/bash/srv6_bash/FW1.sh
+
+      exec:
+        - /usr/lib/frr/frrinit.sh start
+        - bash /bash/srv6_bash/FW1.sh
+        - ip link set eth1 up
+        - ip link set eth2 up
+        - ip link set eth3 up
+        - sh /opt/lab-tools/install-tshark.sh
+
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    ids1:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/SRv6/ids1.conf:/etc/frr/frr.conf
+        - ../configs/SRv6/daemons:/etc/frr/daemons
+        - ../deployment/srv6_bash/ids1.sh:/bash/srv6_bash/ids1.sh
+
+      exec:
+        - /usr/lib/frr/frrinit.sh start
+        - bash /bash/srv6_bash/ids1.sh
+        - ip link set eth1 up
+        - ip link set eth2 up
+        - ip link set eth3 up
+        - sh /opt/lab-tools/install-tshark.sh
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    # =========================
+    # End Hosts
+    # =========================
+    client1:
+      kind: linux
+      image: nicolaka/netshoot
+      exec:
+        - ip link set eth1 up
+        - ip -6 addr add fc00:1000:1101::10/64 dev eth1
+        - ip -6 route replace default via fc00:1000:1101::1 dev eth1
+        - sh /opt/lab-tools/install-tshark.sh
+
+    client2:
+      kind: linux
+      image: nicolaka/netshoot
+      exec:
+        - ip link set eth1 up
+        - ip -6 addr add fc00:1000:1101::20/64 dev eth1
+        - ip -6 route replace default via fc00:1000:1101::1 dev eth1
+        - sh /opt/lab-tools/install-tshark.sh
+
+    client3:
+      kind: linux
+      image: nicolaka/netshoot
+      exec:
+        - ip link set eth1 up
+        - ip -6 addr add fc00:1000:1101::30/64 dev eth1
+        - ip -6 route replace default via fc00:1000:1101::1 dev eth1
+        - sh /opt/lab-tools/install-tshark.sh
+
+    webserver:
+      kind: linux
+      image: nicolaka/netshoot
+      exec:
+        - ip link set eth1 up
+        - ip -6 addr add fc00:1000:1213::10/64 dev eth1
+        - ip -6 route replace default via fc00:1000:1213::1 dev eth1
+        - sh /opt/lab-tools/install-tshark.sh
+
+    backup-server:
+      kind: linux
+      image: nicolaka/netshoot
+      exec:
+        - ip link set eth1 up
+        - ip -6 addr add fc00:1000:1213::20/64 dev eth1
+        - ip -6 route replace default via fc00:1000:1213::1 dev eth1
+        - sh /opt/lab-tools/install-tshark.sh
+
+    cloudserver:
+      kind: linux
+      image: nicolaka/netshoot
+      exec:
+        - ip link set eth1 up
+        - ip -6 addr add fc00:1000:1213::30/64 dev eth1
+        - ip -6 route replace default via fc00:1000:1213::1 dev eth1
+        - sh /opt/lab-tools/install-tshark.sh
+
+    #==========================
+    #Customer Edge Routers
+    #==========================
+    ce1:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/SRv6/ce1.conf:/etc/frr/frr.conf
+        - ../configs/SRv6/daemons:/etc/frr/daemons
+      exec:
+        - /usr/lib/frr/frrinit.sh start
+        - sh /opt/lab-tools/install-tshark.sh
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    ce2:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/SRv6/ce2.conf:/etc/frr/frr.conf
+        - ../configs/SRv6/daemons:/etc/frr/daemons
+      exec:
+        - /usr/lib/frr/frrinit.sh start
+        - sh /opt/lab-tools/install-tshark.sh
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    # =========================
+    # Switch (L2 bridge)
+    # =========================
+    sw1:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - ip link add name br0 type bridge
+        - ip link set eth1 master br0
+        - ip link set eth2 master br0
+        - ip link set eth3 master br0
+        - ip link set eth4 master br0
+        - ip link set br0 up
+        - ip link set eth1 up
+        - ip link set eth2 up
+        - ip link set eth3 up
+        - ip link set eth4 up
+        - sh /opt/lab-tools/install-tshark.sh
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    sw2:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - ip link add name br0 type bridge
+        - ip link set eth1 master br0
+        - ip link set eth2 master br0
+        - ip link set eth3 master br0
+        - ip link set eth4 master br0
+        - ip link set br0 up
+        - ip link set eth1 up
+        - ip link set eth2 up
+        - ip link set eth3 up
+        - ip link set eth4 up
+        - sh /opt/lab-tools/install-tshark.sh
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+  # =========================
+  # Links
+  # =========================
+  links:
+
+    # Clients → Switch1
+    - endpoints: [ "client1:eth1", "sw1:eth1" ]
+    - endpoints: [ "client2:eth1", "sw1:eth2" ]
+    - endpoints: [ "client3:eth1", "sw1:eth3" ]
+
+    # Switch1 → ce1
+    - endpoints: [ "sw1:eth4", "ce1:eth1" ]
+
+    # ce1 → sw2
+    - endpoints: [ "ce1:eth2", "edge1:eth1" ]
+
+    # Ingress → ids1
+    - endpoints: [ "edge1:eth2", "ids1:eth1" ]
+
+    # ids1 → R1 and R4
+    - endpoints: [ "ids1:eth2", "R1:eth1" ]
+    - endpoints: [ "ids1:eth3", "R4:eth1" ]
+
+    # Leaf → Spine (Clos Fabric)
+    - endpoints: [ "R1:eth2", "R2:eth1" ]
+    - endpoints: [ "R1:eth3", "R3:eth1" ]
+    - endpoints: [ "R1:eth4", "R7:eth1" ]
+
+    - endpoints: [ "R4:eth2", "R2:eth2" ]
+    - endpoints: [ "R4:eth3", "R3:eth2" ]
+    - endpoints: [ "R4:eth4", "R7:eth2" ]
+
+    - endpoints: [ "R5:eth1", "R2:eth3" ]
+    - endpoints: [ "R5:eth2", "R3:eth3" ]
+    - endpoints: [ "R5:eth3", "R7:eth3" ]
+
+    - endpoints: [ "R6:eth1", "R2:eth4" ]
+    - endpoints: [ "R6:eth2", "R3:eth4" ]
+    - endpoints: [ "R6:eth3", "R7:eth4" ]
+
+    - endpoints: [ "R8:eth1", "R2:eth5" ]
+    - endpoints: [ "R8:eth2", "R3:eth5" ]
+    - endpoints: [ "R8:eth3", "R7:eth5" ]
+
+    - endpoints: [ "R9:eth1", "R2:eth6" ]
+    - endpoints: [ "R9:eth2", "R3:eth6" ]
+    - endpoints: [ "R9:eth3", "R7:eth6" ]
+
+    # Exit Path: R6/R8 → Firewall
+    - endpoints: [ "R6:eth4", "firewall:eth1" ]
+    - endpoints: [ "R8:eth4", "firewall:eth2" ]
+
+    # Firewall → edge4
+    - endpoints: [ "firewall:eth3", "edge4:eth1" ]
+
+    # edge4 → sw2
+    - endpoints: [ "edge4:eth2", "ce2:eth2" ]
+    - endpoints: [ "ce2:eth1", "sw2:eth1" ]
+
+    # sw2 → webserver and backup_server
+    - endpoints: [ "sw2:eth2", "webserver:eth1" ]
+    - endpoints: [ "sw2:eth3", "backup-server:eth1" ]
+
+    # sw2 → cloudserver
+    - endpoints: [ "sw2:eth4", "cloudserver:eth1" ]

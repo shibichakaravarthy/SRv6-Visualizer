@@ -1,0 +1,1179 @@
+{
+  "phase": 3,
+  "created_at": "2026-11-15T19:18:56.382303+00:00",
+  "session_id": "3b500dc4ac2d",
+  "phase1": "/home/shibi/Networking/Pkt_Animation_SRv6/data/sessions/live-a0c51aee6b66/phase2/phase1",
+  "phase2": "/home/shibi/Networking/Pkt_Animation_SRv6/data/sessions/live-a0c51aee6b66/phase2",
+  "observations": 286,
+  "matched_probe_groups": 8,
+  "candidate_link_crossings": 96,
+  "candidate_node_brackets": 88,
+  "status": "parsed_candidates_only",
+  "issues": [],
+  "captures": [
+    {
+      "node": "R1",
+      "interface": "eth1",
+      "file": "captures/srv6cap-3b500dc4ac2d-0.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 12,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 12,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "f2bd06b87987ae6cf2f4305ed2e2e9e86891a86795fa78848aec1bccc44c90ca"
+    },
+    {
+      "node": "R1",
+      "interface": "eth2",
+      "file": "captures/srv6cap-3b500dc4ac2d-1.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R1",
+      "interface": "eth3",
+      "file": "captures/srv6cap-3b500dc4ac2d-2.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R1",
+      "interface": "eth4",
+      "file": "captures/srv6cap-3b500dc4ac2d-3.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 12,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 12,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "87f675a52a6dc5ff55197282d62f879acaf0c1a98bd32079523e06222c985cf9"
+    },
+    {
+      "node": "R2",
+      "interface": "eth1",
+      "file": "captures/srv6cap-3b500dc4ac2d-4.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R2",
+      "interface": "eth2",
+      "file": "captures/srv6cap-3b500dc4ac2d-5.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R2",
+      "interface": "eth3",
+      "file": "captures/srv6cap-3b500dc4ac2d-6.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R2",
+      "interface": "eth4",
+      "file": "captures/srv6cap-3b500dc4ac2d-7.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R2",
+      "interface": "eth5",
+      "file": "captures/srv6cap-3b500dc4ac2d-8.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R2",
+      "interface": "eth6",
+      "file": "captures/srv6cap-3b500dc4ac2d-9.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R3",
+      "interface": "eth1",
+      "file": "captures/srv6cap-3b500dc4ac2d-10.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R3",
+      "interface": "eth2",
+      "file": "captures/srv6cap-3b500dc4ac2d-11.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R3",
+      "interface": "eth3",
+      "file": "captures/srv6cap-3b500dc4ac2d-12.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R3",
+      "interface": "eth4",
+      "file": "captures/srv6cap-3b500dc4ac2d-13.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R3",
+      "interface": "eth5",
+      "file": "captures/srv6cap-3b500dc4ac2d-14.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R3",
+      "interface": "eth6",
+      "file": "captures/srv6cap-3b500dc4ac2d-15.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R4",
+      "interface": "eth1",
+      "file": "captures/srv6cap-3b500dc4ac2d-16.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R4",
+      "interface": "eth2",
+      "file": "captures/srv6cap-3b500dc4ac2d-17.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R4",
+      "interface": "eth3",
+      "file": "captures/srv6cap-3b500dc4ac2d-18.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R4",
+      "interface": "eth4",
+      "file": "captures/srv6cap-3b500dc4ac2d-19.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R5",
+      "interface": "eth1",
+      "file": "captures/srv6cap-3b500dc4ac2d-20.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R5",
+      "interface": "eth2",
+      "file": "captures/srv6cap-3b500dc4ac2d-21.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R5",
+      "interface": "eth3",
+      "file": "captures/srv6cap-3b500dc4ac2d-22.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R6",
+      "interface": "eth1",
+      "file": "captures/srv6cap-3b500dc4ac2d-23.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R6",
+      "interface": "eth2",
+      "file": "captures/srv6cap-3b500dc4ac2d-24.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R6",
+      "interface": "eth3",
+      "file": "captures/srv6cap-3b500dc4ac2d-25.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R6",
+      "interface": "eth4",
+      "file": "captures/srv6cap-3b500dc4ac2d-26.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R7",
+      "interface": "eth1",
+      "file": "captures/srv6cap-3b500dc4ac2d-27.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 12,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 12,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "1f8974bcec433c9ef5e06e6bca52ea2f2d683f1c7a81f63785ce0d090109d46d"
+    },
+    {
+      "node": "R7",
+      "interface": "eth2",
+      "file": "captures/srv6cap-3b500dc4ac2d-28.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R7",
+      "interface": "eth3",
+      "file": "captures/srv6cap-3b500dc4ac2d-29.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R7",
+      "interface": "eth4",
+      "file": "captures/srv6cap-3b500dc4ac2d-30.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R7",
+      "interface": "eth5",
+      "file": "captures/srv6cap-3b500dc4ac2d-31.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 12,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 12,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "94da14e0626c45ef80b1467ef85622299aa9171e68513d58dcd23bb42093e274"
+    },
+    {
+      "node": "R7",
+      "interface": "eth6",
+      "file": "captures/srv6cap-3b500dc4ac2d-32.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R8",
+      "interface": "eth1",
+      "file": "captures/srv6cap-3b500dc4ac2d-33.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R8",
+      "interface": "eth2",
+      "file": "captures/srv6cap-3b500dc4ac2d-34.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R8",
+      "interface": "eth3",
+      "file": "captures/srv6cap-3b500dc4ac2d-35.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 10,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 10,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "6d56563b56da40c34856fb68518bacd803a32f2efd1a2f2dc3b7061007d2eb25"
+    },
+    {
+      "node": "R8",
+      "interface": "eth4",
+      "file": "captures/srv6cap-3b500dc4ac2d-36.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 12,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 12,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "91be4734b6a16b7f449d302c5d6cafce76c7f46383a3a12e9120a77d734cf87c"
+    },
+    {
+      "node": "R9",
+      "interface": "eth1",
+      "file": "captures/srv6cap-3b500dc4ac2d-37.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R9",
+      "interface": "eth2",
+      "file": "captures/srv6cap-3b500dc4ac2d-38.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "R9",
+      "interface": "eth3",
+      "file": "captures/srv6cap-3b500dc4ac2d-39.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "backup-server",
+      "interface": "eth1",
+      "file": "captures/srv6cap-3b500dc4ac2d-40.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 2,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 2,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "58646ecd10658ed8a425ffcfaed415948997c8e706d81f7801b6119b6cd8a5e1"
+    },
+    {
+      "node": "ce1",
+      "interface": "eth1",
+      "file": "captures/srv6cap-3b500dc4ac2d-41.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 12,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 12,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "b4090fa3071d84732c83277708b184355fc192a4f78dd4b2a6f5678c65980709"
+    },
+    {
+      "node": "ce1",
+      "interface": "eth2",
+      "file": "captures/srv6cap-3b500dc4ac2d-42.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 14,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 14,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "e4d08980ecccf1543ceab916ffe124c258005bb29d36834a0a808a2728b6dd99"
+    },
+    {
+      "node": "ce2",
+      "interface": "eth1",
+      "file": "captures/srv6cap-3b500dc4ac2d-43.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 14,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 14,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "89e86db67e2b882d702da37e408e87fc0085857d2669e29c973d23ac0f39ff85"
+    },
+    {
+      "node": "ce2",
+      "interface": "eth2",
+      "file": "captures/srv6cap-3b500dc4ac2d-44.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 12,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 12,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "2dc7ec65d5c0e52ba6397412ecb4e0331e6eb5d2204d0c55f636be73c1bc809f"
+    },
+    {
+      "node": "client1",
+      "interface": "eth1",
+      "file": "captures/srv6cap-3b500dc4ac2d-45.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 10,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 10,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "f051edae651b9d87499991ac798274040ad91a0cf02ca3b5313c4f12a043e8e8"
+    },
+    {
+      "node": "client2",
+      "interface": "eth1",
+      "file": "captures/srv6cap-3b500dc4ac2d-46.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 1,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 1,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "db518dd78d80de7a4dafca15a4eb1a5d3e6db7d9a48c45d1dac3157846c0d7ce"
+    },
+    {
+      "node": "client3",
+      "interface": "eth1",
+      "file": "captures/srv6cap-3b500dc4ac2d-47.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 1,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 1,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "257e209d9cef59818240962613bba23357f4f66b0238eefc5fcdd868f88b774c"
+    },
+    {
+      "node": "cloudserver",
+      "interface": "eth1",
+      "file": "captures/srv6cap-3b500dc4ac2d-48.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 2,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 2,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "2b600f6e0e311e5dcf924f12de8a113a0cff4afcf2e921ba9eead137c8bf30bc"
+    },
+    {
+      "node": "edge1",
+      "interface": "eth1",
+      "file": "captures/srv6cap-3b500dc4ac2d-49.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 12,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 12,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "fbbcebdd17bab9f34f88ac0a8f18c933688f701c2a4e57938d4c329483831426"
+    },
+    {
+      "node": "edge1",
+      "interface": "eth2",
+      "file": "captures/srv6cap-3b500dc4ac2d-50.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 12,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 12,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "ba3f02e3cbf64da061910eb71f2a637bf86e83ba58da45fc89b5ee182c8223c2"
+    },
+    {
+      "node": "edge4",
+      "interface": "eth1",
+      "file": "captures/srv6cap-3b500dc4ac2d-51.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 10,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 10,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "e81fd7718eab8084c09ab599049d17ad6bb506ba29e909b81af8aae360247e08"
+    },
+    {
+      "node": "edge4",
+      "interface": "eth2",
+      "file": "captures/srv6cap-3b500dc4ac2d-52.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 10,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 10,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "1b0a2f63e5b2d88c71f440f1a23d30601890a3fcb78f9067e37492ed73cfc661"
+    },
+    {
+      "node": "firewall",
+      "interface": "eth1",
+      "file": "captures/srv6cap-3b500dc4ac2d-53.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "firewall",
+      "interface": "eth2",
+      "file": "captures/srv6cap-3b500dc4ac2d-54.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 10,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 10,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "7cfe0df1c3beaddb4ab265efaefa41aed7955589ec5336a0583351af44d6fb14"
+    },
+    {
+      "node": "firewall",
+      "interface": "eth3",
+      "file": "captures/srv6cap-3b500dc4ac2d-55.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 10,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 10,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "c6bb938215cf944dab9541f24323989157731831c87ea10456ded8d753641e78"
+    },
+    {
+      "node": "ids1",
+      "interface": "eth1",
+      "file": "captures/srv6cap-3b500dc4ac2d-56.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 12,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 12,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "c91c35ed4ce1676e4ae952d432d1c03b77f222a38750800c1f21cb0b51e5b702"
+    },
+    {
+      "node": "ids1",
+      "interface": "eth2",
+      "file": "captures/srv6cap-3b500dc4ac2d-57.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 10,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 10,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "dbc95ce93d4e6f16287f15b5e952cc98e9e895580470752958eae5ef19e8cb56"
+    },
+    {
+      "node": "ids1",
+      "interface": "eth3",
+      "file": "captures/srv6cap-3b500dc4ac2d-58.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 0,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 0,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "704e5e5b3234433c01fcfd1b20a306e77e985038120492dc53965c3edd38a4ea"
+    },
+    {
+      "node": "sw1",
+      "interface": "eth1",
+      "file": "captures/srv6cap-3b500dc4ac2d-59.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 10,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 10,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "100acc27b9d1374d05298c17e6713e7c28a33097a030d2d75a67609ee942e7bf"
+    },
+    {
+      "node": "sw1",
+      "interface": "eth2",
+      "file": "captures/srv6cap-3b500dc4ac2d-60.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 1,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 1,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "c44feac26141703606d6556d7756a3dc534cc52be4fc2463f9303f14155e83b6"
+    },
+    {
+      "node": "sw1",
+      "interface": "eth3",
+      "file": "captures/srv6cap-3b500dc4ac2d-61.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 1,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 1,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "6e72f6bc0d8d75c423998bddd7a355e4ac8ba3ac24efa396bd62ad3fd5e9131e"
+    },
+    {
+      "node": "sw1",
+      "interface": "eth4",
+      "file": "captures/srv6cap-3b500dc4ac2d-62.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 10,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 10,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "f1f7ec339c817886f07b0c2356be61c23baa02fa644c633eaf406c5b69efa2d1"
+    },
+    {
+      "node": "sw2",
+      "interface": "eth1",
+      "file": "captures/srv6cap-3b500dc4ac2d-63.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 12,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 12,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "cda06799d208421663278208dcb5a4ec317785c7d87f47591b9622d31ececa91"
+    },
+    {
+      "node": "sw2",
+      "interface": "eth2",
+      "file": "captures/srv6cap-3b500dc4ac2d-64.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 12,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 12,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "f0bf4c7016e69d271f34c3c62030295ff85c18747332daf4e4a086b6ff8f1fca"
+    },
+    {
+      "node": "sw2",
+      "interface": "eth3",
+      "file": "captures/srv6cap-3b500dc4ac2d-65.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 2,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 2,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "ea83f26a85042079d59275cdf188262e3b3f73570c6c2a53c7a79eb1344b6161"
+    },
+    {
+      "node": "sw2",
+      "interface": "eth4",
+      "file": "captures/srv6cap-3b500dc4ac2d-66.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 2,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 2,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "fb7727e8893dcbda87c9c6c9c0227a671a20a62d9a8d0493914ddc750eb2ea3e"
+    },
+    {
+      "node": "webserver",
+      "interface": "eth1",
+      "file": "captures/srv6cap-3b500dc4ac2d-67.pcap",
+      "status": "verified_outer_ipv6",
+      "observations": 12,
+      "reader_mismatches": [],
+      "pcap": {
+        "valid": true,
+        "packet_count": 12,
+        "truncated_packets": 0,
+        "linktype": 1,
+        "snaplen": 262144,
+        "timestamp_resolution": 1000000
+      },
+      "sha256": "a7c92cea3ee8166e3272c48a105fb5e118fa4c5f749877611f2d9591e0298923"
+    }
+  ],
+  "five_levels": {
+    "OCP": "phase1_reference_only",
+    "ON": "candidate_only",
+    "ODP": "phase1_reference_only",
+    "OP": "fields_extracted_no_stage_proof",
+    "ONW": "candidate_only"
+  },
+  "note": "Phase 3 does not establish ingress/egress direction, exact link crossing, forwarding or SID execution."
+}

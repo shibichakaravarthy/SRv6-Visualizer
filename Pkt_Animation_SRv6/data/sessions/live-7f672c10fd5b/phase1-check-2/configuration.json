@@ -1,0 +1,2904 @@
+{
+  "files": [
+    {
+      "path": "lab/configs/Ipv6/R1.conf",
+      "size": 585,
+      "sha256": "4f8a4bb2d2f7ddcc13a128f8e1889da894c9d78e781e82136d74be02c65031e7",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/Ipv6/R2.conf",
+      "size": 714,
+      "sha256": "7ad025ca8b606c69c072ae201447078eb484dbcc46b2b8e00611dcd611dbb139",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/Ipv6/R3.conf",
+      "size": 713,
+      "sha256": "e25fc5196d034c49f02e7de27b1f3fbaa1efe772bb7b00371f265e4420903f37",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/Ipv6/R4.conf",
+      "size": 585,
+      "sha256": "42242da74d98acd26647251140ceed70d413a530adfed99d0d72434fd2668483",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/Ipv6/R5.conf",
+      "size": 476,
+      "sha256": "3b41fb7733a3386d1e5dd51a9489a4d625f7111470af9d6ee63fc8d07312dbf7",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/Ipv6/R6.conf",
+      "size": 586,
+      "sha256": "2009587e7b1bc26b96142795d6f3d5114b7be707024a4b4f8d928bf3869682e7",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/Ipv6/R7.conf",
+      "size": 713,
+      "sha256": "84d533f475af1c1023f03d9523e575624b56262b53b3235beb255618bbc8aa64",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/Ipv6/R8.conf",
+      "size": 585,
+      "sha256": "1cd98d12418afe98ce36dc3de7d720b53eb300814ab9e876b0287b3a49620b9b",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/Ipv6/R9.conf",
+      "size": 476,
+      "sha256": "e30e9673000604596eeaf42058188f7a30a2e7a40f2764622b38e2dd30eba6aa",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/Ipv6/ce1.conf",
+      "size": 426,
+      "sha256": "5eb6beca1f29148e6344ea7c5aa950c2f0d2d1ffecdde6682643fa87b2fc8c07",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/Ipv6/ce2.conf",
+      "size": 426,
+      "sha256": "e5746fa6063c91fcfe738925aa6cc653dbad6aa919d0a39f00ce60a0190a3443",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/Ipv6/daemons",
+      "size": 279,
+      "sha256": "9e670e73b7b329f6d49a9ef50be56ebf8970b53b97843a1add165facee3167fe",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/Ipv6/edge1.conf",
+      "size": 462,
+      "sha256": "409f4e19b1cc39db37e05822b484a3031a13c10a52e3d1dc489f589fd288e36c",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/Ipv6/edge4.conf",
+      "size": 460,
+      "sha256": "7b489b1524cc67424afb1e93ed41675335289e8454a35e7f5971ae96336bc66e",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/Ipv6/firewall.conf",
+      "size": 573,
+      "sha256": "17dd95b191859318cfacd6a3372815b9b303762e6d9dc109b367692d8b251c66",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/Ipv6/ids1.conf",
+      "size": 568,
+      "sha256": "18812c515ae58952f0a26c685c1c06b5fc4cc4c5fb26b83dfd40187b098f5412",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/SRv6/R1.conf",
+      "size": 739,
+      "sha256": "5cd760ebe5b4d9192738740277e8da9cb7c6174a764dfca23353c9e9c104bd05",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/SRv6/R2.conf",
+      "size": 867,
+      "sha256": "4bcbd02cc5f8f793dc13578aca3763d887b20554beba982a3a9510a7aacbe28a",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/SRv6/R3.conf",
+      "size": 867,
+      "sha256": "0ab30c095115b7914d01da5d5836d3588e280ae9c01dbc43bbb6a88ca3b0a8d9",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/SRv6/R4.conf",
+      "size": 739,
+      "sha256": "71675131071102ebefda9a4370d694f101c8f427efb563487008e40c615a961b",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/SRv6/R5.conf",
+      "size": 630,
+      "sha256": "75bf335f271de3d847efca7338df15c85d188c97b1a87cb20915f126bee4c052",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/SRv6/R6.conf",
+      "size": 773,
+      "sha256": "c23e228c3b250191128ffd32b9ff9ba808e86eb76206287e4b084847d0f489b7",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/SRv6/R7.conf",
+      "size": 901,
+      "sha256": "b077b81c89ce5fe670a3d8016b7a49b37f7718e10f07601c7776a63f1f0f3e3a",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/SRv6/R8.conf",
+      "size": 739,
+      "sha256": "623538be89ae54be46ed51fe23480d3d84732969bfb8491dc29370f9b2a05eb3",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/SRv6/R9.conf",
+      "size": 630,
+      "sha256": "cbfe0a15132f0ffe32a96cc3b6b1cb8f776230551e25735ac2476666a2acb7cd",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/SRv6/ce1.conf",
+      "size": 426,
+      "sha256": "88b32f6a9e44dfe4cc5aac80f46abc2d24f4afc25df3415517cbc4893f7233ea",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/SRv6/ce2.conf",
+      "size": 426,
+      "sha256": "6a9b7645a4a528d157794291ad18b6cfc1df8003a13942dc19c2fd3393e641d8",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/SRv6/daemons",
+      "size": 279,
+      "sha256": "9e670e73b7b329f6d49a9ef50be56ebf8970b53b97843a1add165facee3167fe",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/SRv6/edge1.conf",
+      "size": 618,
+      "sha256": "220f14f79419005ac7e5b143d1a1b74e6cf239fb70476911f75ccb5de659a893",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/SRv6/edge4.conf",
+      "size": 618,
+      "sha256": "1c078024cbb52e9d58f89015045c578e2443b1fc7d5b8d70e18c7fd64cd8858a",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/SRv6/firewall.conf",
+      "size": 730,
+      "sha256": "23f1ff880d53cb97eb7dcd59d6eb99d2f7c2e0fdee9a415d42e18f80191f219b",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/configs/SRv6/ids1.conf",
+      "size": 760,
+      "sha256": "af8cbdf8f3093287f0c35e64db54592caea2a36ed30571b6123cf92ced658b29",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/deployment/srv6_bash/FW1.sh",
+      "size": 168,
+      "sha256": "16a44169eefd68817081d2840fddf5214deb25d171b3267be48ae9266c20b5b5",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/deployment/srv6_bash/R1.sh",
+      "size": 168,
+      "sha256": "48ed93bb80c9d85831efe0c026303ad2e0ced8685f5bfc3817c235ad6d09db71",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/deployment/srv6_bash/R2.sh",
+      "size": 168,
+      "sha256": "911a6665935c6cd0d2587bbd18ad02a56c0090e6a6cc50a97affd5e08d767c9a",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/deployment/srv6_bash/R3.sh",
+      "size": 168,
+      "sha256": "ae8806c836c8a79b94ad40309f1e07bb7212ffa5e58d7b3c963ce47f5e7bfc69",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/deployment/srv6_bash/R4.sh",
+      "size": 168,
+      "sha256": "d5e3a19c8a9d21c2dca45c95f5cbb258fd95ee2560df9859f97279f707bcb09d",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/deployment/srv6_bash/R5.sh",
+      "size": 168,
+      "sha256": "057ceeb67c53fb0ea8f8e5697aedf8db98c4247ade4ad60b5270211db3e75712",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/deployment/srv6_bash/R6.sh",
+      "size": 168,
+      "sha256": "8b0a35d27480b1e2ef88039e6903b15869d25c8af1e692043b3d065d85040a85",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/deployment/srv6_bash/R7.sh",
+      "size": 168,
+      "sha256": "1671abb55caa83e7b5ef11999a8a6d6209df4ae940fd261fc9821662da7be532",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/deployment/srv6_bash/R8.sh",
+      "size": 168,
+      "sha256": "1d40df9aad71b64c9d08c41dc2c134ee54ec2780a896b4dfd415e1d59aa6f8df",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/deployment/srv6_bash/R9.sh",
+      "size": 168,
+      "sha256": "aafb7b93d3088446e3bf480f9714784a21ad2d3d88e29761bddf0720f01735cc",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/deployment/srv6_bash/edge1.sh",
+      "size": 419,
+      "sha256": "4005f1e7a28e6f39158cd744dccd7c7ebc4dfcff52171ebcfd5d47551d171d67",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/deployment/srv6_bash/edge4.sh",
+      "size": 383,
+      "sha256": "927b8484126ba30630f6a963113ac79a9249cfe0064f3bd4905f366805534118",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/deployment/srv6_bash/ids1.sh",
+      "size": 168,
+      "sha256": "57f231538bf70edcd5a49691efc0b76b18b10a80403e678b19e353149306458c",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/deployment/tools/README.md",
+      "size": 1945,
+      "sha256": "04e15d7aece8f81b513125ac0c4a2ca11484ec19bbc78104974510cbeaccc1af",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/deployment/tools/install-tshark.sh",
+      "size": 2457,
+      "sha256": "89fbd8e404e7c82a9a58e25602082e4b459dd46900178dd09a7f20158ede09de",
+      "status": "recorded"
+    },
+    {
+      "path": "lab/deployment/tools/install_running_tshark.py",
+      "size": 3056,
+      "sha256": "87ac9dfc1d1dd2e67e9cd10d77b59f61800a7219ae004c00740f54019bcb8c53",
+      "status": "recorded"
+    }
+  ],
+  "policy_and_routing_hints": [
+    {
+      "file": "lab/configs/Ipv6/R1.conf",
+      "line": 8,
+      "text": "ipv6 address fc00:1000:f2a2::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R1.conf",
+      "line": 9,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R1.conf",
+      "line": 10,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R1.conf",
+      "line": 14,
+      "text": "ipv6 address fc00:1000:203::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R1.conf",
+      "line": 15,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R1.conf",
+      "line": 19,
+      "text": "ipv6 address fc00:1000:204::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R1.conf",
+      "line": 20,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R1.conf",
+      "line": 24,
+      "text": "ipv6 address fc00:1000:208::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R1.conf",
+      "line": 25,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R1.conf",
+      "line": 29,
+      "text": "ipv6 address fc00:1000:1::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R1.conf",
+      "line": 30,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R1.conf",
+      "line": 33,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R2.conf",
+      "line": 8,
+      "text": "ipv6 address fc00:1000:203::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R2.conf",
+      "line": 9,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R2.conf",
+      "line": 13,
+      "text": "ipv6 address fc00:1000:503::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R2.conf",
+      "line": 14,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R2.conf",
+      "line": 18,
+      "text": "ipv6 address fc00:1000:306::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R2.conf",
+      "line": 19,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R2.conf",
+      "line": 23,
+      "text": "ipv6 address fc00:1000:307::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R2.conf",
+      "line": 24,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R2.conf",
+      "line": 28,
+      "text": "ipv6 address fc00:1000:309::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R2.conf",
+      "line": 29,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R2.conf",
+      "line": 33,
+      "text": "ipv6 address fc00:1000:310::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R2.conf",
+      "line": 34,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R2.conf",
+      "line": 38,
+      "text": "ipv6 address fc00:1000:2::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R2.conf",
+      "line": 39,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R2.conf",
+      "line": 42,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R3.conf",
+      "line": 8,
+      "text": "ipv6 address fc00:1000:204::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R3.conf",
+      "line": 9,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R3.conf",
+      "line": 13,
+      "text": "ipv6 address fc00:1000:504::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R3.conf",
+      "line": 14,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R3.conf",
+      "line": 18,
+      "text": "ipv6 address fc00:1000:406::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R3.conf",
+      "line": 19,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R3.conf",
+      "line": 23,
+      "text": "ipv6 address fc00:1000:407::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R3.conf",
+      "line": 24,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R3.conf",
+      "line": 28,
+      "text": "ipv6 address fc00:1000:409::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R3.conf",
+      "line": 29,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R3.conf",
+      "line": 33,
+      "text": "ipv6 address fc00:1000:410::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R3.conf",
+      "line": 34,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R3.conf",
+      "line": 38,
+      "text": "ipv6 address fc00:1000:3::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R3.conf",
+      "line": 39,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R3.conf",
+      "line": 42,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R4.conf",
+      "line": 8,
+      "text": "ipv6 address fc00:1000:f2a3::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R4.conf",
+      "line": 9,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R4.conf",
+      "line": 10,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R4.conf",
+      "line": 14,
+      "text": "ipv6 address fc00:1000:503::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R4.conf",
+      "line": 15,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R4.conf",
+      "line": 19,
+      "text": "ipv6 address fc00:1000:504::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R4.conf",
+      "line": 20,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R4.conf",
+      "line": 24,
+      "text": "ipv6 address fc00:1000:508::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R4.conf",
+      "line": 25,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R4.conf",
+      "line": 29,
+      "text": "ipv6 address fc00:1000:4::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R4.conf",
+      "line": 30,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R4.conf",
+      "line": 33,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R5.conf",
+      "line": 8,
+      "text": "ipv6 address fc00:1000:306::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R5.conf",
+      "line": 9,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R5.conf",
+      "line": 13,
+      "text": "ipv6 address fc00:1000:406::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R5.conf",
+      "line": 14,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R5.conf",
+      "line": 18,
+      "text": "ipv6 address fc00:1000:806::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R5.conf",
+      "line": 19,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R5.conf",
+      "line": 23,
+      "text": "ipv6 address fc00:1000:5::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R5.conf",
+      "line": 24,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R5.conf",
+      "line": 27,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R6.conf",
+      "line": 8,
+      "text": "ipv6 address fc00:1000:307::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R6.conf",
+      "line": 9,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R6.conf",
+      "line": 13,
+      "text": "ipv6 address fc00:1000:407::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R6.conf",
+      "line": 14,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R6.conf",
+      "line": 18,
+      "text": "ipv6 address fc00:1000:807::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R6.conf",
+      "line": 19,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R6.conf",
+      "line": 23,
+      "text": "ipv6 address fc00:1000:f1a1::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R6.conf",
+      "line": 24,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R6.conf",
+      "line": 25,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R6.conf",
+      "line": 29,
+      "text": "ipv6 address fc00:1000:6::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R6.conf",
+      "line": 30,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R6.conf",
+      "line": 33,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R7.conf",
+      "line": 8,
+      "text": "ipv6 address fc00:1000:208::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R7.conf",
+      "line": 9,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R7.conf",
+      "line": 13,
+      "text": "ipv6 address fc00:1000:508::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R7.conf",
+      "line": 14,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R7.conf",
+      "line": 18,
+      "text": "ipv6 address fc00:1000:806::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R7.conf",
+      "line": 19,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R7.conf",
+      "line": 23,
+      "text": "ipv6 address fc00:1000:807::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R7.conf",
+      "line": 24,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R7.conf",
+      "line": 28,
+      "text": "ipv6 address fc00:1000:809::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R7.conf",
+      "line": 29,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R7.conf",
+      "line": 33,
+      "text": "ipv6 address fc00:1000:810::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R7.conf",
+      "line": 34,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R7.conf",
+      "line": 38,
+      "text": "ipv6 address fc00:1000:7::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R7.conf",
+      "line": 39,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R7.conf",
+      "line": 42,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R8.conf",
+      "line": 7,
+      "text": "ipv6 address fc00:1000:309::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R8.conf",
+      "line": 8,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R8.conf",
+      "line": 12,
+      "text": "ipv6 address fc00:1000:409::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R8.conf",
+      "line": 13,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R8.conf",
+      "line": 17,
+      "text": "ipv6 address fc00:1000:809::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R8.conf",
+      "line": 18,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R8.conf",
+      "line": 22,
+      "text": "ipv6 address fc00:1000:f1a2::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R8.conf",
+      "line": 23,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R8.conf",
+      "line": 24,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R8.conf",
+      "line": 28,
+      "text": "ipv6 address fc00:1000:8::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R8.conf",
+      "line": 29,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R8.conf",
+      "line": 32,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R9.conf",
+      "line": 8,
+      "text": "ipv6 address fc00:1000:310::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R9.conf",
+      "line": 9,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R9.conf",
+      "line": 13,
+      "text": "ipv6 address fc00:1000:410::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R9.conf",
+      "line": 14,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R9.conf",
+      "line": 18,
+      "text": "ipv6 address fc00:1000:810::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R9.conf",
+      "line": 19,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R9.conf",
+      "line": 23,
+      "text": "ipv6 address fc00:1000:9::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R9.conf",
+      "line": 24,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/R9.conf",
+      "line": 27,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ce1.conf",
+      "line": 8,
+      "text": "ipv6 address fc00:1000:c1::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ce1.conf",
+      "line": 9,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ce1.conf",
+      "line": 12,
+      "text": "ipv6 address fc00:1000:1101::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ce1.conf",
+      "line": 13,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ce1.conf",
+      "line": 14,
+      "text": "isis passive",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ce1.conf",
+      "line": 17,
+      "text": "ipv6 address fc00:1000:c111::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ce1.conf",
+      "line": 18,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ce1.conf",
+      "line": 19,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ce1.conf",
+      "line": 22,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ce2.conf",
+      "line": 8,
+      "text": "ipv6 address fc00:1000:c2::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ce2.conf",
+      "line": 9,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ce2.conf",
+      "line": 12,
+      "text": "ipv6 address fc00:1000:1213::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ce2.conf",
+      "line": 13,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ce2.conf",
+      "line": 14,
+      "text": "isis passive",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ce2.conf",
+      "line": 17,
+      "text": "ipv6 address fc00:1000:c210::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ce2.conf",
+      "line": 18,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ce2.conf",
+      "line": 19,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ce2.conf",
+      "line": 22,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/edge1.conf",
+      "line": 9,
+      "text": "ipv6 address fc00:1000:c111::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/edge1.conf",
+      "line": 10,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/edge1.conf",
+      "line": 11,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/edge1.conf",
+      "line": 15,
+      "text": "ipv6 address fc00:1000:f2a1::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/edge1.conf",
+      "line": 16,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/edge1.conf",
+      "line": 17,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/edge1.conf",
+      "line": 21,
+      "text": "ipv6 address fc00:1000:11::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/edge1.conf",
+      "line": 22,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/edge1.conf",
+      "line": 25,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/edge4.conf",
+      "line": 7,
+      "text": "ipv6 address fc00:1000:1d51::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/edge4.conf",
+      "line": 8,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/edge4.conf",
+      "line": 9,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/edge4.conf",
+      "line": 13,
+      "text": "ipv6 address fc00:1000:c210::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/edge4.conf",
+      "line": 14,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/edge4.conf",
+      "line": 15,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/edge4.conf",
+      "line": 19,
+      "text": "ipv6 address fc00:1000:10::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/edge4.conf",
+      "line": 20,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/edge4.conf",
+      "line": 23,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/firewall.conf",
+      "line": 8,
+      "text": "ipv6 address fc00:1000:f1a1::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/firewall.conf",
+      "line": 9,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/firewall.conf",
+      "line": 10,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/firewall.conf",
+      "line": 14,
+      "text": "ipv6 address fc00:1000:f1a2::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/firewall.conf",
+      "line": 15,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/firewall.conf",
+      "line": 16,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/firewall.conf",
+      "line": 20,
+      "text": "ipv6 address fc00:1000:f1a3::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/firewall.conf",
+      "line": 21,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/firewall.conf",
+      "line": 22,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/firewall.conf",
+      "line": 26,
+      "text": "ipv6 address fc00:1000:99::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/firewall.conf",
+      "line": 27,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/firewall.conf",
+      "line": 30,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ids1.conf",
+      "line": 8,
+      "text": "ipv6 address fc00:1000:2d81::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ids1.conf",
+      "line": 9,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ids1.conf",
+      "line": 10,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ids1.conf",
+      "line": 14,
+      "text": "ipv6 address fc00:1000:9d81::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ids1.conf",
+      "line": 15,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ids1.conf",
+      "line": 16,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ids1.conf",
+      "line": 20,
+      "text": "ipv6 address fc00:1000:f2a3::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ids1.conf",
+      "line": 21,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ids1.conf",
+      "line": 22,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ids1.conf",
+      "line": 26,
+      "text": "ipv6 address fc00:1000:81::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ids1.conf",
+      "line": 27,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/Ipv6/ids1.conf",
+      "line": 30,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R1.conf",
+      "line": 9,
+      "text": "ipv6 address fc00:1000:f2a2::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R1.conf",
+      "line": 10,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R1.conf",
+      "line": 11,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R1.conf",
+      "line": 15,
+      "text": "ipv6 address fc00:1000:203::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R1.conf",
+      "line": 16,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R1.conf",
+      "line": 20,
+      "text": "ipv6 address fc00:1000:204::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R1.conf",
+      "line": 21,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R1.conf",
+      "line": 25,
+      "text": "ipv6 address fc00:1000:208::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R1.conf",
+      "line": 26,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R1.conf",
+      "line": 30,
+      "text": "ipv6 address fc00:1000:1::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R1.conf",
+      "line": 31,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R1.conf",
+      "line": 34,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R1.conf",
+      "line": 38,
+      "text": "segment-routing srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R1.conf",
+      "line": 39,
+      "text": "locator loc1",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R1.conf",
+      "line": 43,
+      "text": "segment-routing",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R1.conf",
+      "line": 44,
+      "text": "srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R1.conf",
+      "line": 45,
+      "text": "locators",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R1.conf",
+      "line": 46,
+      "text": "locator loc1",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R2.conf",
+      "line": 9,
+      "text": "ipv6 address fc00:1000:203::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R2.conf",
+      "line": 10,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R2.conf",
+      "line": 14,
+      "text": "ipv6 address fc00:1000:503::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R2.conf",
+      "line": 15,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R2.conf",
+      "line": 19,
+      "text": "ipv6 address fc00:1000:306::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R2.conf",
+      "line": 20,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R2.conf",
+      "line": 24,
+      "text": "ipv6 address fc00:1000:307::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R2.conf",
+      "line": 25,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R2.conf",
+      "line": 29,
+      "text": "ipv6 address fc00:1000:309::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R2.conf",
+      "line": 30,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R2.conf",
+      "line": 34,
+      "text": "ipv6 address fc00:1000:310::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R2.conf",
+      "line": 35,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R2.conf",
+      "line": 39,
+      "text": "ipv6 address fc00:1000:2::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R2.conf",
+      "line": 40,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R2.conf",
+      "line": 43,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R2.conf",
+      "line": 47,
+      "text": "segment-routing srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R2.conf",
+      "line": 48,
+      "text": "locator loc2",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R2.conf",
+      "line": 52,
+      "text": "segment-routing",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R2.conf",
+      "line": 53,
+      "text": "srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R2.conf",
+      "line": 54,
+      "text": "locators",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R2.conf",
+      "line": 55,
+      "text": "locator loc2",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R3.conf",
+      "line": 9,
+      "text": "ipv6 address fc00:1000:204::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R3.conf",
+      "line": 10,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R3.conf",
+      "line": 14,
+      "text": "ipv6 address fc00:1000:504::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R3.conf",
+      "line": 15,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R3.conf",
+      "line": 19,
+      "text": "ipv6 address fc00:1000:406::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R3.conf",
+      "line": 20,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R3.conf",
+      "line": 24,
+      "text": "ipv6 address fc00:1000:407::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R3.conf",
+      "line": 25,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R3.conf",
+      "line": 29,
+      "text": "ipv6 address fc00:1000:409::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R3.conf",
+      "line": 30,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R3.conf",
+      "line": 34,
+      "text": "ipv6 address fc00:1000:410::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R3.conf",
+      "line": 35,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R3.conf",
+      "line": 39,
+      "text": "ipv6 address fc00:1000:3::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R3.conf",
+      "line": 40,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R3.conf",
+      "line": 43,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R3.conf",
+      "line": 47,
+      "text": "segment-routing srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R3.conf",
+      "line": 48,
+      "text": "locator loc3",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R3.conf",
+      "line": 52,
+      "text": "segment-routing",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R3.conf",
+      "line": 53,
+      "text": "srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R3.conf",
+      "line": 54,
+      "text": "locators",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R3.conf",
+      "line": 55,
+      "text": "locator loc3",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R4.conf",
+      "line": 9,
+      "text": "ipv6 address fc00:1000:f2a3::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R4.conf",
+      "line": 10,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R4.conf",
+      "line": 11,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R4.conf",
+      "line": 15,
+      "text": "ipv6 address fc00:1000:503::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R4.conf",
+      "line": 16,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R4.conf",
+      "line": 20,
+      "text": "ipv6 address fc00:1000:504::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R4.conf",
+      "line": 21,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R4.conf",
+      "line": 25,
+      "text": "ipv6 address fc00:1000:508::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R4.conf",
+      "line": 26,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R4.conf",
+      "line": 30,
+      "text": "ipv6 address fc00:1000:4::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R4.conf",
+      "line": 31,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R4.conf",
+      "line": 34,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R4.conf",
+      "line": 38,
+      "text": "segment-routing srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R4.conf",
+      "line": 39,
+      "text": "locator loc4",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R4.conf",
+      "line": 43,
+      "text": "segment-routing",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R4.conf",
+      "line": 44,
+      "text": "srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R4.conf",
+      "line": 45,
+      "text": "locators",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R4.conf",
+      "line": 46,
+      "text": "locator loc4",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R5.conf",
+      "line": 9,
+      "text": "ipv6 address fc00:1000:306::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R5.conf",
+      "line": 10,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R5.conf",
+      "line": 14,
+      "text": "ipv6 address fc00:1000:406::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R5.conf",
+      "line": 15,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R5.conf",
+      "line": 19,
+      "text": "ipv6 address fc00:1000:806::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R5.conf",
+      "line": 20,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R5.conf",
+      "line": 24,
+      "text": "ipv6 address fc00:1000:5::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R5.conf",
+      "line": 25,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R5.conf",
+      "line": 28,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R5.conf",
+      "line": 32,
+      "text": "segment-routing srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R5.conf",
+      "line": 33,
+      "text": "locator loc5",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R5.conf",
+      "line": 37,
+      "text": "segment-routing",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R5.conf",
+      "line": 38,
+      "text": "srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R5.conf",
+      "line": 39,
+      "text": "locators",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R5.conf",
+      "line": 40,
+      "text": "locator loc5",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R6.conf",
+      "line": 9,
+      "text": "ipv6 address fc00:1000:307::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R6.conf",
+      "line": 10,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R6.conf",
+      "line": 14,
+      "text": "ipv6 address fc00:1000:407::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R6.conf",
+      "line": 15,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R6.conf",
+      "line": 19,
+      "text": "ipv6 address fc00:1000:807::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R6.conf",
+      "line": 20,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R6.conf",
+      "line": 24,
+      "text": "ipv6 address fc00:1000:f1a1::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R6.conf",
+      "line": 25,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R6.conf",
+      "line": 26,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R6.conf",
+      "line": 30,
+      "text": "ipv6 address fc00:1000:6::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R6.conf",
+      "line": 31,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R6.conf",
+      "line": 34,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R6.conf",
+      "line": 39,
+      "text": "segment-routing srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R6.conf",
+      "line": 40,
+      "text": "locator loc6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R6.conf",
+      "line": 44,
+      "text": "segment-routing",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R6.conf",
+      "line": 45,
+      "text": "srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R6.conf",
+      "line": 46,
+      "text": "locators",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R6.conf",
+      "line": 47,
+      "text": "locator loc6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R7.conf",
+      "line": 9,
+      "text": "ipv6 address fc00:1000:208::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R7.conf",
+      "line": 10,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R7.conf",
+      "line": 14,
+      "text": "ipv6 address fc00:1000:508::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R7.conf",
+      "line": 15,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R7.conf",
+      "line": 19,
+      "text": "ipv6 address fc00:1000:806::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R7.conf",
+      "line": 20,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R7.conf",
+      "line": 24,
+      "text": "ipv6 address fc00:1000:807::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R7.conf",
+      "line": 25,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R7.conf",
+      "line": 29,
+      "text": "ipv6 address fc00:1000:809::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R7.conf",
+      "line": 30,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R7.conf",
+      "line": 34,
+      "text": "ipv6 address fc00:1000:810::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R7.conf",
+      "line": 35,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R7.conf",
+      "line": 39,
+      "text": "ipv6 address fc00:1000:7::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R7.conf",
+      "line": 40,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R7.conf",
+      "line": 43,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R7.conf",
+      "line": 48,
+      "text": "segment-routing srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R7.conf",
+      "line": 49,
+      "text": "locator loc7",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R7.conf",
+      "line": 53,
+      "text": "segment-routing",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R7.conf",
+      "line": 54,
+      "text": "srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R7.conf",
+      "line": 55,
+      "text": "locators",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R7.conf",
+      "line": 56,
+      "text": "locator loc7",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R8.conf",
+      "line": 9,
+      "text": "ipv6 address fc00:1000:309::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R8.conf",
+      "line": 10,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R8.conf",
+      "line": 14,
+      "text": "ipv6 address fc00:1000:409::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R8.conf",
+      "line": 15,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R8.conf",
+      "line": 19,
+      "text": "ipv6 address fc00:1000:809::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R8.conf",
+      "line": 20,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R8.conf",
+      "line": 24,
+      "text": "ipv6 address fc00:1000:f1a2::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R8.conf",
+      "line": 25,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R8.conf",
+      "line": 26,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R8.conf",
+      "line": 30,
+      "text": "ipv6 address fc00:1000:8::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R8.conf",
+      "line": 31,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R8.conf",
+      "line": 34,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R8.conf",
+      "line": 38,
+      "text": "segment-routing srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R8.conf",
+      "line": 39,
+      "text": "locator loc8",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R8.conf",
+      "line": 43,
+      "text": "segment-routing",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R8.conf",
+      "line": 44,
+      "text": "srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R8.conf",
+      "line": 45,
+      "text": "locators",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R8.conf",
+      "line": 46,
+      "text": "locator loc8",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R9.conf",
+      "line": 9,
+      "text": "ipv6 address fc00:1000:310::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R9.conf",
+      "line": 10,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R9.conf",
+      "line": 14,
+      "text": "ipv6 address fc00:1000:410::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R9.conf",
+      "line": 15,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R9.conf",
+      "line": 19,
+      "text": "ipv6 address fc00:1000:810::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R9.conf",
+      "line": 20,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R9.conf",
+      "line": 24,
+      "text": "ipv6 address fc00:1000:9::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R9.conf",
+      "line": 25,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R9.conf",
+      "line": 28,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R9.conf",
+      "line": 32,
+      "text": "segment-routing srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R9.conf",
+      "line": 33,
+      "text": "locator loc9",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R9.conf",
+      "line": 37,
+      "text": "segment-routing",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R9.conf",
+      "line": 38,
+      "text": "srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R9.conf",
+      "line": 39,
+      "text": "locators",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/R9.conf",
+      "line": 40,
+      "text": "locator loc9",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ce1.conf",
+      "line": 8,
+      "text": "ipv6 address fc00:1000:c1::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ce1.conf",
+      "line": 9,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ce1.conf",
+      "line": 12,
+      "text": "ipv6 address fc00:1000:1101::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ce1.conf",
+      "line": 13,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ce1.conf",
+      "line": 14,
+      "text": "isis passive",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ce1.conf",
+      "line": 17,
+      "text": "ipv6 address fc00:1000:c111::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ce1.conf",
+      "line": 18,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ce1.conf",
+      "line": 19,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ce1.conf",
+      "line": 22,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ce2.conf",
+      "line": 8,
+      "text": "ipv6 address fc00:1000:c2::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ce2.conf",
+      "line": 9,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ce2.conf",
+      "line": 12,
+      "text": "ipv6 address fc00:1000:1213::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ce2.conf",
+      "line": 13,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ce2.conf",
+      "line": 14,
+      "text": "isis passive",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ce2.conf",
+      "line": 17,
+      "text": "ipv6 address fc00:1000:c210::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ce2.conf",
+      "line": 18,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ce2.conf",
+      "line": 19,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ce2.conf",
+      "line": 22,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge1.conf",
+      "line": 9,
+      "text": "ipv6 address fc00:1000:c111::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge1.conf",
+      "line": 10,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge1.conf",
+      "line": 11,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge1.conf",
+      "line": 15,
+      "text": "ipv6 address fc00:1000:f2a1::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge1.conf",
+      "line": 16,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge1.conf",
+      "line": 17,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge1.conf",
+      "line": 21,
+      "text": "ipv6 address fc00:1000:11::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge1.conf",
+      "line": 22,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge1.conf",
+      "line": 25,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge1.conf",
+      "line": 29,
+      "text": "segment-routing srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge1.conf",
+      "line": 30,
+      "text": "locator loc11",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge1.conf",
+      "line": 34,
+      "text": "segment-routing",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge1.conf",
+      "line": 35,
+      "text": "srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge1.conf",
+      "line": 36,
+      "text": "locators",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge1.conf",
+      "line": 37,
+      "text": "locator loc11",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge4.conf",
+      "line": 9,
+      "text": "ipv6 address fc00:1000:f1a3::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge4.conf",
+      "line": 10,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge4.conf",
+      "line": 11,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge4.conf",
+      "line": 15,
+      "text": "ipv6 address fc00:1000:c210::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge4.conf",
+      "line": 16,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge4.conf",
+      "line": 17,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge4.conf",
+      "line": 21,
+      "text": "ipv6 address fc00:1000:10::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge4.conf",
+      "line": 22,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge4.conf",
+      "line": 25,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge4.conf",
+      "line": 29,
+      "text": "segment-routing srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge4.conf",
+      "line": 30,
+      "text": "locator loc10",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge4.conf",
+      "line": 34,
+      "text": "segment-routing",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge4.conf",
+      "line": 35,
+      "text": "srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge4.conf",
+      "line": 36,
+      "text": "locators",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/edge4.conf",
+      "line": 37,
+      "text": "locator loc10",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/firewall.conf",
+      "line": 9,
+      "text": "ipv6 address fc00:1000:f1a1::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/firewall.conf",
+      "line": 10,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/firewall.conf",
+      "line": 11,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/firewall.conf",
+      "line": 15,
+      "text": "ipv6 address fc00:1000:f1a2::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/firewall.conf",
+      "line": 16,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/firewall.conf",
+      "line": 17,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/firewall.conf",
+      "line": 21,
+      "text": "ipv6 address fc00:1000:f1a3::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/firewall.conf",
+      "line": 22,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/firewall.conf",
+      "line": 23,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/firewall.conf",
+      "line": 27,
+      "text": "ipv6 address fc00:1000:99::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/firewall.conf",
+      "line": 28,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/firewall.conf",
+      "line": 31,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/firewall.conf",
+      "line": 35,
+      "text": "segment-routing srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/firewall.conf",
+      "line": 36,
+      "text": "locator loc77",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/firewall.conf",
+      "line": 40,
+      "text": "segment-routing",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/firewall.conf",
+      "line": 41,
+      "text": "srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/firewall.conf",
+      "line": 42,
+      "text": "locators",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/firewall.conf",
+      "line": 43,
+      "text": "locator loc77",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ids1.conf",
+      "line": 9,
+      "text": "ipv6 address fc00:1000:f2a1::2/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ids1.conf",
+      "line": 10,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ids1.conf",
+      "line": 11,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ids1.conf",
+      "line": 15,
+      "text": "ipv6 address fc00:1000:f2a2::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ids1.conf",
+      "line": 16,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ids1.conf",
+      "line": 17,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ids1.conf",
+      "line": 21,
+      "text": "ipv6 address fc00:1000:f2a3::1/64",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ids1.conf",
+      "line": 22,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ids1.conf",
+      "line": 23,
+      "text": "isis network point-to-point",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ids1.conf",
+      "line": 27,
+      "text": "ipv6 address fc00:1000:82::1/128",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ids1.conf",
+      "line": 28,
+      "text": "ipv6 router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ids1.conf",
+      "line": 31,
+      "text": "router isis CORE",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ids1.conf",
+      "line": 36,
+      "text": "segment-routing srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ids1.conf",
+      "line": 37,
+      "text": "locator loc82",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ids1.conf",
+      "line": 41,
+      "text": "segment-routing",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ids1.conf",
+      "line": 42,
+      "text": "srv6",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ids1.conf",
+      "line": 43,
+      "text": "locators",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/configs/SRv6/ids1.conf",
+      "line": 44,
+      "text": "locator loc82",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/deployment/srv6_bash/FW1.sh",
+      "line": 3,
+      "text": "ip -6 route replace fcbb:2000:77::/128 encap seg6local action End count dev eth1",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/deployment/srv6_bash/R1.sh",
+      "line": 3,
+      "text": "ip -6 route replace fcbb:2000:1::/128 encap seg6local action End count dev eth1",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/deployment/srv6_bash/R2.sh",
+      "line": 3,
+      "text": "ip -6 route replace fcbb:2000:2::/128 encap seg6local action End count dev eth1",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/deployment/srv6_bash/R3.sh",
+      "line": 3,
+      "text": "ip -6 route replace fcbb:2000:3::/128 encap seg6local action End count dev eth1",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/deployment/srv6_bash/R4.sh",
+      "line": 3,
+      "text": "ip -6 route replace fcbb:2000:4::/128 encap seg6local action End count dev eth1",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/deployment/srv6_bash/R5.sh",
+      "line": 3,
+      "text": "ip -6 route replace fcbb:2000:5::/128 encap seg6local action End count dev eth1",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/deployment/srv6_bash/R6.sh",
+      "line": 3,
+      "text": "ip -6 route replace fcbb:2000:6::/128 encap seg6local action End count dev eth1",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/deployment/srv6_bash/R7.sh",
+      "line": 3,
+      "text": "ip -6 route replace fcbb:2000:7::/128 encap seg6local action End count dev eth1",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/deployment/srv6_bash/R8.sh",
+      "line": 3,
+      "text": "ip -6 route replace fcbb:2000:8::/128 encap seg6local action End count dev eth1",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/deployment/srv6_bash/R9.sh",
+      "line": 3,
+      "text": "ip -6 route replace fcbb:2000:9::/128 encap seg6local action End count dev eth1",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/deployment/srv6_bash/edge1.sh",
+      "line": 4,
+      "text": "ip -6 route replace fcbb:2000:11:100::/128 encap seg6local action End.DX6 nh6 fc00:1000:c111::2 count dev eth1",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/deployment/srv6_bash/edge1.sh",
+      "line": 7,
+      "text": "ip -6 route replace fc00:1000:1213::10/128 encap seg6 mode encap segs fcbb:2000:82::,fcbb:2000:1::,fcbb:2000:7::,fcbb:2000:8::,fcbb:2000:77::,fcbb:2000:10:100:: dev eth2",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/deployment/srv6_bash/edge4.sh",
+      "line": 4,
+      "text": "ip -6 route replace fcbb:2000:10:100::/128 encap seg6local action End.DX6 nh6 fc00:1000:c210::2 count dev eth2",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/deployment/srv6_bash/edge4.sh",
+      "line": 7,
+      "text": "ip -6 route replace fc00:1000:1101::10/128 encap seg6 mode encap segs fcbb:2000:77::,fcbb:2000:8::,fcbb:2000:7::,fcbb:2000:1::,fcbb:2000:82::,fcbb:2000:11:100:: dev eth1",
+      "classification": "declaration_candidate_not_verified"
+    },
+    {
+      "file": "lab/deployment/srv6_bash/ids1.sh",
+      "line": 3,
+      "text": "ip -6 route replace fcbb:2000:82::/128 encap seg6local action End count dev eth1",
+      "classification": "declaration_candidate_not_verified"
+    }
+  ]
+}

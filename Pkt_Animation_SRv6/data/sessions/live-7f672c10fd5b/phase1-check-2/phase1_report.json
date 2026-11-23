@@ -1,0 +1,22 @@
+{
+  "phase": 1,
+  "created_at": "2026-11-23T10:56:20.466127+00:00",
+  "lab_name": "srv6-lab",
+  "declared_nodes": 23,
+  "mapped_running_nodes": 23,
+  "declared_links": 34,
+  "docker_status": "ok",
+  "policy_execution": "not_established_no_packet_capture",
+  "observation_levels": {
+    "OCP": "operational_state_collected_where_available",
+    "ON": "not_collected_phase1",
+    "ODP": "installed_forwarding_context_collected_where_available",
+    "OP": "not_collected_phase1",
+    "ONW": "not_collected_phase1"
+  },
+  "notes": [
+    "Configuration hints are not proof of installed behaviour.",
+    "Installed state is not proof of packet-specific execution.",
+    "Inspect per-command statuses before trusting collected state."
+  ]
+}

@@ -1,0 +1,621 @@
+{
+  "phase": 2,
+  "created_at": "2026-11-23T12:45:32.972064+00:00",
+  "scope": "all-links",
+  "capture_points": [
+    {
+      "node": "R1",
+      "interface": "eth1",
+      "container": "clab-srv6-lab-R1",
+      "links": [
+        "link-7"
+      ],
+      "container_id": "826f3623a6249db27307cd3ff363d1aa0e91090e61196a60b47e04d037f07394"
+    },
+    {
+      "node": "R1",
+      "interface": "eth2",
+      "container": "clab-srv6-lab-R1",
+      "links": [
+        "link-9"
+      ],
+      "container_id": "826f3623a6249db27307cd3ff363d1aa0e91090e61196a60b47e04d037f07394"
+    },
+    {
+      "node": "R1",
+      "interface": "eth3",
+      "container": "clab-srv6-lab-R1",
+      "links": [
+        "link-10"
+      ],
+      "container_id": "826f3623a6249db27307cd3ff363d1aa0e91090e61196a60b47e04d037f07394"
+    },
+    {
+      "node": "R1",
+      "interface": "eth4",
+      "container": "clab-srv6-lab-R1",
+      "links": [
+        "link-11"
+      ],
+      "container_id": "826f3623a6249db27307cd3ff363d1aa0e91090e61196a60b47e04d037f07394"
+    },
+    {
+      "node": "R2",
+      "interface": "eth1",
+      "container": "clab-srv6-lab-R2",
+      "links": [
+        "link-9"
+      ],
+      "container_id": "5df0561f078216bc1244a291bca3957a17e36f9222a97f005f06fa5572c479d0"
+    },
+    {
+      "node": "R2",
+      "interface": "eth2",
+      "container": "clab-srv6-lab-R2",
+      "links": [
+        "link-12"
+      ],
+      "container_id": "5df0561f078216bc1244a291bca3957a17e36f9222a97f005f06fa5572c479d0"
+    },
+    {
+      "node": "R2",
+      "interface": "eth3",
+      "container": "clab-srv6-lab-R2",
+      "links": [
+        "link-15"
+      ],
+      "container_id": "5df0561f078216bc1244a291bca3957a17e36f9222a97f005f06fa5572c479d0"
+    },
+    {
+      "node": "R2",
+      "interface": "eth4",
+      "container": "clab-srv6-lab-R2",
+      "links": [
+        "link-18"
+      ],
+      "container_id": "5df0561f078216bc1244a291bca3957a17e36f9222a97f005f06fa5572c479d0"
+    },
+    {
+      "node": "R2",
+      "interface": "eth5",
+      "container": "clab-srv6-lab-R2",
+      "links": [
+        "link-21"
+      ],
+      "container_id": "5df0561f078216bc1244a291bca3957a17e36f9222a97f005f06fa5572c479d0"
+    },
+    {
+      "node": "R2",
+      "interface": "eth6",
+      "container": "clab-srv6-lab-R2",
+      "links": [
+        "link-24"
+      ],
+      "container_id": "5df0561f078216bc1244a291bca3957a17e36f9222a97f005f06fa5572c479d0"
+    },
+    {
+      "node": "R3",
+      "interface": "eth1",
+      "container": "clab-srv6-lab-R3",
+      "links": [
+        "link-10"
+      ],
+      "container_id": "30f4c054b0a26cc51ee4191fa672e5233a67876befda40fba15466f327bfcd56"
+    },
+    {
+      "node": "R3",
+      "interface": "eth2",
+      "container": "clab-srv6-lab-R3",
+      "links": [
+        "link-13"
+      ],
+      "container_id": "30f4c054b0a26cc51ee4191fa672e5233a67876befda40fba15466f327bfcd56"
+    },
+    {
+      "node": "R3",
+      "interface": "eth3",
+      "container": "clab-srv6-lab-R3",
+      "links": [
+        "link-16"
+      ],
+      "container_id": "30f4c054b0a26cc51ee4191fa672e5233a67876befda40fba15466f327bfcd56"
+    },
+    {
+      "node": "R3",
+      "interface": "eth4",
+      "container": "clab-srv6-lab-R3",
+      "links": [
+        "link-19"
+      ],
+      "container_id": "30f4c054b0a26cc51ee4191fa672e5233a67876befda40fba15466f327bfcd56"
+    },
+    {
+      "node": "R3",
+      "interface": "eth5",
+      "container": "clab-srv6-lab-R3",
+      "links": [
+        "link-22"
+      ],
+      "container_id": "30f4c054b0a26cc51ee4191fa672e5233a67876befda40fba15466f327bfcd56"
+    },
+    {
+      "node": "R3",
+      "interface": "eth6",
+      "container": "clab-srv6-lab-R3",
+      "links": [
+        "link-25"
+      ],
+      "container_id": "30f4c054b0a26cc51ee4191fa672e5233a67876befda40fba15466f327bfcd56"
+    },
+    {
+      "node": "R4",
+      "interface": "eth1",
+      "container": "clab-srv6-lab-R4",
+      "links": [
+        "link-8"
+      ],
+      "container_id": "c490f1529ffd529670b411ebabcc6e226164a87ffe01caac6d42c4283380efb5"
+    },
+    {
+      "node": "R4",
+      "interface": "eth2",
+      "container": "clab-srv6-lab-R4",
+      "links": [
+        "link-12"
+      ],
+      "container_id": "c490f1529ffd529670b411ebabcc6e226164a87ffe01caac6d42c4283380efb5"
+    },
+    {
+      "node": "R4",
+      "interface": "eth3",
+      "container": "clab-srv6-lab-R4",
+      "links": [
+        "link-13"
+      ],
+      "container_id": "c490f1529ffd529670b411ebabcc6e226164a87ffe01caac6d42c4283380efb5"
+    },
+    {
+      "node": "R4",
+      "interface": "eth4",
+      "container": "clab-srv6-lab-R4",
+      "links": [
+        "link-14"
+      ],
+      "container_id": "c490f1529ffd529670b411ebabcc6e226164a87ffe01caac6d42c4283380efb5"
+    },
+    {
+      "node": "R5",
+      "interface": "eth1",
+      "container": "clab-srv6-lab-R5",
+      "links": [
+        "link-15"
+      ],
+      "container_id": "5164f9d2846a2e825e2928dc01b2600ef6f522b083e781174f26f1e482c65812"
+    },
+    {
+      "node": "R5",
+      "interface": "eth2",
+      "container": "clab-srv6-lab-R5",
+      "links": [
+        "link-16"
+      ],
+      "container_id": "5164f9d2846a2e825e2928dc01b2600ef6f522b083e781174f26f1e482c65812"
+    },
+    {
+      "node": "R5",
+      "interface": "eth3",
+      "container": "clab-srv6-lab-R5",
+      "links": [
+        "link-17"
+      ],
+      "container_id": "5164f9d2846a2e825e2928dc01b2600ef6f522b083e781174f26f1e482c65812"
+    },
+    {
+      "node": "R6",
+      "interface": "eth1",
+      "container": "clab-srv6-lab-R6",
+      "links": [
+        "link-18"
+      ],
+      "container_id": "aa8c25153e95991c8df86b4a62bb52bc7a3a39fc8dd5a4d36da25c9cb2d055e1"
+    },
+    {
+      "node": "R6",
+      "interface": "eth2",
+      "container": "clab-srv6-lab-R6",
+      "links": [
+        "link-19"
+      ],
+      "container_id": "aa8c25153e95991c8df86b4a62bb52bc7a3a39fc8dd5a4d36da25c9cb2d055e1"
+    },
+    {
+      "node": "R6",
+      "interface": "eth3",
+      "container": "clab-srv6-lab-R6",
+      "links": [
+        "link-20"
+      ],
+      "container_id": "aa8c25153e95991c8df86b4a62bb52bc7a3a39fc8dd5a4d36da25c9cb2d055e1"
+    },
+    {
+      "node": "R6",
+      "interface": "eth4",
+      "container": "clab-srv6-lab-R6",
+      "links": [
+        "link-27"
+      ],
+      "container_id": "aa8c25153e95991c8df86b4a62bb52bc7a3a39fc8dd5a4d36da25c9cb2d055e1"
+    },
+    {
+      "node": "R7",
+      "interface": "eth1",
+      "container": "clab-srv6-lab-R7",
+      "links": [
+        "link-11"
+      ],
+      "container_id": "fbcd7e64fcbecea790e17a3a800ba5ff7883679a73383b66f0d102bf1feaf19c"
+    },
+    {
+      "node": "R7",
+      "interface": "eth2",
+      "container": "clab-srv6-lab-R7",
+      "links": [
+        "link-14"
+      ],
+      "container_id": "fbcd7e64fcbecea790e17a3a800ba5ff7883679a73383b66f0d102bf1feaf19c"
+    },
+    {
+      "node": "R7",
+      "interface": "eth3",
+      "container": "clab-srv6-lab-R7",
+      "links": [
+        "link-17"
+      ],
+      "container_id": "fbcd7e64fcbecea790e17a3a800ba5ff7883679a73383b66f0d102bf1feaf19c"
+    },
+    {
+      "node": "R7",
+      "interface": "eth4",
+      "container": "clab-srv6-lab-R7",
+      "links": [
+        "link-20"
+      ],
+      "container_id": "fbcd7e64fcbecea790e17a3a800ba5ff7883679a73383b66f0d102bf1feaf19c"
+    },
+    {
+      "node": "R7",
+      "interface": "eth5",
+      "container": "clab-srv6-lab-R7",
+      "links": [
+        "link-23"
+      ],
+      "container_id": "fbcd7e64fcbecea790e17a3a800ba5ff7883679a73383b66f0d102bf1feaf19c"
+    },
+    {
+      "node": "R7",
+      "interface": "eth6",
+      "container": "clab-srv6-lab-R7",
+      "links": [
+        "link-26"
+      ],
+      "container_id": "fbcd7e64fcbecea790e17a3a800ba5ff7883679a73383b66f0d102bf1feaf19c"
+    },
+    {
+      "node": "R8",
+      "interface": "eth1",
+      "container": "clab-srv6-lab-R8",
+      "links": [
+        "link-21"
+      ],
+      "container_id": "cbadc16affc6757f39fbff3256f21b471ec9efcd934de6300108b1b0a7088472"
+    },
+    {
+      "node": "R8",
+      "interface": "eth2",
+      "container": "clab-srv6-lab-R8",
+      "links": [
+        "link-22"
+      ],
+      "container_id": "cbadc16affc6757f39fbff3256f21b471ec9efcd934de6300108b1b0a7088472"
+    },
+    {
+      "node": "R8",
+      "interface": "eth3",
+      "container": "clab-srv6-lab-R8",
+      "links": [
+        "link-23"
+      ],
+      "container_id": "cbadc16affc6757f39fbff3256f21b471ec9efcd934de6300108b1b0a7088472"
+    },
+    {
+      "node": "R8",
+      "interface": "eth4",
+      "container": "clab-srv6-lab-R8",
+      "links": [
+        "link-28"
+      ],
+      "container_id": "cbadc16affc6757f39fbff3256f21b471ec9efcd934de6300108b1b0a7088472"
+    },
+    {
+      "node": "R9",
+      "interface": "eth1",
+      "container": "clab-srv6-lab-R9",
+      "links": [
+        "link-24"
+      ],
+      "container_id": "f8e7bc43b16b14b707d95b295c370c01ce04d7790b811c5282422a5db673b097"
+    },
+    {
+      "node": "R9",
+      "interface": "eth2",
+      "container": "clab-srv6-lab-R9",
+      "links": [
+        "link-25"
+      ],
+      "container_id": "f8e7bc43b16b14b707d95b295c370c01ce04d7790b811c5282422a5db673b097"
+    },
+    {
+      "node": "R9",
+      "interface": "eth3",
+      "container": "clab-srv6-lab-R9",
+      "links": [
+        "link-26"
+      ],
+      "container_id": "f8e7bc43b16b14b707d95b295c370c01ce04d7790b811c5282422a5db673b097"
+    },
+    {
+      "node": "backup-server",
+      "interface": "eth1",
+      "container": "clab-srv6-lab-backup-server",
+      "links": [
+        "link-33"
+      ],
+      "container_id": "35b6285dd4c8169a0e1aa776752f2668e1f9ebac61f914889f360fe87712597b"
+    },
+    {
+      "node": "ce1",
+      "interface": "eth1",
+      "container": "clab-srv6-lab-ce1",
+      "links": [
+        "link-4"
+      ],
+      "container_id": "ba8254f53ed82358d386df690c2656273f55d56884175e64048e03bcc5330a21"
+    },
+    {
+      "node": "ce1",
+      "interface": "eth2",
+      "container": "clab-srv6-lab-ce1",
+      "links": [
+        "link-5"
+      ],
+      "container_id": "ba8254f53ed82358d386df690c2656273f55d56884175e64048e03bcc5330a21"
+    },
+    {
+      "node": "ce2",
+      "interface": "eth1",
+      "container": "clab-srv6-lab-ce2",
+      "links": [
+        "link-31"
+      ],
+      "container_id": "6fc959aec402ec0164481266ee60b836d85df3b1b6c4fc07cb9168fa4ba777a4"
+    },
+    {
+      "node": "ce2",
+      "interface": "eth2",
+      "container": "clab-srv6-lab-ce2",
+      "links": [
+        "link-30"
+      ],
+      "container_id": "6fc959aec402ec0164481266ee60b836d85df3b1b6c4fc07cb9168fa4ba777a4"
+    },
+    {
+      "node": "client1",
+      "interface": "eth1",
+      "container": "clab-srv6-lab-client1",
+      "links": [
+        "link-1"
+      ],
+      "container_id": "dcd6a0179a5555372f2a6079305f4af78cc3c90eb2bc24fbcca3d74b69764077"
+    },
+    {
+      "node": "client2",
+      "interface": "eth1",
+      "container": "clab-srv6-lab-client2",
+      "links": [
+        "link-2"
+      ],
+      "container_id": "a05e65c09068bbeaf62eb9167856d16adee401bb612fe6a365cbdfbefb992102"
+    },
+    {
+      "node": "client3",
+      "interface": "eth1",
+      "container": "clab-srv6-lab-client3",
+      "links": [
+        "link-3"
+      ],
+      "container_id": "f081927dc909197833523da931e8c80698d70809a2249dfa2089f4e39686bddf"
+    },
+    {
+      "node": "cloudserver",
+      "interface": "eth1",
+      "container": "clab-srv6-lab-cloudserver",
+      "links": [
+        "link-34"
+      ],
+      "container_id": "bd305d9e3d2c7efa0f845c563fb2caea88737b4bbca3c2ce085d0163c2ac598f"
+    },
+    {
+      "node": "edge1",
+      "interface": "eth1",
+      "container": "clab-srv6-lab-edge1",
+      "links": [
+        "link-5"
+      ],
+      "container_id": "901cca12237c52922bf0b6ca2d1d83dc4c2a3a018dabe0546d8c5f696c1b43d6"
+    },
+    {
+      "node": "edge1",
+      "interface": "eth2",
+      "container": "clab-srv6-lab-edge1",
+      "links": [
+        "link-6"
+      ],
+      "container_id": "901cca12237c52922bf0b6ca2d1d83dc4c2a3a018dabe0546d8c5f696c1b43d6"
+    },
+    {
+      "node": "edge4",
+      "interface": "eth1",
+      "container": "clab-srv6-lab-edge4",
+      "links": [
+        "link-29"
+      ],
+      "container_id": "a57f9ed4db8785dc80755b9067e3ee1ae7cbf88dc0b71a6d78c5ae69348d11fa"
+    },
+    {
+      "node": "edge4",
+      "interface": "eth2",
+      "container": "clab-srv6-lab-edge4",
+      "links": [
+        "link-30"
+      ],
+      "container_id": "a57f9ed4db8785dc80755b9067e3ee1ae7cbf88dc0b71a6d78c5ae69348d11fa"
+    },
+    {
+      "node": "firewall",
+      "interface": "eth1",
+      "container": "clab-srv6-lab-firewall",
+      "links": [
+        "link-27"
+      ],
+      "container_id": "6b065918ea48467d6ea505b10fe12d0475939fce7842249f06a46d2e80cb0648"
+    },
+    {
+      "node": "firewall",
+      "interface": "eth2",
+      "container": "clab-srv6-lab-firewall",
+      "links": [
+        "link-28"
+      ],
+      "container_id": "6b065918ea48467d6ea505b10fe12d0475939fce7842249f06a46d2e80cb0648"
+    },
+    {
+      "node": "firewall",
+      "interface": "eth3",
+      "container": "clab-srv6-lab-firewall",
+      "links": [
+        "link-29"
+      ],
+      "container_id": "6b065918ea48467d6ea505b10fe12d0475939fce7842249f06a46d2e80cb0648"
+    },
+    {
+      "node": "ids1",
+      "interface": "eth1",
+      "container": "clab-srv6-lab-ids1",
+      "links": [
+        "link-6"
+      ],
+      "container_id": "dc3902aa0b2efe7ba07615822046884cb092dd4511fe35fec55b169b4bc17713"
+    },
+    {
+      "node": "ids1",
+      "interface": "eth2",
+      "container": "clab-srv6-lab-ids1",
+      "links": [
+        "link-7"
+      ],
+      "container_id": "dc3902aa0b2efe7ba07615822046884cb092dd4511fe35fec55b169b4bc17713"
+    },
+    {
+      "node": "ids1",
+      "interface": "eth3",
+      "container": "clab-srv6-lab-ids1",
+      "links": [
+        "link-8"
+      ],
+      "container_id": "dc3902aa0b2efe7ba07615822046884cb092dd4511fe35fec55b169b4bc17713"
+    },
+    {
+      "node": "sw1",
+      "interface": "eth1",
+      "container": "clab-srv6-lab-sw1",
+      "links": [
+        "link-1"
+      ],
+      "container_id": "60fb3e8ec87e961afa82cf368ca33e3ee7583ffce5393bf0ff3905b4c705dd1a"
+    },
+    {
+      "node": "sw1",
+      "interface": "eth2",
+      "container": "clab-srv6-lab-sw1",
+      "links": [
+        "link-2"
+      ],
+      "container_id": "60fb3e8ec87e961afa82cf368ca33e3ee7583ffce5393bf0ff3905b4c705dd1a"
+    },
+    {
+      "node": "sw1",
+      "interface": "eth3",
+      "container": "clab-srv6-lab-sw1",
+      "links": [
+        "link-3"
+      ],
+      "container_id": "60fb3e8ec87e961afa82cf368ca33e3ee7583ffce5393bf0ff3905b4c705dd1a"
+    },
+    {
+      "node": "sw1",
+      "interface": "eth4",
+      "container": "clab-srv6-lab-sw1",
+      "links": [
+        "link-4"
+      ],
+      "container_id": "60fb3e8ec87e961afa82cf368ca33e3ee7583ffce5393bf0ff3905b4c705dd1a"
+    },
+    {
+      "node": "sw2",
+      "interface": "eth1",
+      "container": "clab-srv6-lab-sw2",
+      "links": [
+        "link-31"
+      ],
+      "container_id": "57193915c915c1ac10d2db32c562c981d789c6e8274d46c81bfb8edf3d07a7ac"
+    },
+    {
+      "node": "sw2",
+      "interface": "eth2",
+      "container": "clab-srv6-lab-sw2",
+      "links": [
+        "link-32"
+      ],
+      "container_id": "57193915c915c1ac10d2db32c562c981d789c6e8274d46c81bfb8edf3d07a7ac"
+    },
+    {
+      "node": "sw2",
+      "interface": "eth3",
+      "container": "clab-srv6-lab-sw2",
+      "links": [
+        "link-33"
+      ],
+      "container_id": "57193915c915c1ac10d2db32c562c981d789c6e8274d46c81bfb8edf3d07a7ac"
+    },
+    {
+      "node": "sw2",
+      "interface": "eth4",
+      "container": "clab-srv6-lab-sw2",
+      "links": [
+        "link-34"
+      ],
+      "container_id": "57193915c915c1ac10d2db32c562c981d789c6e8274d46c81bfb8edf3d07a7ac"
+    },
+    {
+      "node": "webserver",
+      "interface": "eth1",
+      "container": "clab-srv6-lab-webserver",
+      "links": [
+        "link-32"
+      ],
+      "container_id": "b00094226c12de3d56138def295f3a835e8619d83c74af2111d1814dbb0c4c26"
+    }
+  ],
+  "unresolved": [],
+  "note": "These are declared data-link endpoints, not verified packet processing points."
+}

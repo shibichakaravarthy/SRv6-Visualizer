@@ -1,0 +1,4625 @@
+{
+  "schema_version": "journeys-v1",
+  "probe": {
+    "source_node": "client1",
+    "destination": "fc00:1000:1213::10",
+    "count": 1,
+    "command_status": "command_ok",
+    "output": "PATTERN: 0xc6ebd44a896842f8\nPING fc00:1000:1213::10 (fc00:1000:1213::10) 56 data bytes\n64 bytes from fc00:1000:1213::10: icmp_seq=1 ttl=61 time=0.556 ms\n\n--- fc00:1000:1213::10 ping statistics ---\n1 packets transmitted, 1 received, 0% packet loss, time 0ms\nrtt min/avg/max/mdev = 0.556/0.556/0.556/0.000 ms",
+    "session_id": "7260591e9600"
+  },
+  "pings": [
+    {
+      "icmp_id": 758,
+      "sequence": 1,
+      "request": "request-758-1",
+      "reply": "reply-758-1",
+      "status": "replied"
+    }
+  ],
+  "journeys": [
+    {
+      "direction": "request",
+      "packet": {
+        "type": "echo_request",
+        "name": "Echo Request #1",
+        "icmp_id": 758,
+        "sequence": 1,
+        "src": "fc00:1000:1101::10",
+        "dst": "fc00:1000:1213::10",
+        "payload_sha256": "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd"
+      },
+      "src_node": "client1",
+      "dst_node": "webserver",
+      "outcome": "delivered",
+      "complete": true,
+      "steps": [
+        {
+          "node": "client1",
+          "role": "host",
+          "in_interface": null,
+          "out_interface": "eth1",
+          "link_in": null,
+          "link_out": {
+            "id": "link-1",
+            "to_node": "sw1",
+            "to_interface": "eth1"
+          },
+          "action": {
+            "code": "sent",
+            "srv6_behavior": null,
+            "label": "Sent"
+          },
+          "headers": {
+            "before": null,
+            "after": [
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 64,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": null,
+          "timestamps_ns": {
+            "in": null,
+            "out": "1795432390216918000"
+          },
+          "five_levels": {
+            "OCP": "not_applicable",
+            "ON": "observed",
+            "ODP": "not_applicable",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": null,
+            "egress": {
+              "observation_id": "client1:eth1:3",
+              "node": "client1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-45.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390216918000",
+              "frame_sha256": "6a66fbf6dad46812b7e4a209a83faa594aca635cec98adfaedc8e50ff07f7172",
+              "ethernet": {
+                "src": "aa:c1:ab:f9:36:c9",
+                "dst": "aa:c1:ab:5f:ce:6c"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": null,
+            "departure_peer": {
+              "observation_id": "sw1:eth1:3",
+              "node": "sw1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-59.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390216918000",
+              "frame_sha256": "6a66fbf6dad46812b7e4a209a83faa594aca635cec98adfaedc8e50ff07f7172",
+              "ethernet": {
+                "src": "aa:c1:ab:f9:36:c9",
+                "dst": "aa:c1:ab:5f:ce:6c"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1213::10",
+          "explanation": "client1 sends the Echo Request #1 toward webserver.",
+          "status": "observed",
+          "step": 1
+        },
+        {
+          "node": "sw1",
+          "role": "bridge",
+          "in_interface": "eth1",
+          "out_interface": "eth4",
+          "link_in": {
+            "id": "link-1",
+            "from_node": "client1",
+            "from_interface": "eth1",
+            "to_interface": "eth1",
+            "basis": "source_mac"
+          },
+          "link_out": {
+            "id": "link-4",
+            "to_node": "ce1",
+            "to_interface": "eth1"
+          },
+          "action": {
+            "code": "l2_switch",
+            "srv6_behavior": null,
+            "label": "Switched (layer 2)"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 64,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 64,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": null,
+          "timestamps_ns": {
+            "in": "1795432390216918000",
+            "out": "1795432390216919000"
+          },
+          "five_levels": {
+            "OCP": "not_applicable",
+            "ON": "observed",
+            "ODP": "not_applicable",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "sw1:eth1:3",
+              "node": "sw1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-59.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390216918000",
+              "frame_sha256": "6a66fbf6dad46812b7e4a209a83faa594aca635cec98adfaedc8e50ff07f7172",
+              "ethernet": {
+                "src": "aa:c1:ab:f9:36:c9",
+                "dst": "aa:c1:ab:5f:ce:6c"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": {
+              "observation_id": "sw1:eth4:3",
+              "node": "sw1",
+              "interface": "eth4",
+              "capture_file": "captures/srv6cap-7260591e9600-62.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390216919000",
+              "frame_sha256": "6a66fbf6dad46812b7e4a209a83faa594aca635cec98adfaedc8e50ff07f7172",
+              "ethernet": {
+                "src": "aa:c1:ab:f9:36:c9",
+                "dst": "aa:c1:ab:5f:ce:6c"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": {
+              "observation_id": "client1:eth1:3",
+              "node": "client1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-45.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390216918000",
+              "frame_sha256": "6a66fbf6dad46812b7e4a209a83faa594aca635cec98adfaedc8e50ff07f7172",
+              "ethernet": {
+                "src": "aa:c1:ab:f9:36:c9",
+                "dst": "aa:c1:ab:5f:ce:6c"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": {
+              "observation_id": "ce1:eth1:3",
+              "node": "ce1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-41.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390216920000",
+              "frame_sha256": "6a66fbf6dad46812b7e4a209a83faa594aca635cec98adfaedc8e50ff07f7172",
+              "ethernet": {
+                "src": "aa:c1:ab:f9:36:c9",
+                "dst": "aa:c1:ab:5f:ce:6c"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1213::10",
+          "explanation": "Switch sw1 passes the same Ethernet frame on; the IPv6 packet is not changed.",
+          "status": "observed",
+          "step": 2
+        },
+        {
+          "node": "ce1",
+          "role": "router",
+          "in_interface": "eth1",
+          "out_interface": "eth2",
+          "link_in": {
+            "id": "link-4",
+            "from_node": "sw1",
+            "from_interface": "eth4",
+            "to_interface": "eth1",
+            "basis": "destination_mac"
+          },
+          "link_out": {
+            "id": "link-5",
+            "to_node": "edge1",
+            "to_interface": "eth1"
+          },
+          "action": {
+            "code": "ipv6_forward",
+            "srv6_behavior": null,
+            "label": "Forwarded (IPv6)"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 64,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": null,
+          "timestamps_ns": {
+            "in": "1795432390216920000",
+            "out": "1795432390216930000"
+          },
+          "five_levels": {
+            "OCP": "not_applicable",
+            "ON": "observed",
+            "ODP": "consistent",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "ce1:eth1:3",
+              "node": "ce1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-41.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390216920000",
+              "frame_sha256": "6a66fbf6dad46812b7e4a209a83faa594aca635cec98adfaedc8e50ff07f7172",
+              "ethernet": {
+                "src": "aa:c1:ab:f9:36:c9",
+                "dst": "aa:c1:ab:5f:ce:6c"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": {
+              "observation_id": "ce1:eth2:1",
+              "node": "ce1",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-42.pcap",
+              "frame": 1,
+              "timestamp_ns": "1795432390216930000",
+              "frame_sha256": "d49efec593442b042951517f3ead7a28b4751c1dd9976ab9cde0949bedfd6f61",
+              "ethernet": {
+                "src": "aa:c1:ab:04:3f:4f",
+                "dst": "aa:c1:ab:34:c3:4e"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": {
+              "observation_id": "sw1:eth4:3",
+              "node": "sw1",
+              "interface": "eth4",
+              "capture_file": "captures/srv6cap-7260591e9600-62.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390216919000",
+              "frame_sha256": "6a66fbf6dad46812b7e4a209a83faa594aca635cec98adfaedc8e50ff07f7172",
+              "ethernet": {
+                "src": "aa:c1:ab:f9:36:c9",
+                "dst": "aa:c1:ab:5f:ce:6c"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": {
+              "observation_id": "edge1:eth1:1",
+              "node": "edge1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-49.pcap",
+              "frame": 1,
+              "timestamp_ns": "1795432390216935000",
+              "frame_sha256": "d49efec593442b042951517f3ead7a28b4751c1dd9976ab9cde0949bedfd6f61",
+              "ethernet": {
+                "src": "aa:c1:ab:04:3f:4f",
+                "dst": "aa:c1:ab:34:c3:4e"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [
+              {
+                "node": "ce1",
+                "dst": "fc00:1000:1213::/64",
+                "devices": [
+                  "eth2"
+                ],
+                "gateway": "fe80::a8c1:abff:fe34:c34e",
+                "protocol": "isis",
+                "encap": null,
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              }
+            ],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1213::10",
+          "explanation": "ce1 forwards the packet using its IPv6 routing table; only the hop limit changes.",
+          "status": "corroborated",
+          "step": 3
+        },
+        {
+          "node": "edge1",
+          "role": "router",
+          "in_interface": "eth1",
+          "out_interface": "eth2",
+          "link_in": {
+            "id": "link-5",
+            "from_node": "ce1",
+            "from_interface": "eth2",
+            "to_interface": "eth1",
+            "basis": "source_mac"
+          },
+          "link_out": {
+            "id": "link-6",
+            "to_node": "ids1",
+            "to_interface": "eth1"
+          },
+          "action": {
+            "code": "srv6_encap",
+            "srv6_behavior": "H.Encaps",
+            "label": "SRv6 encapsulated"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:82::",
+                "hop_limit": 62,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 5,
+                  "segments": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": {
+            "before": null,
+            "after": {
+              "active_sid": "fcbb:2000:82::",
+              "segments_left": 5,
+              "segments": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ]
+            },
+            "next_sid": "fcbb:2000:82::",
+            "next_sid_owner": "ids1"
+          },
+          "timestamps_ns": {
+            "in": "1795432390216935000",
+            "out": "1795432390216967000"
+          },
+          "five_levels": {
+            "OCP": "matched",
+            "ON": "observed",
+            "ODP": "consistent",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "edge1:eth1:1",
+              "node": "edge1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-49.pcap",
+              "frame": 1,
+              "timestamp_ns": "1795432390216935000",
+              "frame_sha256": "d49efec593442b042951517f3ead7a28b4751c1dd9976ab9cde0949bedfd6f61",
+              "ethernet": {
+                "src": "aa:c1:ab:04:3f:4f",
+                "dst": "aa:c1:ab:34:c3:4e"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": {
+              "observation_id": "edge1:eth2:1",
+              "node": "edge1",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-50.pcap",
+              "frame": 1,
+              "timestamp_ns": "1795432390216967000",
+              "frame_sha256": "7c523c42edb83e731e8b4a8bc5f4f9383b102256cfa45d8e7497eae211448338",
+              "ethernet": {
+                "src": "aa:c1:ab:a7:66:20",
+                "dst": "aa:c1:ab:29:74:a6"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": {
+              "observation_id": "ce1:eth2:1",
+              "node": "ce1",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-42.pcap",
+              "frame": 1,
+              "timestamp_ns": "1795432390216930000",
+              "frame_sha256": "d49efec593442b042951517f3ead7a28b4751c1dd9976ab9cde0949bedfd6f61",
+              "ethernet": {
+                "src": "aa:c1:ab:04:3f:4f",
+                "dst": "aa:c1:ab:34:c3:4e"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": {
+              "observation_id": "ids1:eth1:1",
+              "node": "ids1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-56.pcap",
+              "frame": 1,
+              "timestamp_ns": "1795432390216971000",
+              "frame_sha256": "7c523c42edb83e731e8b4a8bc5f4f9383b102256cfa45d8e7497eae211448338",
+              "ethernet": {
+                "src": "aa:c1:ab:a7:66:20",
+                "dst": "aa:c1:ab:29:74:a6"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [
+              {
+                "node": "edge1",
+                "dst": "fc00:1000:1213::10",
+                "devices": [
+                  "eth2"
+                ],
+                "gateway": null,
+                "protocol": "boot",
+                "encap": {
+                  "kind": "seg6",
+                  "mode": "encap",
+                  "segs": [
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:10:100::"
+                  ]
+                },
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              }
+            ],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1213::10",
+          "explanation": "edge1 wraps the original packet in a new IPv6 header with a Segment Routing Header of 6 segments (installed SRv6 policy matches). The first segment to visit is fcbb:2000:82::.",
+          "status": "corroborated",
+          "step": 4
+        },
+        {
+          "node": "ids1",
+          "role": "router",
+          "in_interface": "eth1",
+          "out_interface": "eth2",
+          "link_in": {
+            "id": "link-6",
+            "from_node": "edge1",
+            "from_interface": "eth2",
+            "to_interface": "eth1",
+            "basis": "source_mac"
+          },
+          "link_out": {
+            "id": "link-7",
+            "to_node": "R1",
+            "to_interface": "eth1"
+          },
+          "action": {
+            "code": "srv6_end",
+            "srv6_behavior": "End",
+            "label": "SRv6 SID processed"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:82::",
+                "hop_limit": 62,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 5,
+                  "segments": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:1::",
+                "hop_limit": 61,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 4,
+                  "segments": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": {
+            "before": {
+              "active_sid": "fcbb:2000:82::",
+              "segments_left": 5,
+              "segments": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ]
+            },
+            "after": {
+              "active_sid": "fcbb:2000:1::",
+              "segments_left": 4,
+              "segments": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ]
+            },
+            "next_sid": "fcbb:2000:1::",
+            "next_sid_owner": "R1"
+          },
+          "timestamps_ns": {
+            "in": "1795432390216971000",
+            "out": "1795432390217028000"
+          },
+          "five_levels": {
+            "OCP": "matched",
+            "ON": "observed",
+            "ODP": "consistent",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "ids1:eth1:1",
+              "node": "ids1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-56.pcap",
+              "frame": 1,
+              "timestamp_ns": "1795432390216971000",
+              "frame_sha256": "7c523c42edb83e731e8b4a8bc5f4f9383b102256cfa45d8e7497eae211448338",
+              "ethernet": {
+                "src": "aa:c1:ab:a7:66:20",
+                "dst": "aa:c1:ab:29:74:a6"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": {
+              "observation_id": "ids1:eth2:3",
+              "node": "ids1",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-57.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390217028000",
+              "frame_sha256": "c3854b39e3fb675171a85f826af681f3bb4939685f488512143c8fb71ef8fb46",
+              "ethernet": {
+                "src": "aa:c1:ab:6e:d0:fd",
+                "dst": "aa:c1:ab:84:2f:5d"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": {
+              "observation_id": "edge1:eth2:1",
+              "node": "edge1",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-50.pcap",
+              "frame": 1,
+              "timestamp_ns": "1795432390216967000",
+              "frame_sha256": "7c523c42edb83e731e8b4a8bc5f4f9383b102256cfa45d8e7497eae211448338",
+              "ethernet": {
+                "src": "aa:c1:ab:a7:66:20",
+                "dst": "aa:c1:ab:29:74:a6"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": {
+              "observation_id": "R1:eth1:3",
+              "node": "R1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-0.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390217028000",
+              "frame_sha256": "c3854b39e3fb675171a85f826af681f3bb4939685f488512143c8fb71ef8fb46",
+              "ethernet": {
+                "src": "aa:c1:ab:6e:d0:fd",
+                "dst": "aa:c1:ab:84:2f:5d"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [
+              {
+                "node": "ids1",
+                "dst": "fcbb:2000:82::",
+                "devices": [
+                  "eth1"
+                ],
+                "gateway": null,
+                "protocol": "boot",
+                "encap": {
+                  "kind": "seg6local",
+                  "action": "End"
+                },
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              },
+              {
+                "node": "ids1",
+                "dst": "fcbb:2000:1::/48",
+                "devices": [
+                  "eth2"
+                ],
+                "gateway": "fe80::a8c1:abff:fe84:2f5d",
+                "protocol": "isis",
+                "encap": null,
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              }
+            ],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1213::10",
+          "explanation": "ids1 owns the active SID fcbb:2000:82::. It lowers Segments Left from 5 to 4 and sends the packet to the next SID fcbb:2000:1:: (R1).",
+          "status": "corroborated",
+          "step": 5
+        },
+        {
+          "node": "R1",
+          "role": "router",
+          "in_interface": "eth1",
+          "out_interface": "eth4",
+          "link_in": {
+            "id": "link-7",
+            "from_node": "ids1",
+            "from_interface": "eth2",
+            "to_interface": "eth1",
+            "basis": "source_mac"
+          },
+          "link_out": {
+            "id": "link-11",
+            "to_node": "R7",
+            "to_interface": "eth1"
+          },
+          "action": {
+            "code": "srv6_end",
+            "srv6_behavior": "End",
+            "label": "SRv6 SID processed"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:1::",
+                "hop_limit": 61,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 4,
+                  "segments": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:7::",
+                "hop_limit": 60,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 3,
+                  "segments": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": {
+            "before": {
+              "active_sid": "fcbb:2000:1::",
+              "segments_left": 4,
+              "segments": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ]
+            },
+            "after": {
+              "active_sid": "fcbb:2000:7::",
+              "segments_left": 3,
+              "segments": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ]
+            },
+            "next_sid": "fcbb:2000:7::",
+            "next_sid_owner": "R7"
+          },
+          "timestamps_ns": {
+            "in": "1795432390217028000",
+            "out": "1795432390217075000"
+          },
+          "five_levels": {
+            "OCP": "matched",
+            "ON": "observed",
+            "ODP": "consistent",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "R1:eth1:3",
+              "node": "R1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-0.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390217028000",
+              "frame_sha256": "c3854b39e3fb675171a85f826af681f3bb4939685f488512143c8fb71ef8fb46",
+              "ethernet": {
+                "src": "aa:c1:ab:6e:d0:fd",
+                "dst": "aa:c1:ab:84:2f:5d"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": {
+              "observation_id": "R1:eth4:3",
+              "node": "R1",
+              "interface": "eth4",
+              "capture_file": "captures/srv6cap-7260591e9600-3.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390217075000",
+              "frame_sha256": "9707fe6e5f96137792a8c8bc631c72eb885846409b2f3c8f4b19fb4ac49a3856",
+              "ethernet": {
+                "src": "aa:c1:ab:78:3e:d9",
+                "dst": "aa:c1:ab:7b:43:44"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": {
+              "observation_id": "ids1:eth2:3",
+              "node": "ids1",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-57.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390217028000",
+              "frame_sha256": "c3854b39e3fb675171a85f826af681f3bb4939685f488512143c8fb71ef8fb46",
+              "ethernet": {
+                "src": "aa:c1:ab:6e:d0:fd",
+                "dst": "aa:c1:ab:84:2f:5d"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": {
+              "observation_id": "R7:eth1:3",
+              "node": "R7",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-27.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390217075000",
+              "frame_sha256": "9707fe6e5f96137792a8c8bc631c72eb885846409b2f3c8f4b19fb4ac49a3856",
+              "ethernet": {
+                "src": "aa:c1:ab:78:3e:d9",
+                "dst": "aa:c1:ab:7b:43:44"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [
+              {
+                "node": "R1",
+                "dst": "fcbb:2000:1::",
+                "devices": [
+                  "eth1"
+                ],
+                "gateway": null,
+                "protocol": "boot",
+                "encap": {
+                  "kind": "seg6local",
+                  "action": "End"
+                },
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              },
+              {
+                "node": "R1",
+                "dst": "fcbb:2000:7::/48",
+                "devices": [
+                  "eth4"
+                ],
+                "gateway": "fe80::a8c1:abff:fe7b:4344",
+                "protocol": "isis",
+                "encap": null,
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              }
+            ],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1213::10",
+          "explanation": "R1 owns the active SID fcbb:2000:1::. It lowers Segments Left from 4 to 3 and sends the packet to the next SID fcbb:2000:7:: (R7).",
+          "status": "corroborated",
+          "step": 6
+        },
+        {
+          "node": "R7",
+          "role": "router",
+          "in_interface": "eth1",
+          "out_interface": "eth5",
+          "link_in": {
+            "id": "link-11",
+            "from_node": "R1",
+            "from_interface": "eth4",
+            "to_interface": "eth1",
+            "basis": "source_mac"
+          },
+          "link_out": {
+            "id": "link-23",
+            "to_node": "R8",
+            "to_interface": "eth3"
+          },
+          "action": {
+            "code": "srv6_end",
+            "srv6_behavior": "End",
+            "label": "SRv6 SID processed"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:7::",
+                "hop_limit": 60,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 3,
+                  "segments": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:8::",
+                "hop_limit": 59,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 2,
+                  "segments": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": {
+            "before": {
+              "active_sid": "fcbb:2000:7::",
+              "segments_left": 3,
+              "segments": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ]
+            },
+            "after": {
+              "active_sid": "fcbb:2000:8::",
+              "segments_left": 2,
+              "segments": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ]
+            },
+            "next_sid": "fcbb:2000:8::",
+            "next_sid_owner": "R8"
+          },
+          "timestamps_ns": {
+            "in": "1795432390217075000",
+            "out": "1795432390217082000"
+          },
+          "five_levels": {
+            "OCP": "matched",
+            "ON": "observed",
+            "ODP": "consistent",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "R7:eth1:3",
+              "node": "R7",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-27.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390217075000",
+              "frame_sha256": "9707fe6e5f96137792a8c8bc631c72eb885846409b2f3c8f4b19fb4ac49a3856",
+              "ethernet": {
+                "src": "aa:c1:ab:78:3e:d9",
+                "dst": "aa:c1:ab:7b:43:44"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": {
+              "observation_id": "R7:eth5:1",
+              "node": "R7",
+              "interface": "eth5",
+              "capture_file": "captures/srv6cap-7260591e9600-31.pcap",
+              "frame": 1,
+              "timestamp_ns": "1795432390217082000",
+              "frame_sha256": "7bc3babe2d7cd7dc4c3dc64e6faa554097ff6de596f2a62c66c4ac4b98b2ba51",
+              "ethernet": {
+                "src": "aa:c1:ab:42:e4:38",
+                "dst": "aa:c1:ab:4c:d8:94"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": {
+              "observation_id": "R1:eth4:3",
+              "node": "R1",
+              "interface": "eth4",
+              "capture_file": "captures/srv6cap-7260591e9600-3.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390217075000",
+              "frame_sha256": "9707fe6e5f96137792a8c8bc631c72eb885846409b2f3c8f4b19fb4ac49a3856",
+              "ethernet": {
+                "src": "aa:c1:ab:78:3e:d9",
+                "dst": "aa:c1:ab:7b:43:44"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": {
+              "observation_id": "R8:eth3:1",
+              "node": "R8",
+              "interface": "eth3",
+              "capture_file": "captures/srv6cap-7260591e9600-35.pcap",
+              "frame": 1,
+              "timestamp_ns": "1795432390217084000",
+              "frame_sha256": "7bc3babe2d7cd7dc4c3dc64e6faa554097ff6de596f2a62c66c4ac4b98b2ba51",
+              "ethernet": {
+                "src": "aa:c1:ab:42:e4:38",
+                "dst": "aa:c1:ab:4c:d8:94"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [
+              {
+                "node": "R7",
+                "dst": "fcbb:2000:7::",
+                "devices": [
+                  "eth1"
+                ],
+                "gateway": null,
+                "protocol": "boot",
+                "encap": {
+                  "kind": "seg6local",
+                  "action": "End"
+                },
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              },
+              {
+                "node": "R7",
+                "dst": "fcbb:2000:8::/48",
+                "devices": [
+                  "eth5"
+                ],
+                "gateway": "fe80::a8c1:abff:fe4c:d894",
+                "protocol": "isis",
+                "encap": null,
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              }
+            ],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1213::10",
+          "explanation": "R7 owns the active SID fcbb:2000:7::. It lowers Segments Left from 3 to 2 and sends the packet to the next SID fcbb:2000:8:: (R8).",
+          "status": "corroborated",
+          "step": 7
+        },
+        {
+          "node": "R8",
+          "role": "router",
+          "in_interface": "eth3",
+          "out_interface": "eth4",
+          "link_in": {
+            "id": "link-23",
+            "from_node": "R7",
+            "from_interface": "eth5",
+            "to_interface": "eth3",
+            "basis": "source_mac"
+          },
+          "link_out": {
+            "id": "link-28",
+            "to_node": "firewall",
+            "to_interface": "eth2"
+          },
+          "action": {
+            "code": "srv6_end",
+            "srv6_behavior": "End",
+            "label": "SRv6 SID processed"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:8::",
+                "hop_limit": 59,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 2,
+                  "segments": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:77::",
+                "hop_limit": 58,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 1,
+                  "segments": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": {
+            "before": {
+              "active_sid": "fcbb:2000:8::",
+              "segments_left": 2,
+              "segments": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ]
+            },
+            "after": {
+              "active_sid": "fcbb:2000:77::",
+              "segments_left": 1,
+              "segments": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ]
+            },
+            "next_sid": "fcbb:2000:77::",
+            "next_sid_owner": "firewall"
+          },
+          "timestamps_ns": {
+            "in": "1795432390217084000",
+            "out": "1795432390217098000"
+          },
+          "five_levels": {
+            "OCP": "matched",
+            "ON": "observed",
+            "ODP": "consistent",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "R8:eth3:1",
+              "node": "R8",
+              "interface": "eth3",
+              "capture_file": "captures/srv6cap-7260591e9600-35.pcap",
+              "frame": 1,
+              "timestamp_ns": "1795432390217084000",
+              "frame_sha256": "7bc3babe2d7cd7dc4c3dc64e6faa554097ff6de596f2a62c66c4ac4b98b2ba51",
+              "ethernet": {
+                "src": "aa:c1:ab:42:e4:38",
+                "dst": "aa:c1:ab:4c:d8:94"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": {
+              "observation_id": "R8:eth4:1",
+              "node": "R8",
+              "interface": "eth4",
+              "capture_file": "captures/srv6cap-7260591e9600-36.pcap",
+              "frame": 1,
+              "timestamp_ns": "1795432390217098000",
+              "frame_sha256": "a04ae0e9719dc9058f0d2d4c51e3126b3b2b16d52f5b77d09a09e6a59c6c167f",
+              "ethernet": {
+                "src": "aa:c1:ab:7c:fb:80",
+                "dst": "aa:c1:ab:a5:98:85"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": {
+              "observation_id": "R7:eth5:1",
+              "node": "R7",
+              "interface": "eth5",
+              "capture_file": "captures/srv6cap-7260591e9600-31.pcap",
+              "frame": 1,
+              "timestamp_ns": "1795432390217082000",
+              "frame_sha256": "7bc3babe2d7cd7dc4c3dc64e6faa554097ff6de596f2a62c66c4ac4b98b2ba51",
+              "ethernet": {
+                "src": "aa:c1:ab:42:e4:38",
+                "dst": "aa:c1:ab:4c:d8:94"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": {
+              "observation_id": "firewall:eth2:1",
+              "node": "firewall",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-54.pcap",
+              "frame": 1,
+              "timestamp_ns": "1795432390217102000",
+              "frame_sha256": "a04ae0e9719dc9058f0d2d4c51e3126b3b2b16d52f5b77d09a09e6a59c6c167f",
+              "ethernet": {
+                "src": "aa:c1:ab:7c:fb:80",
+                "dst": "aa:c1:ab:a5:98:85"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [
+              {
+                "node": "R8",
+                "dst": "fcbb:2000:8::",
+                "devices": [
+                  "eth1"
+                ],
+                "gateway": null,
+                "protocol": "boot",
+                "encap": {
+                  "kind": "seg6local",
+                  "action": "End"
+                },
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              },
+              {
+                "node": "R8",
+                "dst": "fcbb:2000:77::/48",
+                "devices": [
+                  "eth4"
+                ],
+                "gateway": "fe80::a8c1:abff:fea5:9885",
+                "protocol": "isis",
+                "encap": null,
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              }
+            ],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1213::10",
+          "explanation": "R8 owns the active SID fcbb:2000:8::. It lowers Segments Left from 2 to 1 and sends the packet to the next SID fcbb:2000:77:: (firewall).",
+          "status": "corroborated",
+          "step": 8
+        },
+        {
+          "node": "firewall",
+          "role": "router",
+          "in_interface": "eth2",
+          "out_interface": "eth3",
+          "link_in": {
+            "id": "link-28",
+            "from_node": "R8",
+            "from_interface": "eth4",
+            "to_interface": "eth2",
+            "basis": "source_mac"
+          },
+          "link_out": {
+            "id": "link-29",
+            "to_node": "edge4",
+            "to_interface": "eth1"
+          },
+          "action": {
+            "code": "srv6_end",
+            "srv6_behavior": "End",
+            "label": "SRv6 SID processed"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:77::",
+                "hop_limit": 58,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 1,
+                  "segments": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:10:100::",
+                "hop_limit": 57,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 0,
+                  "segments": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": {
+            "before": {
+              "active_sid": "fcbb:2000:77::",
+              "segments_left": 1,
+              "segments": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ]
+            },
+            "after": {
+              "active_sid": "fcbb:2000:10:100::",
+              "segments_left": 0,
+              "segments": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ]
+            },
+            "next_sid": "fcbb:2000:10:100::",
+            "next_sid_owner": "edge4"
+          },
+          "timestamps_ns": {
+            "in": "1795432390217102000",
+            "out": "1795432390217114000"
+          },
+          "five_levels": {
+            "OCP": "matched",
+            "ON": "observed",
+            "ODP": "consistent",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "firewall:eth2:1",
+              "node": "firewall",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-54.pcap",
+              "frame": 1,
+              "timestamp_ns": "1795432390217102000",
+              "frame_sha256": "a04ae0e9719dc9058f0d2d4c51e3126b3b2b16d52f5b77d09a09e6a59c6c167f",
+              "ethernet": {
+                "src": "aa:c1:ab:7c:fb:80",
+                "dst": "aa:c1:ab:a5:98:85"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": {
+              "observation_id": "firewall:eth3:1",
+              "node": "firewall",
+              "interface": "eth3",
+              "capture_file": "captures/srv6cap-7260591e9600-55.pcap",
+              "frame": 1,
+              "timestamp_ns": "1795432390217114000",
+              "frame_sha256": "a0b14aecc7f2d9b6e7b1dfdbe75238aafa37b12e9fd666d8d302ba46f5601442",
+              "ethernet": {
+                "src": "aa:c1:ab:0c:4b:b6",
+                "dst": "aa:c1:ab:e1:7e:fc"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": {
+              "observation_id": "R8:eth4:1",
+              "node": "R8",
+              "interface": "eth4",
+              "capture_file": "captures/srv6cap-7260591e9600-36.pcap",
+              "frame": 1,
+              "timestamp_ns": "1795432390217098000",
+              "frame_sha256": "a04ae0e9719dc9058f0d2d4c51e3126b3b2b16d52f5b77d09a09e6a59c6c167f",
+              "ethernet": {
+                "src": "aa:c1:ab:7c:fb:80",
+                "dst": "aa:c1:ab:a5:98:85"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": {
+              "observation_id": "edge4:eth1:1",
+              "node": "edge4",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-51.pcap",
+              "frame": 1,
+              "timestamp_ns": "1795432390217119000",
+              "frame_sha256": "a0b14aecc7f2d9b6e7b1dfdbe75238aafa37b12e9fd666d8d302ba46f5601442",
+              "ethernet": {
+                "src": "aa:c1:ab:0c:4b:b6",
+                "dst": "aa:c1:ab:e1:7e:fc"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [
+              {
+                "node": "firewall",
+                "dst": "fcbb:2000:77::",
+                "devices": [
+                  "eth1"
+                ],
+                "gateway": null,
+                "protocol": "boot",
+                "encap": {
+                  "kind": "seg6local",
+                  "action": "End"
+                },
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              },
+              {
+                "node": "firewall",
+                "dst": "fcbb:2000:10::/48",
+                "devices": [
+                  "eth3"
+                ],
+                "gateway": "fe80::a8c1:abff:fee1:7efc",
+                "protocol": "isis",
+                "encap": null,
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              }
+            ],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1213::10",
+          "explanation": "firewall owns the active SID fcbb:2000:77::. It lowers Segments Left from 1 to 0 and sends the packet to the next SID fcbb:2000:10:100:: (edge4).",
+          "status": "corroborated",
+          "step": 9
+        },
+        {
+          "node": "edge4",
+          "role": "router",
+          "in_interface": "eth1",
+          "out_interface": "eth2",
+          "link_in": {
+            "id": "link-29",
+            "from_node": "firewall",
+            "from_interface": "eth3",
+            "to_interface": "eth1",
+            "basis": "source_mac"
+          },
+          "link_out": {
+            "id": "link-30",
+            "to_node": "ce2",
+            "to_interface": "eth2"
+          },
+          "action": {
+            "code": "srv6_decap",
+            "srv6_behavior": "End.DX6",
+            "label": "SRv6 decapsulated"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:10:100::",
+                "hop_limit": 57,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 0,
+                  "segments": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 62,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": {
+            "before": {
+              "active_sid": "fcbb:2000:10:100::",
+              "segments_left": 0,
+              "segments": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ]
+            },
+            "after": null
+          },
+          "timestamps_ns": {
+            "in": "1795432390217119000",
+            "out": "1795432390217165000"
+          },
+          "five_levels": {
+            "OCP": "matched",
+            "ON": "observed",
+            "ODP": "consistent",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "edge4:eth1:1",
+              "node": "edge4",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-51.pcap",
+              "frame": 1,
+              "timestamp_ns": "1795432390217119000",
+              "frame_sha256": "a0b14aecc7f2d9b6e7b1dfdbe75238aafa37b12e9fd666d8d302ba46f5601442",
+              "ethernet": {
+                "src": "aa:c1:ab:0c:4b:b6",
+                "dst": "aa:c1:ab:e1:7e:fc"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": {
+              "observation_id": "edge4:eth2:3",
+              "node": "edge4",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-52.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390217165000",
+              "frame_sha256": "e2cc1c52ee769b4cb67df03028919b85ff561f9199793ef24a466a5d50b4d56e",
+              "ethernet": {
+                "src": "aa:c1:ab:6f:27:9f",
+                "dst": "aa:c1:ab:68:10:e8"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": {
+              "observation_id": "firewall:eth3:1",
+              "node": "firewall",
+              "interface": "eth3",
+              "capture_file": "captures/srv6cap-7260591e9600-55.pcap",
+              "frame": 1,
+              "timestamp_ns": "1795432390217114000",
+              "frame_sha256": "a0b14aecc7f2d9b6e7b1dfdbe75238aafa37b12e9fd666d8d302ba46f5601442",
+              "ethernet": {
+                "src": "aa:c1:ab:0c:4b:b6",
+                "dst": "aa:c1:ab:e1:7e:fc"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": {
+              "observation_id": "ce2:eth2:3",
+              "node": "ce2",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-44.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390217165000",
+              "frame_sha256": "e2cc1c52ee769b4cb67df03028919b85ff561f9199793ef24a466a5d50b4d56e",
+              "ethernet": {
+                "src": "aa:c1:ab:6f:27:9f",
+                "dst": "aa:c1:ab:68:10:e8"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [
+              {
+                "node": "edge4",
+                "dst": "fcbb:2000:10:100::",
+                "devices": [
+                  "eth2"
+                ],
+                "gateway": null,
+                "protocol": "boot",
+                "encap": {
+                  "kind": "seg6local",
+                  "action": "End.DX6",
+                  "nh6": "fc00:1000:c210::2"
+                },
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              }
+            ],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1213::10",
+          "explanation": "edge4 is the final segment (End.DX6). It removes the outer IPv6 header and forwards the original packet.",
+          "status": "corroborated",
+          "step": 10
+        },
+        {
+          "node": "ce2",
+          "role": "router",
+          "in_interface": "eth2",
+          "out_interface": "eth1",
+          "link_in": {
+            "id": "link-30",
+            "from_node": "edge4",
+            "from_interface": "eth2",
+            "to_interface": "eth2",
+            "basis": "source_mac"
+          },
+          "link_out": {
+            "id": "link-31",
+            "to_node": "sw2",
+            "to_interface": "eth1"
+          },
+          "action": {
+            "code": "ipv6_forward",
+            "srv6_behavior": null,
+            "label": "Forwarded (IPv6)"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 62,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 61,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": null,
+          "timestamps_ns": {
+            "in": "1795432390217165000",
+            "out": "1795432390217227000"
+          },
+          "five_levels": {
+            "OCP": "not_applicable",
+            "ON": "observed",
+            "ODP": "consistent",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "ce2:eth2:3",
+              "node": "ce2",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-44.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390217165000",
+              "frame_sha256": "e2cc1c52ee769b4cb67df03028919b85ff561f9199793ef24a466a5d50b4d56e",
+              "ethernet": {
+                "src": "aa:c1:ab:6f:27:9f",
+                "dst": "aa:c1:ab:68:10:e8"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": {
+              "observation_id": "ce2:eth1:3",
+              "node": "ce2",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-43.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390217227000",
+              "frame_sha256": "274560f41e8ad5fe8b8d8616e88180f16e7eadd8f0ff4e44dcee337ac3281d8a",
+              "ethernet": {
+                "src": "aa:c1:ab:64:49:05",
+                "dst": "aa:c1:ab:23:ef:31"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": {
+              "observation_id": "edge4:eth2:3",
+              "node": "edge4",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-52.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390217165000",
+              "frame_sha256": "e2cc1c52ee769b4cb67df03028919b85ff561f9199793ef24a466a5d50b4d56e",
+              "ethernet": {
+                "src": "aa:c1:ab:6f:27:9f",
+                "dst": "aa:c1:ab:68:10:e8"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": {
+              "observation_id": "sw2:eth1:3",
+              "node": "sw2",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-63.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390217227000",
+              "frame_sha256": "274560f41e8ad5fe8b8d8616e88180f16e7eadd8f0ff4e44dcee337ac3281d8a",
+              "ethernet": {
+                "src": "aa:c1:ab:64:49:05",
+                "dst": "aa:c1:ab:23:ef:31"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [
+              {
+                "node": "ce2",
+                "dst": "fc00:1000:1213::/64",
+                "devices": [
+                  "eth1"
+                ],
+                "gateway": null,
+                "protocol": "kernel",
+                "encap": null,
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              }
+            ],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1213::10",
+          "explanation": "ce2 forwards the packet using its IPv6 routing table; only the hop limit changes.",
+          "status": "corroborated",
+          "step": 11
+        },
+        {
+          "node": "sw2",
+          "role": "bridge",
+          "in_interface": "eth1",
+          "out_interface": "eth2",
+          "link_in": {
+            "id": "link-31",
+            "from_node": "ce2",
+            "from_interface": "eth1",
+            "to_interface": "eth1",
+            "basis": "source_mac"
+          },
+          "link_out": {
+            "id": "link-32",
+            "to_node": "webserver",
+            "to_interface": "eth1"
+          },
+          "action": {
+            "code": "l2_switch",
+            "srv6_behavior": null,
+            "label": "Switched (layer 2)"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 61,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 61,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": null,
+          "timestamps_ns": {
+            "in": "1795432390217227000",
+            "out": "1795432390217228000"
+          },
+          "five_levels": {
+            "OCP": "not_applicable",
+            "ON": "observed",
+            "ODP": "not_applicable",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "sw2:eth1:3",
+              "node": "sw2",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-63.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390217227000",
+              "frame_sha256": "274560f41e8ad5fe8b8d8616e88180f16e7eadd8f0ff4e44dcee337ac3281d8a",
+              "ethernet": {
+                "src": "aa:c1:ab:64:49:05",
+                "dst": "aa:c1:ab:23:ef:31"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": {
+              "observation_id": "sw2:eth2:3",
+              "node": "sw2",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-64.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390217228000",
+              "frame_sha256": "274560f41e8ad5fe8b8d8616e88180f16e7eadd8f0ff4e44dcee337ac3281d8a",
+              "ethernet": {
+                "src": "aa:c1:ab:64:49:05",
+                "dst": "aa:c1:ab:23:ef:31"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": {
+              "observation_id": "ce2:eth1:3",
+              "node": "ce2",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-43.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390217227000",
+              "frame_sha256": "274560f41e8ad5fe8b8d8616e88180f16e7eadd8f0ff4e44dcee337ac3281d8a",
+              "ethernet": {
+                "src": "aa:c1:ab:64:49:05",
+                "dst": "aa:c1:ab:23:ef:31"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": {
+              "observation_id": "webserver:eth1:3",
+              "node": "webserver",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-67.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390217228000",
+              "frame_sha256": "274560f41e8ad5fe8b8d8616e88180f16e7eadd8f0ff4e44dcee337ac3281d8a",
+              "ethernet": {
+                "src": "aa:c1:ab:64:49:05",
+                "dst": "aa:c1:ab:23:ef:31"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1213::10",
+          "explanation": "Switch sw2 passes the same Ethernet frame on; the IPv6 packet is not changed.",
+          "status": "observed",
+          "step": 12
+        },
+        {
+          "node": "webserver",
+          "role": "host",
+          "in_interface": "eth1",
+          "out_interface": null,
+          "link_in": {
+            "id": "link-32",
+            "from_node": "sw2",
+            "from_interface": "eth2",
+            "to_interface": "eth1",
+            "basis": "destination_mac"
+          },
+          "link_out": null,
+          "action": {
+            "code": "delivered",
+            "srv6_behavior": null,
+            "label": "Delivered"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 61,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": null
+          },
+          "srv6": null,
+          "timestamps_ns": {
+            "in": "1795432390217228000",
+            "out": null
+          },
+          "five_levels": {
+            "OCP": "not_applicable",
+            "ON": "observed",
+            "ODP": "not_applicable",
+            "OP": "observed_two_readers",
+            "ONW": "not_applicable",
+            "reply_seen": true
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "webserver:eth1:3",
+              "node": "webserver",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-67.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390217228000",
+              "frame_sha256": "274560f41e8ad5fe8b8d8616e88180f16e7eadd8f0ff4e44dcee337ac3281d8a",
+              "ethernet": {
+                "src": "aa:c1:ab:64:49:05",
+                "dst": "aa:c1:ab:23:ef:31"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": null,
+            "arrival_peer": {
+              "observation_id": "sw2:eth2:3",
+              "node": "sw2",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-64.pcap",
+              "frame": 3,
+              "timestamp_ns": "1795432390217228000",
+              "frame_sha256": "274560f41e8ad5fe8b8d8616e88180f16e7eadd8f0ff4e44dcee337ac3281d8a",
+              "ethernet": {
+                "src": "aa:c1:ab:64:49:05",
+                "dst": "aa:c1:ab:23:ef:31"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": null,
+            "routes": [],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1213::10",
+          "explanation": "webserver receives the Echo Request #1; the frame is addressed to its interface.",
+          "status": "corroborated",
+          "step": 13
+        }
+      ],
+      "gaps": [],
+      "used_wire_events": [
+        "wire-0000",
+        "wire-0001",
+        "wire-0002",
+        "wire-0003",
+        "wire-0004",
+        "wire-0005",
+        "wire-0006",
+        "wire-0007",
+        "wire-0008",
+        "wire-0009",
+        "wire-0010",
+        "wire-0011"
+      ],
+      "id": "request-758-1"
+    },
+    {
+      "direction": "reply",
+      "packet": {
+        "type": "echo_reply",
+        "name": "Echo Reply #1",
+        "icmp_id": 758,
+        "sequence": 1,
+        "src": "fc00:1000:1213::10",
+        "dst": "fc00:1000:1101::10",
+        "payload_sha256": "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd"
+      },
+      "src_node": "webserver",
+      "dst_node": "client1",
+      "outcome": "delivered",
+      "complete": true,
+      "steps": [
+        {
+          "node": "webserver",
+          "role": "host",
+          "in_interface": null,
+          "out_interface": "eth1",
+          "link_in": null,
+          "link_out": {
+            "id": "link-32",
+            "to_node": "sw2",
+            "to_interface": "eth2"
+          },
+          "action": {
+            "code": "sent",
+            "srv6_behavior": null,
+            "label": "Sent"
+          },
+          "headers": {
+            "before": null,
+            "after": [
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 64,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": null,
+          "timestamps_ns": {
+            "in": null,
+            "out": "1795432390217244000"
+          },
+          "five_levels": {
+            "OCP": "not_applicable",
+            "ON": "observed",
+            "ODP": "not_applicable",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": null,
+            "egress": {
+              "observation_id": "webserver:eth1:6",
+              "node": "webserver",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-67.pcap",
+              "frame": 6,
+              "timestamp_ns": "1795432390217244000",
+              "frame_sha256": "5aaa1e33f15365990577f2adb46da46aad087109b409496bdccd1808dd8b3d34",
+              "ethernet": {
+                "src": "aa:c1:ab:23:ef:31",
+                "dst": "aa:c1:ab:64:49:05"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": null,
+            "departure_peer": {
+              "observation_id": "sw2:eth2:6",
+              "node": "sw2",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-64.pcap",
+              "frame": 6,
+              "timestamp_ns": "1795432390217244000",
+              "frame_sha256": "5aaa1e33f15365990577f2adb46da46aad087109b409496bdccd1808dd8b3d34",
+              "ethernet": {
+                "src": "aa:c1:ab:23:ef:31",
+                "dst": "aa:c1:ab:64:49:05"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1101::10",
+          "explanation": "webserver sends the Echo Reply #1 toward client1.",
+          "status": "observed",
+          "step": 1
+        },
+        {
+          "node": "sw2",
+          "role": "bridge",
+          "in_interface": "eth2",
+          "out_interface": "eth1",
+          "link_in": {
+            "id": "link-32",
+            "from_node": "webserver",
+            "from_interface": "eth1",
+            "to_interface": "eth2",
+            "basis": "source_mac"
+          },
+          "link_out": {
+            "id": "link-31",
+            "to_node": "ce2",
+            "to_interface": "eth1"
+          },
+          "action": {
+            "code": "l2_switch",
+            "srv6_behavior": null,
+            "label": "Switched (layer 2)"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 64,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 64,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": null,
+          "timestamps_ns": {
+            "in": "1795432390217244000",
+            "out": "1795432390217244000"
+          },
+          "five_levels": {
+            "OCP": "not_applicable",
+            "ON": "observed",
+            "ODP": "not_applicable",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "sw2:eth2:6",
+              "node": "sw2",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-64.pcap",
+              "frame": 6,
+              "timestamp_ns": "1795432390217244000",
+              "frame_sha256": "5aaa1e33f15365990577f2adb46da46aad087109b409496bdccd1808dd8b3d34",
+              "ethernet": {
+                "src": "aa:c1:ab:23:ef:31",
+                "dst": "aa:c1:ab:64:49:05"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": {
+              "observation_id": "sw2:eth1:6",
+              "node": "sw2",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-63.pcap",
+              "frame": 6,
+              "timestamp_ns": "1795432390217244000",
+              "frame_sha256": "5aaa1e33f15365990577f2adb46da46aad087109b409496bdccd1808dd8b3d34",
+              "ethernet": {
+                "src": "aa:c1:ab:23:ef:31",
+                "dst": "aa:c1:ab:64:49:05"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": {
+              "observation_id": "webserver:eth1:6",
+              "node": "webserver",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-67.pcap",
+              "frame": 6,
+              "timestamp_ns": "1795432390217244000",
+              "frame_sha256": "5aaa1e33f15365990577f2adb46da46aad087109b409496bdccd1808dd8b3d34",
+              "ethernet": {
+                "src": "aa:c1:ab:23:ef:31",
+                "dst": "aa:c1:ab:64:49:05"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": {
+              "observation_id": "ce2:eth1:6",
+              "node": "ce2",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-43.pcap",
+              "frame": 6,
+              "timestamp_ns": "1795432390217244000",
+              "frame_sha256": "5aaa1e33f15365990577f2adb46da46aad087109b409496bdccd1808dd8b3d34",
+              "ethernet": {
+                "src": "aa:c1:ab:23:ef:31",
+                "dst": "aa:c1:ab:64:49:05"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1101::10",
+          "explanation": "Switch sw2 passes the same Ethernet frame on; the IPv6 packet is not changed.",
+          "status": "observed",
+          "step": 2
+        },
+        {
+          "node": "ce2",
+          "role": "router",
+          "in_interface": "eth1",
+          "out_interface": "eth2",
+          "link_in": {
+            "id": "link-31",
+            "from_node": "sw2",
+            "from_interface": "eth1",
+            "to_interface": "eth1",
+            "basis": "destination_mac"
+          },
+          "link_out": {
+            "id": "link-30",
+            "to_node": "edge4",
+            "to_interface": "eth2"
+          },
+          "action": {
+            "code": "ipv6_forward",
+            "srv6_behavior": null,
+            "label": "Forwarded (IPv6)"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 64,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": null,
+          "timestamps_ns": {
+            "in": "1795432390217244000",
+            "out": "1795432390217246000"
+          },
+          "five_levels": {
+            "OCP": "not_applicable",
+            "ON": "observed",
+            "ODP": "consistent",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "ce2:eth1:6",
+              "node": "ce2",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-43.pcap",
+              "frame": 6,
+              "timestamp_ns": "1795432390217244000",
+              "frame_sha256": "5aaa1e33f15365990577f2adb46da46aad087109b409496bdccd1808dd8b3d34",
+              "ethernet": {
+                "src": "aa:c1:ab:23:ef:31",
+                "dst": "aa:c1:ab:64:49:05"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": {
+              "observation_id": "ce2:eth2:4",
+              "node": "ce2",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-44.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217246000",
+              "frame_sha256": "6a49b036247db7e1a251e746c59e4767404705a5242032afcb6276f2623541bd",
+              "ethernet": {
+                "src": "aa:c1:ab:68:10:e8",
+                "dst": "aa:c1:ab:6f:27:9f"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": {
+              "observation_id": "sw2:eth1:6",
+              "node": "sw2",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-63.pcap",
+              "frame": 6,
+              "timestamp_ns": "1795432390217244000",
+              "frame_sha256": "5aaa1e33f15365990577f2adb46da46aad087109b409496bdccd1808dd8b3d34",
+              "ethernet": {
+                "src": "aa:c1:ab:23:ef:31",
+                "dst": "aa:c1:ab:64:49:05"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": {
+              "observation_id": "edge4:eth2:4",
+              "node": "edge4",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-52.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217247000",
+              "frame_sha256": "6a49b036247db7e1a251e746c59e4767404705a5242032afcb6276f2623541bd",
+              "ethernet": {
+                "src": "aa:c1:ab:68:10:e8",
+                "dst": "aa:c1:ab:6f:27:9f"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [
+              {
+                "node": "ce2",
+                "dst": "fc00:1000:1101::/64",
+                "devices": [
+                  "eth2"
+                ],
+                "gateway": "fe80::a8c1:abff:fe6f:279f",
+                "protocol": "isis",
+                "encap": null,
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              }
+            ],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1101::10",
+          "explanation": "ce2 forwards the packet using its IPv6 routing table; only the hop limit changes.",
+          "status": "corroborated",
+          "step": 3
+        },
+        {
+          "node": "edge4",
+          "role": "router",
+          "in_interface": "eth2",
+          "out_interface": "eth1",
+          "link_in": {
+            "id": "link-30",
+            "from_node": "ce2",
+            "from_interface": "eth2",
+            "to_interface": "eth2",
+            "basis": "source_mac"
+          },
+          "link_out": {
+            "id": "link-29",
+            "to_node": "firewall",
+            "to_interface": "eth3"
+          },
+          "action": {
+            "code": "srv6_encap",
+            "srv6_behavior": "H.Encaps",
+            "label": "SRv6 encapsulated"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:77::",
+                "hop_limit": 62,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 5,
+                  "segments": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": {
+            "before": null,
+            "after": {
+              "active_sid": "fcbb:2000:77::",
+              "segments_left": 5,
+              "segments": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ]
+            },
+            "next_sid": "fcbb:2000:77::",
+            "next_sid_owner": "firewall"
+          },
+          "timestamps_ns": {
+            "in": "1795432390217247000",
+            "out": "1795432390217260000"
+          },
+          "five_levels": {
+            "OCP": "matched",
+            "ON": "observed",
+            "ODP": "consistent",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "edge4:eth2:4",
+              "node": "edge4",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-52.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217247000",
+              "frame_sha256": "6a49b036247db7e1a251e746c59e4767404705a5242032afcb6276f2623541bd",
+              "ethernet": {
+                "src": "aa:c1:ab:68:10:e8",
+                "dst": "aa:c1:ab:6f:27:9f"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": {
+              "observation_id": "edge4:eth1:2",
+              "node": "edge4",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-51.pcap",
+              "frame": 2,
+              "timestamp_ns": "1795432390217260000",
+              "frame_sha256": "c00efaad4a31e0e8fc5625adceafac28bb27d705a46f08e8f7bac4df5422a7dd",
+              "ethernet": {
+                "src": "aa:c1:ab:e1:7e:fc",
+                "dst": "aa:c1:ab:0c:4b:b6"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": {
+              "observation_id": "ce2:eth2:4",
+              "node": "ce2",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-44.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217246000",
+              "frame_sha256": "6a49b036247db7e1a251e746c59e4767404705a5242032afcb6276f2623541bd",
+              "ethernet": {
+                "src": "aa:c1:ab:68:10:e8",
+                "dst": "aa:c1:ab:6f:27:9f"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": {
+              "observation_id": "firewall:eth3:2",
+              "node": "firewall",
+              "interface": "eth3",
+              "capture_file": "captures/srv6cap-7260591e9600-55.pcap",
+              "frame": 2,
+              "timestamp_ns": "1795432390217260000",
+              "frame_sha256": "c00efaad4a31e0e8fc5625adceafac28bb27d705a46f08e8f7bac4df5422a7dd",
+              "ethernet": {
+                "src": "aa:c1:ab:e1:7e:fc",
+                "dst": "aa:c1:ab:0c:4b:b6"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [
+              {
+                "node": "edge4",
+                "dst": "fc00:1000:1101::10",
+                "devices": [
+                  "eth1"
+                ],
+                "gateway": null,
+                "protocol": "boot",
+                "encap": {
+                  "kind": "seg6",
+                  "mode": "encap",
+                  "segs": [
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:11:100::"
+                  ]
+                },
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              }
+            ],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1101::10",
+          "explanation": "edge4 wraps the original packet in a new IPv6 header with a Segment Routing Header of 6 segments (installed SRv6 policy matches). The first segment to visit is fcbb:2000:77::.",
+          "status": "corroborated",
+          "step": 4
+        },
+        {
+          "node": "firewall",
+          "role": "router",
+          "in_interface": "eth3",
+          "out_interface": "eth2",
+          "link_in": {
+            "id": "link-29",
+            "from_node": "edge4",
+            "from_interface": "eth1",
+            "to_interface": "eth3",
+            "basis": "source_mac"
+          },
+          "link_out": {
+            "id": "link-28",
+            "to_node": "R8",
+            "to_interface": "eth4"
+          },
+          "action": {
+            "code": "srv6_end",
+            "srv6_behavior": "End",
+            "label": "SRv6 SID processed"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:77::",
+                "hop_limit": 62,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 5,
+                  "segments": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:8::",
+                "hop_limit": 61,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 4,
+                  "segments": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": {
+            "before": {
+              "active_sid": "fcbb:2000:77::",
+              "segments_left": 5,
+              "segments": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ]
+            },
+            "after": {
+              "active_sid": "fcbb:2000:8::",
+              "segments_left": 4,
+              "segments": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ]
+            },
+            "next_sid": "fcbb:2000:8::",
+            "next_sid_owner": "R8"
+          },
+          "timestamps_ns": {
+            "in": "1795432390217260000",
+            "out": "1795432390217264000"
+          },
+          "five_levels": {
+            "OCP": "matched",
+            "ON": "observed",
+            "ODP": "consistent",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "firewall:eth3:2",
+              "node": "firewall",
+              "interface": "eth3",
+              "capture_file": "captures/srv6cap-7260591e9600-55.pcap",
+              "frame": 2,
+              "timestamp_ns": "1795432390217260000",
+              "frame_sha256": "c00efaad4a31e0e8fc5625adceafac28bb27d705a46f08e8f7bac4df5422a7dd",
+              "ethernet": {
+                "src": "aa:c1:ab:e1:7e:fc",
+                "dst": "aa:c1:ab:0c:4b:b6"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": {
+              "observation_id": "firewall:eth2:2",
+              "node": "firewall",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-54.pcap",
+              "frame": 2,
+              "timestamp_ns": "1795432390217264000",
+              "frame_sha256": "f5035c14d4093ad09ab15369ef6631bd5c4c4c306c63da26e80070c8e8f8ab02",
+              "ethernet": {
+                "src": "aa:c1:ab:a5:98:85",
+                "dst": "aa:c1:ab:7c:fb:80"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": {
+              "observation_id": "edge4:eth1:2",
+              "node": "edge4",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-51.pcap",
+              "frame": 2,
+              "timestamp_ns": "1795432390217260000",
+              "frame_sha256": "c00efaad4a31e0e8fc5625adceafac28bb27d705a46f08e8f7bac4df5422a7dd",
+              "ethernet": {
+                "src": "aa:c1:ab:e1:7e:fc",
+                "dst": "aa:c1:ab:0c:4b:b6"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": {
+              "observation_id": "R8:eth4:2",
+              "node": "R8",
+              "interface": "eth4",
+              "capture_file": "captures/srv6cap-7260591e9600-36.pcap",
+              "frame": 2,
+              "timestamp_ns": "1795432390217265000",
+              "frame_sha256": "f5035c14d4093ad09ab15369ef6631bd5c4c4c306c63da26e80070c8e8f8ab02",
+              "ethernet": {
+                "src": "aa:c1:ab:a5:98:85",
+                "dst": "aa:c1:ab:7c:fb:80"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [
+              {
+                "node": "firewall",
+                "dst": "fcbb:2000:77::",
+                "devices": [
+                  "eth1"
+                ],
+                "gateway": null,
+                "protocol": "boot",
+                "encap": {
+                  "kind": "seg6local",
+                  "action": "End"
+                },
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              },
+              {
+                "node": "firewall",
+                "dst": "fcbb:2000:8::/48",
+                "devices": [
+                  "eth2"
+                ],
+                "gateway": "fe80::a8c1:abff:fe7c:fb80",
+                "protocol": "isis",
+                "encap": null,
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              }
+            ],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1101::10",
+          "explanation": "firewall owns the active SID fcbb:2000:77::. It lowers Segments Left from 5 to 4 and sends the packet to the next SID fcbb:2000:8:: (R8).",
+          "status": "corroborated",
+          "step": 5
+        },
+        {
+          "node": "R8",
+          "role": "router",
+          "in_interface": "eth4",
+          "out_interface": "eth3",
+          "link_in": {
+            "id": "link-28",
+            "from_node": "firewall",
+            "from_interface": "eth2",
+            "to_interface": "eth4",
+            "basis": "source_mac"
+          },
+          "link_out": {
+            "id": "link-23",
+            "to_node": "R7",
+            "to_interface": "eth5"
+          },
+          "action": {
+            "code": "srv6_end",
+            "srv6_behavior": "End",
+            "label": "SRv6 SID processed"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:8::",
+                "hop_limit": 61,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 4,
+                  "segments": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:7::",
+                "hop_limit": 60,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 3,
+                  "segments": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": {
+            "before": {
+              "active_sid": "fcbb:2000:8::",
+              "segments_left": 4,
+              "segments": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ]
+            },
+            "after": {
+              "active_sid": "fcbb:2000:7::",
+              "segments_left": 3,
+              "segments": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ]
+            },
+            "next_sid": "fcbb:2000:7::",
+            "next_sid_owner": "R7"
+          },
+          "timestamps_ns": {
+            "in": "1795432390217265000",
+            "out": "1795432390217269000"
+          },
+          "five_levels": {
+            "OCP": "matched",
+            "ON": "observed",
+            "ODP": "consistent",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "R8:eth4:2",
+              "node": "R8",
+              "interface": "eth4",
+              "capture_file": "captures/srv6cap-7260591e9600-36.pcap",
+              "frame": 2,
+              "timestamp_ns": "1795432390217265000",
+              "frame_sha256": "f5035c14d4093ad09ab15369ef6631bd5c4c4c306c63da26e80070c8e8f8ab02",
+              "ethernet": {
+                "src": "aa:c1:ab:a5:98:85",
+                "dst": "aa:c1:ab:7c:fb:80"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": {
+              "observation_id": "R8:eth3:2",
+              "node": "R8",
+              "interface": "eth3",
+              "capture_file": "captures/srv6cap-7260591e9600-35.pcap",
+              "frame": 2,
+              "timestamp_ns": "1795432390217269000",
+              "frame_sha256": "a191f90416c5b08bdfc50a73792dde7e6757effa3f93a75affbb064680083704",
+              "ethernet": {
+                "src": "aa:c1:ab:4c:d8:94",
+                "dst": "aa:c1:ab:42:e4:38"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": {
+              "observation_id": "firewall:eth2:2",
+              "node": "firewall",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-54.pcap",
+              "frame": 2,
+              "timestamp_ns": "1795432390217264000",
+              "frame_sha256": "f5035c14d4093ad09ab15369ef6631bd5c4c4c306c63da26e80070c8e8f8ab02",
+              "ethernet": {
+                "src": "aa:c1:ab:a5:98:85",
+                "dst": "aa:c1:ab:7c:fb:80"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": {
+              "observation_id": "R7:eth5:2",
+              "node": "R7",
+              "interface": "eth5",
+              "capture_file": "captures/srv6cap-7260591e9600-31.pcap",
+              "frame": 2,
+              "timestamp_ns": "1795432390217270000",
+              "frame_sha256": "a191f90416c5b08bdfc50a73792dde7e6757effa3f93a75affbb064680083704",
+              "ethernet": {
+                "src": "aa:c1:ab:4c:d8:94",
+                "dst": "aa:c1:ab:42:e4:38"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [
+              {
+                "node": "R8",
+                "dst": "fcbb:2000:8::",
+                "devices": [
+                  "eth1"
+                ],
+                "gateway": null,
+                "protocol": "boot",
+                "encap": {
+                  "kind": "seg6local",
+                  "action": "End"
+                },
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              },
+              {
+                "node": "R8",
+                "dst": "fcbb:2000:7::/48",
+                "devices": [
+                  "eth3"
+                ],
+                "gateway": "fe80::a8c1:abff:fe42:e438",
+                "protocol": "isis",
+                "encap": null,
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              }
+            ],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1101::10",
+          "explanation": "R8 owns the active SID fcbb:2000:8::. It lowers Segments Left from 4 to 3 and sends the packet to the next SID fcbb:2000:7:: (R7).",
+          "status": "corroborated",
+          "step": 6
+        },
+        {
+          "node": "R7",
+          "role": "router",
+          "in_interface": "eth5",
+          "out_interface": "eth1",
+          "link_in": {
+            "id": "link-23",
+            "from_node": "R8",
+            "from_interface": "eth3",
+            "to_interface": "eth5",
+            "basis": "source_mac"
+          },
+          "link_out": {
+            "id": "link-11",
+            "to_node": "R1",
+            "to_interface": "eth4"
+          },
+          "action": {
+            "code": "srv6_end",
+            "srv6_behavior": "End",
+            "label": "SRv6 SID processed"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:7::",
+                "hop_limit": 60,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 3,
+                  "segments": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:1::",
+                "hop_limit": 59,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 2,
+                  "segments": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": {
+            "before": {
+              "active_sid": "fcbb:2000:7::",
+              "segments_left": 3,
+              "segments": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ]
+            },
+            "after": {
+              "active_sid": "fcbb:2000:1::",
+              "segments_left": 2,
+              "segments": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ]
+            },
+            "next_sid": "fcbb:2000:1::",
+            "next_sid_owner": "R1"
+          },
+          "timestamps_ns": {
+            "in": "1795432390217270000",
+            "out": "1795432390217274000"
+          },
+          "five_levels": {
+            "OCP": "matched",
+            "ON": "observed",
+            "ODP": "consistent",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "R7:eth5:2",
+              "node": "R7",
+              "interface": "eth5",
+              "capture_file": "captures/srv6cap-7260591e9600-31.pcap",
+              "frame": 2,
+              "timestamp_ns": "1795432390217270000",
+              "frame_sha256": "a191f90416c5b08bdfc50a73792dde7e6757effa3f93a75affbb064680083704",
+              "ethernet": {
+                "src": "aa:c1:ab:4c:d8:94",
+                "dst": "aa:c1:ab:42:e4:38"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": {
+              "observation_id": "R7:eth1:4",
+              "node": "R7",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-27.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217274000",
+              "frame_sha256": "77adf7ca03108cc8d3643c35a3bb15f458f36c2b415f0a6bd0d5e25db3fab400",
+              "ethernet": {
+                "src": "aa:c1:ab:7b:43:44",
+                "dst": "aa:c1:ab:78:3e:d9"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": {
+              "observation_id": "R8:eth3:2",
+              "node": "R8",
+              "interface": "eth3",
+              "capture_file": "captures/srv6cap-7260591e9600-35.pcap",
+              "frame": 2,
+              "timestamp_ns": "1795432390217269000",
+              "frame_sha256": "a191f90416c5b08bdfc50a73792dde7e6757effa3f93a75affbb064680083704",
+              "ethernet": {
+                "src": "aa:c1:ab:4c:d8:94",
+                "dst": "aa:c1:ab:42:e4:38"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": {
+              "observation_id": "R1:eth4:4",
+              "node": "R1",
+              "interface": "eth4",
+              "capture_file": "captures/srv6cap-7260591e9600-3.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217274000",
+              "frame_sha256": "77adf7ca03108cc8d3643c35a3bb15f458f36c2b415f0a6bd0d5e25db3fab400",
+              "ethernet": {
+                "src": "aa:c1:ab:7b:43:44",
+                "dst": "aa:c1:ab:78:3e:d9"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [
+              {
+                "node": "R7",
+                "dst": "fcbb:2000:7::",
+                "devices": [
+                  "eth1"
+                ],
+                "gateway": null,
+                "protocol": "boot",
+                "encap": {
+                  "kind": "seg6local",
+                  "action": "End"
+                },
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              },
+              {
+                "node": "R7",
+                "dst": "fcbb:2000:1::/48",
+                "devices": [
+                  "eth1"
+                ],
+                "gateway": "fe80::a8c1:abff:fe78:3ed9",
+                "protocol": "isis",
+                "encap": null,
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              }
+            ],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1101::10",
+          "explanation": "R7 owns the active SID fcbb:2000:7::. It lowers Segments Left from 3 to 2 and sends the packet to the next SID fcbb:2000:1:: (R1).",
+          "status": "corroborated",
+          "step": 7
+        },
+        {
+          "node": "R1",
+          "role": "router",
+          "in_interface": "eth4",
+          "out_interface": "eth1",
+          "link_in": {
+            "id": "link-11",
+            "from_node": "R7",
+            "from_interface": "eth1",
+            "to_interface": "eth4",
+            "basis": "source_mac"
+          },
+          "link_out": {
+            "id": "link-7",
+            "to_node": "ids1",
+            "to_interface": "eth2"
+          },
+          "action": {
+            "code": "srv6_end",
+            "srv6_behavior": "End",
+            "label": "SRv6 SID processed"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:1::",
+                "hop_limit": 59,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 2,
+                  "segments": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:82::",
+                "hop_limit": 58,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 1,
+                  "segments": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": {
+            "before": {
+              "active_sid": "fcbb:2000:1::",
+              "segments_left": 2,
+              "segments": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ]
+            },
+            "after": {
+              "active_sid": "fcbb:2000:82::",
+              "segments_left": 1,
+              "segments": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ]
+            },
+            "next_sid": "fcbb:2000:82::",
+            "next_sid_owner": "ids1"
+          },
+          "timestamps_ns": {
+            "in": "1795432390217274000",
+            "out": "1795432390217278000"
+          },
+          "five_levels": {
+            "OCP": "matched",
+            "ON": "observed",
+            "ODP": "consistent",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "R1:eth4:4",
+              "node": "R1",
+              "interface": "eth4",
+              "capture_file": "captures/srv6cap-7260591e9600-3.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217274000",
+              "frame_sha256": "77adf7ca03108cc8d3643c35a3bb15f458f36c2b415f0a6bd0d5e25db3fab400",
+              "ethernet": {
+                "src": "aa:c1:ab:7b:43:44",
+                "dst": "aa:c1:ab:78:3e:d9"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": {
+              "observation_id": "R1:eth1:4",
+              "node": "R1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-0.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217278000",
+              "frame_sha256": "5d6575b5a88e3ab82eabc84941359e6d3ede5c56a0e937fdea06140405131992",
+              "ethernet": {
+                "src": "aa:c1:ab:84:2f:5d",
+                "dst": "aa:c1:ab:6e:d0:fd"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": {
+              "observation_id": "R7:eth1:4",
+              "node": "R7",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-27.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217274000",
+              "frame_sha256": "77adf7ca03108cc8d3643c35a3bb15f458f36c2b415f0a6bd0d5e25db3fab400",
+              "ethernet": {
+                "src": "aa:c1:ab:7b:43:44",
+                "dst": "aa:c1:ab:78:3e:d9"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": {
+              "observation_id": "ids1:eth2:4",
+              "node": "ids1",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-57.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217279000",
+              "frame_sha256": "5d6575b5a88e3ab82eabc84941359e6d3ede5c56a0e937fdea06140405131992",
+              "ethernet": {
+                "src": "aa:c1:ab:84:2f:5d",
+                "dst": "aa:c1:ab:6e:d0:fd"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [
+              {
+                "node": "R1",
+                "dst": "fcbb:2000:1::",
+                "devices": [
+                  "eth1"
+                ],
+                "gateway": null,
+                "protocol": "boot",
+                "encap": {
+                  "kind": "seg6local",
+                  "action": "End"
+                },
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              },
+              {
+                "node": "R1",
+                "dst": "fcbb:2000:82::/48",
+                "devices": [
+                  "eth1"
+                ],
+                "gateway": "fe80::a8c1:abff:fe6e:d0fd",
+                "protocol": "isis",
+                "encap": null,
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              }
+            ],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1101::10",
+          "explanation": "R1 owns the active SID fcbb:2000:1::. It lowers Segments Left from 2 to 1 and sends the packet to the next SID fcbb:2000:82:: (ids1).",
+          "status": "corroborated",
+          "step": 8
+        },
+        {
+          "node": "ids1",
+          "role": "router",
+          "in_interface": "eth2",
+          "out_interface": "eth1",
+          "link_in": {
+            "id": "link-7",
+            "from_node": "R1",
+            "from_interface": "eth1",
+            "to_interface": "eth2",
+            "basis": "source_mac"
+          },
+          "link_out": {
+            "id": "link-6",
+            "to_node": "edge1",
+            "to_interface": "eth2"
+          },
+          "action": {
+            "code": "srv6_end",
+            "srv6_behavior": "End",
+            "label": "SRv6 SID processed"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:82::",
+                "hop_limit": 58,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 1,
+                  "segments": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:11:100::",
+                "hop_limit": 57,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 0,
+                  "segments": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": {
+            "before": {
+              "active_sid": "fcbb:2000:82::",
+              "segments_left": 1,
+              "segments": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ]
+            },
+            "after": {
+              "active_sid": "fcbb:2000:11:100::",
+              "segments_left": 0,
+              "segments": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ]
+            },
+            "next_sid": "fcbb:2000:11:100::",
+            "next_sid_owner": "edge1"
+          },
+          "timestamps_ns": {
+            "in": "1795432390217279000",
+            "out": "1795432390217283000"
+          },
+          "five_levels": {
+            "OCP": "matched",
+            "ON": "observed",
+            "ODP": "consistent",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "ids1:eth2:4",
+              "node": "ids1",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-57.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217279000",
+              "frame_sha256": "5d6575b5a88e3ab82eabc84941359e6d3ede5c56a0e937fdea06140405131992",
+              "ethernet": {
+                "src": "aa:c1:ab:84:2f:5d",
+                "dst": "aa:c1:ab:6e:d0:fd"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": {
+              "observation_id": "ids1:eth1:2",
+              "node": "ids1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-56.pcap",
+              "frame": 2,
+              "timestamp_ns": "1795432390217283000",
+              "frame_sha256": "aabe49f5783ae51e6defe276344553b27fae563f6fdba1b5fca7530576f7837f",
+              "ethernet": {
+                "src": "aa:c1:ab:29:74:a6",
+                "dst": "aa:c1:ab:a7:66:20"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": {
+              "observation_id": "R1:eth1:4",
+              "node": "R1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-0.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217278000",
+              "frame_sha256": "5d6575b5a88e3ab82eabc84941359e6d3ede5c56a0e937fdea06140405131992",
+              "ethernet": {
+                "src": "aa:c1:ab:84:2f:5d",
+                "dst": "aa:c1:ab:6e:d0:fd"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": {
+              "observation_id": "edge1:eth2:2",
+              "node": "edge1",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-50.pcap",
+              "frame": 2,
+              "timestamp_ns": "1795432390217284000",
+              "frame_sha256": "aabe49f5783ae51e6defe276344553b27fae563f6fdba1b5fca7530576f7837f",
+              "ethernet": {
+                "src": "aa:c1:ab:29:74:a6",
+                "dst": "aa:c1:ab:a7:66:20"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [
+              {
+                "node": "ids1",
+                "dst": "fcbb:2000:82::",
+                "devices": [
+                  "eth1"
+                ],
+                "gateway": null,
+                "protocol": "boot",
+                "encap": {
+                  "kind": "seg6local",
+                  "action": "End"
+                },
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              },
+              {
+                "node": "ids1",
+                "dst": "fcbb:2000:11::/48",
+                "devices": [
+                  "eth1"
+                ],
+                "gateway": "fe80::a8c1:abff:fea7:6620",
+                "protocol": "isis",
+                "encap": null,
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              }
+            ],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1101::10",
+          "explanation": "ids1 owns the active SID fcbb:2000:82::. It lowers Segments Left from 1 to 0 and sends the packet to the next SID fcbb:2000:11:100:: (edge1).",
+          "status": "corroborated",
+          "step": 9
+        },
+        {
+          "node": "edge1",
+          "role": "router",
+          "in_interface": "eth2",
+          "out_interface": "eth1",
+          "link_in": {
+            "id": "link-6",
+            "from_node": "ids1",
+            "from_interface": "eth1",
+            "to_interface": "eth2",
+            "basis": "source_mac"
+          },
+          "link_out": {
+            "id": "link-5",
+            "to_node": "ce1",
+            "to_interface": "eth2"
+          },
+          "action": {
+            "code": "srv6_decap",
+            "srv6_behavior": "End.DX6",
+            "label": "SRv6 decapsulated"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:11:100::",
+                "hop_limit": 57,
+                "next_header": 43,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "srh": {
+                  "segments_left": 0,
+                  "segments": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "last_entry": 5,
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 62,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": {
+            "before": {
+              "active_sid": "fcbb:2000:11:100::",
+              "segments_left": 0,
+              "segments": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ]
+            },
+            "after": null
+          },
+          "timestamps_ns": {
+            "in": "1795432390217284000",
+            "out": "1795432390217304000"
+          },
+          "five_levels": {
+            "OCP": "matched",
+            "ON": "observed",
+            "ODP": "consistent",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "edge1:eth2:2",
+              "node": "edge1",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-50.pcap",
+              "frame": 2,
+              "timestamp_ns": "1795432390217284000",
+              "frame_sha256": "aabe49f5783ae51e6defe276344553b27fae563f6fdba1b5fca7530576f7837f",
+              "ethernet": {
+                "src": "aa:c1:ab:29:74:a6",
+                "dst": "aa:c1:ab:a7:66:20"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": {
+              "observation_id": "edge1:eth1:4",
+              "node": "edge1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-49.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217304000",
+              "frame_sha256": "5a3782c08bcaf1f511d089e5d0e4fa804463a811f41b698fe416db63d1ca753e",
+              "ethernet": {
+                "src": "aa:c1:ab:34:c3:4e",
+                "dst": "aa:c1:ab:04:3f:4f"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": {
+              "observation_id": "ids1:eth1:2",
+              "node": "ids1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-56.pcap",
+              "frame": 2,
+              "timestamp_ns": "1795432390217283000",
+              "frame_sha256": "aabe49f5783ae51e6defe276344553b27fae563f6fdba1b5fca7530576f7837f",
+              "ethernet": {
+                "src": "aa:c1:ab:29:74:a6",
+                "dst": "aa:c1:ab:a7:66:20"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": {
+              "observation_id": "ce1:eth2:4",
+              "node": "ce1",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-42.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217304000",
+              "frame_sha256": "5a3782c08bcaf1f511d089e5d0e4fa804463a811f41b698fe416db63d1ca753e",
+              "ethernet": {
+                "src": "aa:c1:ab:34:c3:4e",
+                "dst": "aa:c1:ab:04:3f:4f"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [
+              {
+                "node": "edge1",
+                "dst": "fcbb:2000:11:100::",
+                "devices": [
+                  "eth1"
+                ],
+                "gateway": null,
+                "protocol": "boot",
+                "encap": {
+                  "kind": "seg6local",
+                  "action": "End.DX6",
+                  "nh6": "fc00:1000:c111::2"
+                },
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              }
+            ],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1101::10",
+          "explanation": "edge1 is the final segment (End.DX6). It removes the outer IPv6 header and forwards the original packet.",
+          "status": "corroborated",
+          "step": 10
+        },
+        {
+          "node": "ce1",
+          "role": "router",
+          "in_interface": "eth2",
+          "out_interface": "eth1",
+          "link_in": {
+            "id": "link-5",
+            "from_node": "edge1",
+            "from_interface": "eth1",
+            "to_interface": "eth2",
+            "basis": "source_mac"
+          },
+          "link_out": {
+            "id": "link-4",
+            "to_node": "sw1",
+            "to_interface": "eth4"
+          },
+          "action": {
+            "code": "ipv6_forward",
+            "srv6_behavior": null,
+            "label": "Forwarded (IPv6)"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 62,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 61,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": null,
+          "timestamps_ns": {
+            "in": "1795432390217304000",
+            "out": "1795432390217306000"
+          },
+          "five_levels": {
+            "OCP": "not_applicable",
+            "ON": "observed",
+            "ODP": "consistent",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "ce1:eth2:4",
+              "node": "ce1",
+              "interface": "eth2",
+              "capture_file": "captures/srv6cap-7260591e9600-42.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217304000",
+              "frame_sha256": "5a3782c08bcaf1f511d089e5d0e4fa804463a811f41b698fe416db63d1ca753e",
+              "ethernet": {
+                "src": "aa:c1:ab:34:c3:4e",
+                "dst": "aa:c1:ab:04:3f:4f"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": {
+              "observation_id": "ce1:eth1:4",
+              "node": "ce1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-41.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217306000",
+              "frame_sha256": "16b61d0c6faacb61bbe82b434e537f8cb4a5759bb1f164c8ae8771e74662cade",
+              "ethernet": {
+                "src": "aa:c1:ab:5f:ce:6c",
+                "dst": "aa:c1:ab:f9:36:c9"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": {
+              "observation_id": "edge1:eth1:4",
+              "node": "edge1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-49.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217304000",
+              "frame_sha256": "5a3782c08bcaf1f511d089e5d0e4fa804463a811f41b698fe416db63d1ca753e",
+              "ethernet": {
+                "src": "aa:c1:ab:34:c3:4e",
+                "dst": "aa:c1:ab:04:3f:4f"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": {
+              "observation_id": "sw1:eth4:4",
+              "node": "sw1",
+              "interface": "eth4",
+              "capture_file": "captures/srv6cap-7260591e9600-62.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217307000",
+              "frame_sha256": "16b61d0c6faacb61bbe82b434e537f8cb4a5759bb1f164c8ae8771e74662cade",
+              "ethernet": {
+                "src": "aa:c1:ab:5f:ce:6c",
+                "dst": "aa:c1:ab:f9:36:c9"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [
+              {
+                "node": "ce1",
+                "dst": "fc00:1000:1101::/64",
+                "devices": [
+                  "eth1"
+                ],
+                "gateway": null,
+                "protocol": "kernel",
+                "encap": null,
+                "source": "phase1/network_state.json ipv6_routes_all_tables"
+              }
+            ],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1101::10",
+          "explanation": "ce1 forwards the packet using its IPv6 routing table; only the hop limit changes.",
+          "status": "corroborated",
+          "step": 11
+        },
+        {
+          "node": "sw1",
+          "role": "bridge",
+          "in_interface": "eth4",
+          "out_interface": "eth1",
+          "link_in": {
+            "id": "link-4",
+            "from_node": "ce1",
+            "from_interface": "eth1",
+            "to_interface": "eth4",
+            "basis": "source_mac"
+          },
+          "link_out": {
+            "id": "link-1",
+            "to_node": "client1",
+            "to_interface": "eth1"
+          },
+          "action": {
+            "code": "l2_switch",
+            "srv6_behavior": null,
+            "label": "Switched (layer 2)"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 61,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 61,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ]
+          },
+          "srv6": null,
+          "timestamps_ns": {
+            "in": "1795432390217307000",
+            "out": "1795432390217308000"
+          },
+          "five_levels": {
+            "OCP": "not_applicable",
+            "ON": "observed",
+            "ODP": "not_applicable",
+            "OP": "observed_two_readers",
+            "ONW": "observed"
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "sw1:eth4:4",
+              "node": "sw1",
+              "interface": "eth4",
+              "capture_file": "captures/srv6cap-7260591e9600-62.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217307000",
+              "frame_sha256": "16b61d0c6faacb61bbe82b434e537f8cb4a5759bb1f164c8ae8771e74662cade",
+              "ethernet": {
+                "src": "aa:c1:ab:5f:ce:6c",
+                "dst": "aa:c1:ab:f9:36:c9"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": {
+              "observation_id": "sw1:eth1:4",
+              "node": "sw1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-59.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217308000",
+              "frame_sha256": "16b61d0c6faacb61bbe82b434e537f8cb4a5759bb1f164c8ae8771e74662cade",
+              "ethernet": {
+                "src": "aa:c1:ab:5f:ce:6c",
+                "dst": "aa:c1:ab:f9:36:c9"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "arrival_peer": {
+              "observation_id": "ce1:eth1:4",
+              "node": "ce1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-41.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217306000",
+              "frame_sha256": "16b61d0c6faacb61bbe82b434e537f8cb4a5759bb1f164c8ae8771e74662cade",
+              "ethernet": {
+                "src": "aa:c1:ab:5f:ce:6c",
+                "dst": "aa:c1:ab:f9:36:c9"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": {
+              "observation_id": "client1:eth1:4",
+              "node": "client1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-45.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217309000",
+              "frame_sha256": "16b61d0c6faacb61bbe82b434e537f8cb4a5759bb1f164c8ae8771e74662cade",
+              "ethernet": {
+                "src": "aa:c1:ab:5f:ce:6c",
+                "dst": "aa:c1:ab:f9:36:c9"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "routes": [],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1101::10",
+          "explanation": "Switch sw1 passes the same Ethernet frame on; the IPv6 packet is not changed.",
+          "status": "observed",
+          "step": 12
+        },
+        {
+          "node": "client1",
+          "role": "host",
+          "in_interface": "eth1",
+          "out_interface": null,
+          "link_in": {
+            "id": "link-1",
+            "from_node": "sw1",
+            "from_interface": "eth1",
+            "to_interface": "eth1",
+            "basis": "destination_mac"
+          },
+          "link_out": null,
+          "action": {
+            "code": "delivered",
+            "srv6_behavior": null,
+            "label": "Delivered"
+          },
+          "headers": {
+            "before": [
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 61,
+                "next_header": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "srh": null
+              }
+            ],
+            "after": null
+          },
+          "srv6": null,
+          "timestamps_ns": {
+            "in": "1795432390217309000",
+            "out": null
+          },
+          "five_levels": {
+            "OCP": "not_applicable",
+            "ON": "observed",
+            "ODP": "not_applicable",
+            "OP": "observed_two_readers",
+            "ONW": "not_applicable"
+          },
+          "evidence": {
+            "ingress": {
+              "observation_id": "client1:eth1:4",
+              "node": "client1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-45.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217309000",
+              "frame_sha256": "16b61d0c6faacb61bbe82b434e537f8cb4a5759bb1f164c8ae8771e74662cade",
+              "ethernet": {
+                "src": "aa:c1:ab:5f:ce:6c",
+                "dst": "aa:c1:ab:f9:36:c9"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "egress": null,
+            "arrival_peer": {
+              "observation_id": "sw1:eth1:4",
+              "node": "sw1",
+              "interface": "eth1",
+              "capture_file": "captures/srv6cap-7260591e9600-59.pcap",
+              "frame": 4,
+              "timestamp_ns": "1795432390217308000",
+              "frame_sha256": "16b61d0c6faacb61bbe82b434e537f8cb4a5759bb1f164c8ae8771e74662cade",
+              "ethernet": {
+                "src": "aa:c1:ab:5f:ce:6c",
+                "dst": "aa:c1:ab:f9:36:c9"
+              },
+              "reader_agreement": true,
+              "reader_scope": "all_ipv6_srh_icmpv6"
+            },
+            "departure_peer": null,
+            "routes": [],
+            "notes": []
+          },
+          "packet_dst": "fc00:1000:1101::10",
+          "explanation": "client1 receives the Echo Reply #1; the frame is addressed to its interface.",
+          "status": "observed",
+          "step": 13
+        }
+      ],
+      "gaps": [],
+      "used_wire_events": [
+        "wire-0012",
+        "wire-0013",
+        "wire-0014",
+        "wire-0015",
+        "wire-0016",
+        "wire-0017",
+        "wire-0018",
+        "wire-0019",
+        "wire-0020",
+        "wire-0021",
+        "wire-0022",
+        "wire-0023"
+      ],
+      "id": "reply-758-1"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "edge1",
+      "role": "router"
+    },
+    {
+      "id": "edge4",
+      "role": "router"
+    },
+    {
+      "id": "R2",
+      "role": "router"
+    },
+    {
+      "id": "R3",
+      "role": "router"
+    },
+    {
+      "id": "R7",
+      "role": "router"
+    },
+    {
+      "id": "R1",
+      "role": "router"
+    },
+    {
+      "id": "R4",
+      "role": "router"
+    },
+    {
+      "id": "R5",
+      "role": "router"
+    },
+    {
+      "id": "R6",
+      "role": "router"
+    },
+    {
+      "id": "R8",
+      "role": "router"
+    },
+    {
+      "id": "R9",
+      "role": "router"
+    },
+    {
+      "id": "firewall",
+      "role": "router"
+    },
+    {
+      "id": "ids1",
+      "role": "router"
+    },
+    {
+      "id": "client1",
+      "role": "host"
+    },
+    {
+      "id": "client2",
+      "role": "host"
+    },
+    {
+      "id": "client3",
+      "role": "host"
+    },
+    {
+      "id": "webserver",
+      "role": "host"
+    },
+    {
+      "id": "backup-server",
+      "role": "host"
+    },
+    {
+      "id": "cloudserver",
+      "role": "host"
+    },
+    {
+      "id": "ce1",
+      "role": "router"
+    },
+    {
+      "id": "ce2",
+      "role": "router"
+    },
+    {
+      "id": "sw1",
+      "role": "bridge"
+    },
+    {
+      "id": "sw2",
+      "role": "bridge"
+    }
+  ],
+  "unexplained_observations": [],
+  "status_meaning": {
+    "corroborated": "Seen entering and leaving, and the installed routing/SRv6 state agrees.",
+    "observed": "Seen entering and leaving in the captures; no independent installed-state check.",
+    "inferred": "Part of this step was not captured and is reconstructed from the declared link.",
+    "unknown": "The captures do not show what happened next."
+  },
+  "limitations": [
+    "Installed state comes from the Phase 1 snapshot taken before the capture, not at the packet instant.",
+    "Capture timestamps have microsecond resolution; hop order comes from link adjacency, not time alone.",
+    "Bridge forwarding tables are not collected; switch steps are observed, never corroborated."
+  ],
+  "created_at": "2026-11-23T11:13:27.747866+00:00",
+  "session_id": "7260591e9600",
+  "source_phase1": "/home/shibi/Networking/Pkt_Animation_SRv6/data/sessions/live-9396bbda4e10/phase2/phase1",
+  "source_phase3": "/home/shibi/Networking/Pkt_Animation_SRv6/data/sessions/live-9396bbda4e10/phase3",
+  "phase3_status": "parsed_candidates_only",
+  "phase3_issue_count": 0
+}

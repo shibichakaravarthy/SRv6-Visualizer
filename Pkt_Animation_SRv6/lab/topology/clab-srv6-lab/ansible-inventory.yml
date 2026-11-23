@@ -1,0 +1,55 @@
+all:
+  vars:
+    # The generated inventory is assumed to be used from the clab host.
+    # Hence no http proxy should be used. Therefore we make sure the http
+    # module does not attempt using any global http proxy.
+    ansible_httpapi_use_proxy: false
+  children:
+    linux:
+      hosts:
+        clab-srv6-lab-R1:
+          ansible_host: 172.20.20.21
+        clab-srv6-lab-R2:
+          ansible_host: 172.20.20.22
+        clab-srv6-lab-R3:
+          ansible_host: 172.20.20.10
+        clab-srv6-lab-R4:
+          ansible_host: 172.20.20.5
+        clab-srv6-lab-R5:
+          ansible_host: 172.20.20.6
+        clab-srv6-lab-R6:
+          ansible_host: 172.20.20.23
+        clab-srv6-lab-R7:
+          ansible_host: 172.20.20.7
+        clab-srv6-lab-R8:
+          ansible_host: 172.20.20.24
+        clab-srv6-lab-R9:
+          ansible_host: 172.20.20.14
+        clab-srv6-lab-backup-server:
+          ansible_host: 172.20.20.15
+        clab-srv6-lab-ce1:
+          ansible_host: 172.20.20.11
+        clab-srv6-lab-ce2:
+          ansible_host: 172.20.20.12
+        clab-srv6-lab-client1:
+          ansible_host: 172.20.20.2
+        clab-srv6-lab-client2:
+          ansible_host: 172.20.20.16
+        clab-srv6-lab-client3:
+          ansible_host: 172.20.20.8
+        clab-srv6-lab-cloudserver:
+          ansible_host: 172.20.20.17
+        clab-srv6-lab-edge1:
+          ansible_host: 172.20.20.13
+        clab-srv6-lab-edge4:
+          ansible_host: 172.20.20.18
+        clab-srv6-lab-firewall:
+          ansible_host: 172.20.20.3
+        clab-srv6-lab-ids1:
+          ansible_host: 172.20.20.19
+        clab-srv6-lab-sw1:
+          ansible_host: 172.20.20.20
+        clab-srv6-lab-sw2:
+          ansible_host: 172.20.20.9
+        clab-srv6-lab-webserver:
+          ansible_host: 172.20.20.4

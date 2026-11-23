@@ -1,0 +1,4146 @@
+{
+  "schema_version": "phase4-v1",
+  "created_at": "2026-11-23T11:13:27.747866+00:00",
+  "source_phase1": "/home/shibi/Networking/Pkt_Animation_SRv6/data/sessions/live-9396bbda4e10/phase2/phase1",
+  "source_phase3": "/home/shibi/Networking/Pkt_Animation_SRv6/data/sessions/live-9396bbda4e10/phase3",
+  "policy_stage_attribution": "not_implemented_requires_explicit_verified_policy",
+  "events": [
+    {
+      "node": "R1",
+      "probe": {
+        "type": "echo_request",
+        "icmp_id": 758,
+        "sequence": 1,
+        "payload_sha256": "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+        "payload_hex_prefix": "c61f046b00000000b14e030000000000c6ebd44a896842f8c6ebd44a896842f8",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1101::10",
+        "logical_dst": "fc00:1000:1213::10"
+      },
+      "ingress_ref": "R1:eth1:3",
+      "egress_ref": "R1:eth4:3",
+      "kind": "sid_endpoint_candidate",
+      "behavior": "End",
+      "active_destination": "fcbb:2000:1::",
+      "installed_sid_matches": [
+        {
+          "dst": "fcbb:2000:1::",
+          "encap": {
+            "encap_type": "seg6local",
+            "action": "End"
+          },
+          "gateway": null,
+          "dev": "eth1",
+          "table": "main"
+        }
+      ],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:f2a1::1",
+            "dst": "fcbb:2000:1::",
+            "hop_limit": 61,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 4,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1101::10",
+            "dst": "fc00:1000:1213::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:f2a1::1",
+            "dst": "fcbb:2000:7::",
+            "hop_limit": 60,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 3,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1101::10",
+            "dst": "fc00:1000:1213::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": true,
+        "hop_limit_delta": -1,
+        "segments_left_state": "comparable",
+        "segments_left_delta": -1
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "installed_sid_matched",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "R1:eth1:3",
+          "egress_ref": "R1:eth4:3"
+        },
+        "ODP": {
+          "status": "forwarding_context_available",
+          "matching_entries": [
+            {
+              "dst": "fcbb:2000:1::",
+              "encap": {
+                "encap_type": "seg6local",
+                "action": "End"
+              },
+              "gateway": null,
+              "dev": "eth1",
+              "table": "main"
+            }
+          ]
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:1::",
+                "hop_limit": 61,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 4,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:7::",
+                "hop_limit": 60,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 3,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": true,
+            "hop_limit_delta": -1,
+            "segments_left_state": "comparable",
+            "segments_left_delta": -1
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "R7:eth1:3"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00001"
+    },
+    {
+      "node": "R7",
+      "probe": {
+        "type": "echo_request",
+        "icmp_id": 758,
+        "sequence": 1,
+        "payload_sha256": "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+        "payload_hex_prefix": "c61f046b00000000b14e030000000000c6ebd44a896842f8c6ebd44a896842f8",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1101::10",
+        "logical_dst": "fc00:1000:1213::10"
+      },
+      "ingress_ref": "R7:eth1:3",
+      "egress_ref": "R7:eth5:1",
+      "kind": "sid_endpoint_candidate",
+      "behavior": "End",
+      "active_destination": "fcbb:2000:7::",
+      "installed_sid_matches": [
+        {
+          "dst": "fcbb:2000:7::",
+          "encap": {
+            "encap_type": "seg6local",
+            "action": "End"
+          },
+          "gateway": null,
+          "dev": "eth1",
+          "table": "main"
+        }
+      ],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:f2a1::1",
+            "dst": "fcbb:2000:7::",
+            "hop_limit": 60,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 3,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1101::10",
+            "dst": "fc00:1000:1213::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:f2a1::1",
+            "dst": "fcbb:2000:8::",
+            "hop_limit": 59,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 2,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1101::10",
+            "dst": "fc00:1000:1213::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": true,
+        "hop_limit_delta": -1,
+        "segments_left_state": "comparable",
+        "segments_left_delta": -1
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "installed_sid_matched",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "R7:eth1:3",
+          "egress_ref": "R7:eth5:1"
+        },
+        "ODP": {
+          "status": "forwarding_context_available",
+          "matching_entries": [
+            {
+              "dst": "fcbb:2000:7::",
+              "encap": {
+                "encap_type": "seg6local",
+                "action": "End"
+              },
+              "gateway": null,
+              "dev": "eth1",
+              "table": "main"
+            }
+          ]
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:7::",
+                "hop_limit": 60,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 3,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:8::",
+                "hop_limit": 59,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 2,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": true,
+            "hop_limit_delta": -1,
+            "segments_left_state": "comparable",
+            "segments_left_delta": -1
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "R8:eth3:1"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00002"
+    },
+    {
+      "node": "R8",
+      "probe": {
+        "type": "echo_request",
+        "icmp_id": 758,
+        "sequence": 1,
+        "payload_sha256": "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+        "payload_hex_prefix": "c61f046b00000000b14e030000000000c6ebd44a896842f8c6ebd44a896842f8",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1101::10",
+        "logical_dst": "fc00:1000:1213::10"
+      },
+      "ingress_ref": "R8:eth3:1",
+      "egress_ref": "R8:eth4:1",
+      "kind": "sid_endpoint_candidate",
+      "behavior": "End",
+      "active_destination": "fcbb:2000:8::",
+      "installed_sid_matches": [
+        {
+          "dst": "fcbb:2000:8::",
+          "encap": {
+            "encap_type": "seg6local",
+            "action": "End"
+          },
+          "gateway": null,
+          "dev": "eth1",
+          "table": "main"
+        }
+      ],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:f2a1::1",
+            "dst": "fcbb:2000:8::",
+            "hop_limit": 59,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 2,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1101::10",
+            "dst": "fc00:1000:1213::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:f2a1::1",
+            "dst": "fcbb:2000:77::",
+            "hop_limit": 58,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 1,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1101::10",
+            "dst": "fc00:1000:1213::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": true,
+        "hop_limit_delta": -1,
+        "segments_left_state": "comparable",
+        "segments_left_delta": -1
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "installed_sid_matched",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "R8:eth3:1",
+          "egress_ref": "R8:eth4:1"
+        },
+        "ODP": {
+          "status": "forwarding_context_available",
+          "matching_entries": [
+            {
+              "dst": "fcbb:2000:8::",
+              "encap": {
+                "encap_type": "seg6local",
+                "action": "End"
+              },
+              "gateway": null,
+              "dev": "eth1",
+              "table": "main"
+            }
+          ]
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:8::",
+                "hop_limit": 59,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 2,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:77::",
+                "hop_limit": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 1,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": true,
+            "hop_limit_delta": -1,
+            "segments_left_state": "comparable",
+            "segments_left_delta": -1
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "firewall:eth2:1"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00003"
+    },
+    {
+      "node": "ce1",
+      "probe": {
+        "type": "echo_request",
+        "icmp_id": 758,
+        "sequence": 1,
+        "payload_sha256": "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+        "payload_hex_prefix": "c61f046b00000000b14e030000000000c6ebd44a896842f8c6ebd44a896842f8",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1101::10",
+        "logical_dst": "fc00:1000:1213::10"
+      },
+      "ingress_ref": "ce1:eth1:3",
+      "egress_ref": "ce1:eth2:1",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1213::10",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1101::10",
+            "dst": "fc00:1000:1213::10",
+            "hop_limit": 64,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1101::10",
+            "dst": "fc00:1000:1213::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": false,
+        "hop_limit_delta": -1,
+        "segments_left_state": "absent_both"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "ce1:eth1:3",
+          "egress_ref": "ce1:eth2:1"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 64,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": false,
+            "hop_limit_delta": -1,
+            "segments_left_state": "absent_both"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "edge1:eth1:1"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00004"
+    },
+    {
+      "node": "ce2",
+      "probe": {
+        "type": "echo_request",
+        "icmp_id": 758,
+        "sequence": 1,
+        "payload_sha256": "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+        "payload_hex_prefix": "c61f046b00000000b14e030000000000c6ebd44a896842f8c6ebd44a896842f8",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1101::10",
+        "logical_dst": "fc00:1000:1213::10"
+      },
+      "ingress_ref": "ce2:eth2:3",
+      "egress_ref": "ce2:eth1:3",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1213::10",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1101::10",
+            "dst": "fc00:1000:1213::10",
+            "hop_limit": 62,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1101::10",
+            "dst": "fc00:1000:1213::10",
+            "hop_limit": 61,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": false,
+        "hop_limit_delta": -1,
+        "segments_left_state": "absent_both"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "ce2:eth2:3",
+          "egress_ref": "ce2:eth1:3"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 62,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 61,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": false,
+            "hop_limit_delta": -1,
+            "segments_left_state": "absent_both"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "sw2:eth1:3"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00005"
+    },
+    {
+      "node": "edge1",
+      "probe": {
+        "type": "echo_request",
+        "icmp_id": 758,
+        "sequence": 1,
+        "payload_sha256": "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+        "payload_hex_prefix": "c61f046b00000000b14e030000000000c6ebd44a896842f8c6ebd44a896842f8",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1101::10",
+        "logical_dst": "fc00:1000:1213::10"
+      },
+      "ingress_ref": "edge1:eth1:1",
+      "egress_ref": "edge1:eth2:1",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1213::10",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1101::10",
+            "dst": "fc00:1000:1213::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:f2a1::1",
+            "dst": "fcbb:2000:82::",
+            "hop_limit": 62,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 5,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1101::10",
+            "dst": "fc00:1000:1213::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 1,
+        "wire_length_delta": 144,
+        "segments_left_state": "not_comparable_header_structure_changed"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "edge1:eth1:1",
+          "egress_ref": "edge1:eth2:1"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:82::",
+                "hop_limit": 62,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 5,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 1,
+            "wire_length_delta": 144,
+            "segments_left_state": "not_comparable_header_structure_changed"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "ids1:eth1:1"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00006"
+    },
+    {
+      "node": "edge4",
+      "probe": {
+        "type": "echo_request",
+        "icmp_id": 758,
+        "sequence": 1,
+        "payload_sha256": "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+        "payload_hex_prefix": "c61f046b00000000b14e030000000000c6ebd44a896842f8c6ebd44a896842f8",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1101::10",
+        "logical_dst": "fc00:1000:1213::10"
+      },
+      "ingress_ref": "edge4:eth1:1",
+      "egress_ref": "edge4:eth2:3",
+      "kind": "sid_endpoint_candidate",
+      "behavior": "End.DX6",
+      "active_destination": "fcbb:2000:10:100::",
+      "installed_sid_matches": [
+        {
+          "dst": "fcbb:2000:10:100::",
+          "encap": {
+            "encap_type": "seg6local",
+            "action": "End.DX6",
+            "nh6": "fc00:1000:c210::2"
+          },
+          "gateway": null,
+          "dev": "eth2",
+          "table": "main"
+        }
+      ],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:f2a1::1",
+            "dst": "fcbb:2000:10:100::",
+            "hop_limit": 57,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 0,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1101::10",
+            "dst": "fc00:1000:1213::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1101::10",
+            "dst": "fc00:1000:1213::10",
+            "hop_limit": 62,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": -1,
+        "wire_length_delta": -144,
+        "segments_left_state": "not_comparable_header_structure_changed"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "installed_sid_matched",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "edge4:eth1:1",
+          "egress_ref": "edge4:eth2:3"
+        },
+        "ODP": {
+          "status": "forwarding_context_available",
+          "matching_entries": [
+            {
+              "dst": "fcbb:2000:10:100::",
+              "encap": {
+                "encap_type": "seg6local",
+                "action": "End.DX6",
+                "nh6": "fc00:1000:c210::2"
+              },
+              "gateway": null,
+              "dev": "eth2",
+              "table": "main"
+            }
+          ]
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:10:100::",
+                "hop_limit": 57,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 0,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 62,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": -1,
+            "wire_length_delta": -144,
+            "segments_left_state": "not_comparable_header_structure_changed"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "ce2:eth2:3"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00007"
+    },
+    {
+      "node": "firewall",
+      "probe": {
+        "type": "echo_request",
+        "icmp_id": 758,
+        "sequence": 1,
+        "payload_sha256": "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+        "payload_hex_prefix": "c61f046b00000000b14e030000000000c6ebd44a896842f8c6ebd44a896842f8",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1101::10",
+        "logical_dst": "fc00:1000:1213::10"
+      },
+      "ingress_ref": "firewall:eth2:1",
+      "egress_ref": "firewall:eth3:1",
+      "kind": "sid_endpoint_candidate",
+      "behavior": "End",
+      "active_destination": "fcbb:2000:77::",
+      "installed_sid_matches": [
+        {
+          "dst": "fcbb:2000:77::",
+          "encap": {
+            "encap_type": "seg6local",
+            "action": "End"
+          },
+          "gateway": null,
+          "dev": "eth1",
+          "table": "main"
+        }
+      ],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:f2a1::1",
+            "dst": "fcbb:2000:77::",
+            "hop_limit": 58,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 1,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1101::10",
+            "dst": "fc00:1000:1213::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:f2a1::1",
+            "dst": "fcbb:2000:10:100::",
+            "hop_limit": 57,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 0,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1101::10",
+            "dst": "fc00:1000:1213::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": true,
+        "hop_limit_delta": -1,
+        "segments_left_state": "comparable",
+        "segments_left_delta": -1
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "installed_sid_matched",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "firewall:eth2:1",
+          "egress_ref": "firewall:eth3:1"
+        },
+        "ODP": {
+          "status": "forwarding_context_available",
+          "matching_entries": [
+            {
+              "dst": "fcbb:2000:77::",
+              "encap": {
+                "encap_type": "seg6local",
+                "action": "End"
+              },
+              "gateway": null,
+              "dev": "eth1",
+              "table": "main"
+            }
+          ]
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:77::",
+                "hop_limit": 58,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 1,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:10:100::",
+                "hop_limit": 57,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 0,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": true,
+            "hop_limit_delta": -1,
+            "segments_left_state": "comparable",
+            "segments_left_delta": -1
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "edge4:eth1:1"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00008"
+    },
+    {
+      "node": "ids1",
+      "probe": {
+        "type": "echo_request",
+        "icmp_id": 758,
+        "sequence": 1,
+        "payload_sha256": "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+        "payload_hex_prefix": "c61f046b00000000b14e030000000000c6ebd44a896842f8c6ebd44a896842f8",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1101::10",
+        "logical_dst": "fc00:1000:1213::10"
+      },
+      "ingress_ref": "ids1:eth1:1",
+      "egress_ref": "ids1:eth2:3",
+      "kind": "sid_endpoint_candidate",
+      "behavior": "End",
+      "active_destination": "fcbb:2000:82::",
+      "installed_sid_matches": [
+        {
+          "dst": "fcbb:2000:82::",
+          "encap": {
+            "encap_type": "seg6local",
+            "action": "End"
+          },
+          "gateway": null,
+          "dev": "eth1",
+          "table": "main"
+        }
+      ],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:f2a1::1",
+            "dst": "fcbb:2000:82::",
+            "hop_limit": 62,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 5,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1101::10",
+            "dst": "fc00:1000:1213::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:f2a1::1",
+            "dst": "fcbb:2000:1::",
+            "hop_limit": 61,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 4,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:10:100::",
+                "fcbb:2000:77::",
+                "fcbb:2000:8::",
+                "fcbb:2000:7::",
+                "fcbb:2000:1::",
+                "fcbb:2000:82::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1101::10",
+            "dst": "fc00:1000:1213::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 109743,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": true,
+        "hop_limit_delta": -1,
+        "segments_left_state": "comparable",
+        "segments_left_delta": -1
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "installed_sid_matched",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "ids1:eth1:1",
+          "egress_ref": "ids1:eth2:3"
+        },
+        "ODP": {
+          "status": "forwarding_context_available",
+          "matching_entries": [
+            {
+              "dst": "fcbb:2000:82::",
+              "encap": {
+                "encap_type": "seg6local",
+                "action": "End"
+              },
+              "gateway": null,
+              "dev": "eth1",
+              "table": "main"
+            }
+          ]
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:82::",
+                "hop_limit": 62,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 5,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f2a1::1",
+                "dst": "fcbb:2000:1::",
+                "hop_limit": 61,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 4,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:10:100::",
+                    "fcbb:2000:77::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:82::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1101::10",
+                "dst": "fc00:1000:1213::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 109743,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": true,
+            "hop_limit_delta": -1,
+            "segments_left_state": "comparable",
+            "segments_left_delta": -1
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "R1:eth1:3"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00009"
+    },
+    {
+      "node": "R1",
+      "probe": {
+        "type": "echo_reply",
+        "icmp_id": 758,
+        "sequence": 1,
+        "payload_sha256": "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+        "payload_hex_prefix": "c61f046b00000000b14e030000000000c6ebd44a896842f8c6ebd44a896842f8",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1213::10",
+        "logical_dst": "fc00:1000:1101::10"
+      },
+      "ingress_ref": "R1:eth4:4",
+      "egress_ref": "R1:eth1:4",
+      "kind": "sid_endpoint_candidate",
+      "behavior": "End",
+      "active_destination": "fcbb:2000:1::",
+      "installed_sid_matches": [
+        {
+          "dst": "fcbb:2000:1::",
+          "encap": {
+            "encap_type": "seg6local",
+            "action": "End"
+          },
+          "gateway": null,
+          "dev": "eth1",
+          "table": "main"
+        }
+      ],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:f1a3::2",
+            "dst": "fcbb:2000:1::",
+            "hop_limit": 59,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 2,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1213::10",
+            "dst": "fc00:1000:1101::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:f1a3::2",
+            "dst": "fcbb:2000:82::",
+            "hop_limit": 58,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 1,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1213::10",
+            "dst": "fc00:1000:1101::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": true,
+        "hop_limit_delta": -1,
+        "segments_left_state": "comparable",
+        "segments_left_delta": -1
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "installed_sid_matched",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "R1:eth4:4",
+          "egress_ref": "R1:eth1:4"
+        },
+        "ODP": {
+          "status": "forwarding_context_available",
+          "matching_entries": [
+            {
+              "dst": "fcbb:2000:1::",
+              "encap": {
+                "encap_type": "seg6local",
+                "action": "End"
+              },
+              "gateway": null,
+              "dev": "eth1",
+              "table": "main"
+            }
+          ]
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:1::",
+                "hop_limit": 59,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 2,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:82::",
+                "hop_limit": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 1,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": true,
+            "hop_limit_delta": -1,
+            "segments_left_state": "comparable",
+            "segments_left_delta": -1
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "ids1:eth2:4"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00010"
+    },
+    {
+      "node": "R7",
+      "probe": {
+        "type": "echo_reply",
+        "icmp_id": 758,
+        "sequence": 1,
+        "payload_sha256": "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+        "payload_hex_prefix": "c61f046b00000000b14e030000000000c6ebd44a896842f8c6ebd44a896842f8",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1213::10",
+        "logical_dst": "fc00:1000:1101::10"
+      },
+      "ingress_ref": "R7:eth5:2",
+      "egress_ref": "R7:eth1:4",
+      "kind": "sid_endpoint_candidate",
+      "behavior": "End",
+      "active_destination": "fcbb:2000:7::",
+      "installed_sid_matches": [
+        {
+          "dst": "fcbb:2000:7::",
+          "encap": {
+            "encap_type": "seg6local",
+            "action": "End"
+          },
+          "gateway": null,
+          "dev": "eth1",
+          "table": "main"
+        }
+      ],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:f1a3::2",
+            "dst": "fcbb:2000:7::",
+            "hop_limit": 60,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 3,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1213::10",
+            "dst": "fc00:1000:1101::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:f1a3::2",
+            "dst": "fcbb:2000:1::",
+            "hop_limit": 59,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 2,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1213::10",
+            "dst": "fc00:1000:1101::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": true,
+        "hop_limit_delta": -1,
+        "segments_left_state": "comparable",
+        "segments_left_delta": -1
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "installed_sid_matched",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "R7:eth5:2",
+          "egress_ref": "R7:eth1:4"
+        },
+        "ODP": {
+          "status": "forwarding_context_available",
+          "matching_entries": [
+            {
+              "dst": "fcbb:2000:7::",
+              "encap": {
+                "encap_type": "seg6local",
+                "action": "End"
+              },
+              "gateway": null,
+              "dev": "eth1",
+              "table": "main"
+            }
+          ]
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:7::",
+                "hop_limit": 60,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 3,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:1::",
+                "hop_limit": 59,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 2,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": true,
+            "hop_limit_delta": -1,
+            "segments_left_state": "comparable",
+            "segments_left_delta": -1
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "R1:eth4:4"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00011"
+    },
+    {
+      "node": "R8",
+      "probe": {
+        "type": "echo_reply",
+        "icmp_id": 758,
+        "sequence": 1,
+        "payload_sha256": "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+        "payload_hex_prefix": "c61f046b00000000b14e030000000000c6ebd44a896842f8c6ebd44a896842f8",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1213::10",
+        "logical_dst": "fc00:1000:1101::10"
+      },
+      "ingress_ref": "R8:eth4:2",
+      "egress_ref": "R8:eth3:2",
+      "kind": "sid_endpoint_candidate",
+      "behavior": "End",
+      "active_destination": "fcbb:2000:8::",
+      "installed_sid_matches": [
+        {
+          "dst": "fcbb:2000:8::",
+          "encap": {
+            "encap_type": "seg6local",
+            "action": "End"
+          },
+          "gateway": null,
+          "dev": "eth1",
+          "table": "main"
+        }
+      ],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:f1a3::2",
+            "dst": "fcbb:2000:8::",
+            "hop_limit": 61,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 4,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1213::10",
+            "dst": "fc00:1000:1101::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:f1a3::2",
+            "dst": "fcbb:2000:7::",
+            "hop_limit": 60,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 3,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1213::10",
+            "dst": "fc00:1000:1101::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": true,
+        "hop_limit_delta": -1,
+        "segments_left_state": "comparable",
+        "segments_left_delta": -1
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "installed_sid_matched",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "R8:eth4:2",
+          "egress_ref": "R8:eth3:2"
+        },
+        "ODP": {
+          "status": "forwarding_context_available",
+          "matching_entries": [
+            {
+              "dst": "fcbb:2000:8::",
+              "encap": {
+                "encap_type": "seg6local",
+                "action": "End"
+              },
+              "gateway": null,
+              "dev": "eth1",
+              "table": "main"
+            }
+          ]
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:8::",
+                "hop_limit": 61,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 4,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:7::",
+                "hop_limit": 60,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 3,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": true,
+            "hop_limit_delta": -1,
+            "segments_left_state": "comparable",
+            "segments_left_delta": -1
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "R7:eth5:2"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00012"
+    },
+    {
+      "node": "ce1",
+      "probe": {
+        "type": "echo_reply",
+        "icmp_id": 758,
+        "sequence": 1,
+        "payload_sha256": "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+        "payload_hex_prefix": "c61f046b00000000b14e030000000000c6ebd44a896842f8c6ebd44a896842f8",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1213::10",
+        "logical_dst": "fc00:1000:1101::10"
+      },
+      "ingress_ref": "ce1:eth2:4",
+      "egress_ref": "ce1:eth1:4",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1101::10",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1213::10",
+            "dst": "fc00:1000:1101::10",
+            "hop_limit": 62,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1213::10",
+            "dst": "fc00:1000:1101::10",
+            "hop_limit": 61,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": false,
+        "hop_limit_delta": -1,
+        "segments_left_state": "absent_both"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "ce1:eth2:4",
+          "egress_ref": "ce1:eth1:4"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 62,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 61,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": false,
+            "hop_limit_delta": -1,
+            "segments_left_state": "absent_both"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "sw1:eth4:4"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00013"
+    },
+    {
+      "node": "ce2",
+      "probe": {
+        "type": "echo_reply",
+        "icmp_id": 758,
+        "sequence": 1,
+        "payload_sha256": "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+        "payload_hex_prefix": "c61f046b00000000b14e030000000000c6ebd44a896842f8c6ebd44a896842f8",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1213::10",
+        "logical_dst": "fc00:1000:1101::10"
+      },
+      "ingress_ref": "ce2:eth1:6",
+      "egress_ref": "ce2:eth2:4",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1101::10",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1213::10",
+            "dst": "fc00:1000:1101::10",
+            "hop_limit": 64,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1213::10",
+            "dst": "fc00:1000:1101::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": false,
+        "hop_limit_delta": -1,
+        "segments_left_state": "absent_both"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "ce2:eth1:6",
+          "egress_ref": "ce2:eth2:4"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 64,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": false,
+            "hop_limit_delta": -1,
+            "segments_left_state": "absent_both"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "edge4:eth2:4"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00014"
+    },
+    {
+      "node": "edge1",
+      "probe": {
+        "type": "echo_reply",
+        "icmp_id": 758,
+        "sequence": 1,
+        "payload_sha256": "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+        "payload_hex_prefix": "c61f046b00000000b14e030000000000c6ebd44a896842f8c6ebd44a896842f8",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1213::10",
+        "logical_dst": "fc00:1000:1101::10"
+      },
+      "ingress_ref": "edge1:eth2:2",
+      "egress_ref": "edge1:eth1:4",
+      "kind": "sid_endpoint_candidate",
+      "behavior": "End.DX6",
+      "active_destination": "fcbb:2000:11:100::",
+      "installed_sid_matches": [
+        {
+          "dst": "fcbb:2000:11:100::",
+          "encap": {
+            "encap_type": "seg6local",
+            "action": "End.DX6",
+            "nh6": "fc00:1000:c111::2"
+          },
+          "gateway": null,
+          "dev": "eth1",
+          "table": "main"
+        }
+      ],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:f1a3::2",
+            "dst": "fcbb:2000:11:100::",
+            "hop_limit": 57,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 0,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1213::10",
+            "dst": "fc00:1000:1101::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1213::10",
+            "dst": "fc00:1000:1101::10",
+            "hop_limit": 62,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": -1,
+        "wire_length_delta": -144,
+        "segments_left_state": "not_comparable_header_structure_changed"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "installed_sid_matched",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "edge1:eth2:2",
+          "egress_ref": "edge1:eth1:4"
+        },
+        "ODP": {
+          "status": "forwarding_context_available",
+          "matching_entries": [
+            {
+              "dst": "fcbb:2000:11:100::",
+              "encap": {
+                "encap_type": "seg6local",
+                "action": "End.DX6",
+                "nh6": "fc00:1000:c111::2"
+              },
+              "gateway": null,
+              "dev": "eth1",
+              "table": "main"
+            }
+          ]
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:11:100::",
+                "hop_limit": 57,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 0,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 62,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": -1,
+            "wire_length_delta": -144,
+            "segments_left_state": "not_comparable_header_structure_changed"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "ce1:eth2:4"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00015"
+    },
+    {
+      "node": "edge4",
+      "probe": {
+        "type": "echo_reply",
+        "icmp_id": 758,
+        "sequence": 1,
+        "payload_sha256": "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+        "payload_hex_prefix": "c61f046b00000000b14e030000000000c6ebd44a896842f8c6ebd44a896842f8",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1213::10",
+        "logical_dst": "fc00:1000:1101::10"
+      },
+      "ingress_ref": "edge4:eth2:4",
+      "egress_ref": "edge4:eth1:2",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1101::10",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1213::10",
+            "dst": "fc00:1000:1101::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:f1a3::2",
+            "dst": "fcbb:2000:77::",
+            "hop_limit": 62,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 5,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1213::10",
+            "dst": "fc00:1000:1101::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 1,
+        "wire_length_delta": 144,
+        "segments_left_state": "not_comparable_header_structure_changed"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "edge4:eth2:4",
+          "egress_ref": "edge4:eth1:2"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:77::",
+                "hop_limit": 62,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 5,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 1,
+            "wire_length_delta": 144,
+            "segments_left_state": "not_comparable_header_structure_changed"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "firewall:eth3:2"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00016"
+    },
+    {
+      "node": "firewall",
+      "probe": {
+        "type": "echo_reply",
+        "icmp_id": 758,
+        "sequence": 1,
+        "payload_sha256": "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+        "payload_hex_prefix": "c61f046b00000000b14e030000000000c6ebd44a896842f8c6ebd44a896842f8",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1213::10",
+        "logical_dst": "fc00:1000:1101::10"
+      },
+      "ingress_ref": "firewall:eth3:2",
+      "egress_ref": "firewall:eth2:2",
+      "kind": "sid_endpoint_candidate",
+      "behavior": "End",
+      "active_destination": "fcbb:2000:77::",
+      "installed_sid_matches": [
+        {
+          "dst": "fcbb:2000:77::",
+          "encap": {
+            "encap_type": "seg6local",
+            "action": "End"
+          },
+          "gateway": null,
+          "dev": "eth1",
+          "table": "main"
+        }
+      ],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:f1a3::2",
+            "dst": "fcbb:2000:77::",
+            "hop_limit": 62,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 5,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1213::10",
+            "dst": "fc00:1000:1101::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:f1a3::2",
+            "dst": "fcbb:2000:8::",
+            "hop_limit": 61,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 4,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1213::10",
+            "dst": "fc00:1000:1101::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": true,
+        "hop_limit_delta": -1,
+        "segments_left_state": "comparable",
+        "segments_left_delta": -1
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "installed_sid_matched",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "firewall:eth3:2",
+          "egress_ref": "firewall:eth2:2"
+        },
+        "ODP": {
+          "status": "forwarding_context_available",
+          "matching_entries": [
+            {
+              "dst": "fcbb:2000:77::",
+              "encap": {
+                "encap_type": "seg6local",
+                "action": "End"
+              },
+              "gateway": null,
+              "dev": "eth1",
+              "table": "main"
+            }
+          ]
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:77::",
+                "hop_limit": 62,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 5,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:8::",
+                "hop_limit": 61,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 4,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": true,
+            "hop_limit_delta": -1,
+            "segments_left_state": "comparable",
+            "segments_left_delta": -1
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "R8:eth4:2"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00017"
+    },
+    {
+      "node": "ids1",
+      "probe": {
+        "type": "echo_reply",
+        "icmp_id": 758,
+        "sequence": 1,
+        "payload_sha256": "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+        "payload_hex_prefix": "c61f046b00000000b14e030000000000c6ebd44a896842f8c6ebd44a896842f8",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1213::10",
+        "logical_dst": "fc00:1000:1101::10"
+      },
+      "ingress_ref": "ids1:eth2:4",
+      "egress_ref": "ids1:eth1:2",
+      "kind": "sid_endpoint_candidate",
+      "behavior": "End",
+      "active_destination": "fcbb:2000:82::",
+      "installed_sid_matches": [
+        {
+          "dst": "fcbb:2000:82::",
+          "encap": {
+            "encap_type": "seg6local",
+            "action": "End"
+          },
+          "gateway": null,
+          "dev": "eth1",
+          "table": "main"
+        }
+      ],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:f1a3::2",
+            "dst": "fcbb:2000:82::",
+            "hop_limit": 58,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 1,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1213::10",
+            "dst": "fc00:1000:1101::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:f1a3::2",
+            "dst": "fcbb:2000:11:100::",
+            "hop_limit": 57,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 208,
+            "next_header": 43,
+            "srh": {
+              "present": true,
+              "segments_left": 0,
+              "last_entry": 5,
+              "addresses": [
+                "fcbb:2000:11:100::",
+                "fcbb:2000:82::",
+                "fcbb:2000:1::",
+                "fcbb:2000:7::",
+                "fcbb:2000:8::",
+                "fcbb:2000:77::"
+              ],
+              "length": 104
+            }
+          },
+          {
+            "src": "fc00:1000:1213::10",
+            "dst": "fc00:1000:1101::10",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 961485,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": true,
+        "hop_limit_delta": -1,
+        "segments_left_state": "comparable",
+        "segments_left_delta": -1
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "installed_sid_matched",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "ids1:eth2:4",
+          "egress_ref": "ids1:eth1:2"
+        },
+        "ODP": {
+          "status": "forwarding_context_available",
+          "matching_entries": [
+            {
+              "dst": "fcbb:2000:82::",
+              "encap": {
+                "encap_type": "seg6local",
+                "action": "End"
+              },
+              "gateway": null,
+              "dev": "eth1",
+              "table": "main"
+            }
+          ]
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:82::",
+                "hop_limit": 58,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 1,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:f1a3::2",
+                "dst": "fcbb:2000:11:100::",
+                "hop_limit": 57,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 208,
+                "next_header": 43,
+                "srh": {
+                  "present": true,
+                  "segments_left": 0,
+                  "last_entry": 5,
+                  "addresses": [
+                    "fcbb:2000:11:100::",
+                    "fcbb:2000:82::",
+                    "fcbb:2000:1::",
+                    "fcbb:2000:7::",
+                    "fcbb:2000:8::",
+                    "fcbb:2000:77::"
+                  ],
+                  "length": 104
+                }
+              },
+              {
+                "src": "fc00:1000:1213::10",
+                "dst": "fc00:1000:1101::10",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 961485,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": true,
+            "hop_limit_delta": -1,
+            "segments_left_state": "comparable",
+            "segments_left_delta": -1
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "edge1:eth2:2"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00018"
+    }
+  ],
+  "link_crossings": [
+    {
+      "before_ref": "client1:eth1:3",
+      "after_ref": "sw1:eth1:3",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-1",
+        "observation_refs": [
+          "client1:eth1:3",
+          "sw1:eth1:3"
+        ],
+        "probe_key": [
+          "echo_request",
+          758,
+          1,
+          "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+          "fc00:1000:1101::10",
+          "fc00:1000:1213::10"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "ce1:eth2:1",
+      "after_ref": "edge1:eth1:1",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-5",
+        "observation_refs": [
+          "ce1:eth2:1",
+          "edge1:eth1:1"
+        ],
+        "probe_key": [
+          "echo_request",
+          758,
+          1,
+          "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+          "fc00:1000:1101::10",
+          "fc00:1000:1213::10"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "edge1:eth2:1",
+      "after_ref": "ids1:eth1:1",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-6",
+        "observation_refs": [
+          "edge1:eth2:1",
+          "ids1:eth1:1"
+        ],
+        "probe_key": [
+          "echo_request",
+          758,
+          1,
+          "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+          "fc00:1000:1101::10",
+          "fc00:1000:1213::10"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "ids1:eth2:3",
+      "after_ref": "R1:eth1:3",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-7",
+        "observation_refs": [
+          "ids1:eth2:3",
+          "R1:eth1:3"
+        ],
+        "probe_key": [
+          "echo_request",
+          758,
+          1,
+          "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+          "fc00:1000:1101::10",
+          "fc00:1000:1213::10"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "R1:eth4:3",
+      "after_ref": "R7:eth1:3",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-11",
+        "observation_refs": [
+          "R1:eth4:3",
+          "R7:eth1:3"
+        ],
+        "probe_key": [
+          "echo_request",
+          758,
+          1,
+          "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+          "fc00:1000:1101::10",
+          "fc00:1000:1213::10"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "R7:eth5:1",
+      "after_ref": "R8:eth3:1",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-23",
+        "observation_refs": [
+          "R8:eth3:1",
+          "R7:eth5:1"
+        ],
+        "probe_key": [
+          "echo_request",
+          758,
+          1,
+          "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+          "fc00:1000:1101::10",
+          "fc00:1000:1213::10"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "R8:eth4:1",
+      "after_ref": "firewall:eth2:1",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-28",
+        "observation_refs": [
+          "R8:eth4:1",
+          "firewall:eth2:1"
+        ],
+        "probe_key": [
+          "echo_request",
+          758,
+          1,
+          "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+          "fc00:1000:1101::10",
+          "fc00:1000:1213::10"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "firewall:eth3:1",
+      "after_ref": "edge4:eth1:1",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-29",
+        "observation_refs": [
+          "firewall:eth3:1",
+          "edge4:eth1:1"
+        ],
+        "probe_key": [
+          "echo_request",
+          758,
+          1,
+          "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+          "fc00:1000:1101::10",
+          "fc00:1000:1213::10"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "edge4:eth2:3",
+      "after_ref": "ce2:eth2:3",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-30",
+        "observation_refs": [
+          "edge4:eth2:3",
+          "ce2:eth2:3"
+        ],
+        "probe_key": [
+          "echo_request",
+          758,
+          1,
+          "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+          "fc00:1000:1101::10",
+          "fc00:1000:1213::10"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "ce2:eth1:3",
+      "after_ref": "sw2:eth1:3",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-31",
+        "observation_refs": [
+          "ce2:eth1:3",
+          "sw2:eth1:3"
+        ],
+        "probe_key": [
+          "echo_request",
+          758,
+          1,
+          "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+          "fc00:1000:1101::10",
+          "fc00:1000:1213::10"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "ce1:eth1:4",
+      "after_ref": "sw1:eth4:4",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-4",
+        "observation_refs": [
+          "sw1:eth4:4",
+          "ce1:eth1:4"
+        ],
+        "probe_key": [
+          "echo_reply",
+          758,
+          1,
+          "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+          "fc00:1000:1213::10",
+          "fc00:1000:1101::10"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "edge1:eth1:4",
+      "after_ref": "ce1:eth2:4",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-5",
+        "observation_refs": [
+          "ce1:eth2:4",
+          "edge1:eth1:4"
+        ],
+        "probe_key": [
+          "echo_reply",
+          758,
+          1,
+          "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+          "fc00:1000:1213::10",
+          "fc00:1000:1101::10"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "ids1:eth1:2",
+      "after_ref": "edge1:eth2:2",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-6",
+        "observation_refs": [
+          "edge1:eth2:2",
+          "ids1:eth1:2"
+        ],
+        "probe_key": [
+          "echo_reply",
+          758,
+          1,
+          "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+          "fc00:1000:1213::10",
+          "fc00:1000:1101::10"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "R1:eth1:4",
+      "after_ref": "ids1:eth2:4",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-7",
+        "observation_refs": [
+          "ids1:eth2:4",
+          "R1:eth1:4"
+        ],
+        "probe_key": [
+          "echo_reply",
+          758,
+          1,
+          "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+          "fc00:1000:1213::10",
+          "fc00:1000:1101::10"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "R7:eth1:4",
+      "after_ref": "R1:eth4:4",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-11",
+        "observation_refs": [
+          "R1:eth4:4",
+          "R7:eth1:4"
+        ],
+        "probe_key": [
+          "echo_reply",
+          758,
+          1,
+          "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+          "fc00:1000:1213::10",
+          "fc00:1000:1101::10"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "R8:eth3:2",
+      "after_ref": "R7:eth5:2",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-23",
+        "observation_refs": [
+          "R8:eth3:2",
+          "R7:eth5:2"
+        ],
+        "probe_key": [
+          "echo_reply",
+          758,
+          1,
+          "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+          "fc00:1000:1213::10",
+          "fc00:1000:1101::10"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "firewall:eth2:2",
+      "after_ref": "R8:eth4:2",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-28",
+        "observation_refs": [
+          "R8:eth4:2",
+          "firewall:eth2:2"
+        ],
+        "probe_key": [
+          "echo_reply",
+          758,
+          1,
+          "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+          "fc00:1000:1213::10",
+          "fc00:1000:1101::10"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "edge4:eth1:2",
+      "after_ref": "firewall:eth3:2",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-29",
+        "observation_refs": [
+          "firewall:eth3:2",
+          "edge4:eth1:2"
+        ],
+        "probe_key": [
+          "echo_reply",
+          758,
+          1,
+          "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+          "fc00:1000:1213::10",
+          "fc00:1000:1101::10"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "ce2:eth2:4",
+      "after_ref": "edge4:eth2:4",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-30",
+        "observation_refs": [
+          "edge4:eth2:4",
+          "ce2:eth2:4"
+        ],
+        "probe_key": [
+          "echo_reply",
+          758,
+          1,
+          "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+          "fc00:1000:1213::10",
+          "fc00:1000:1101::10"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "webserver:eth1:6",
+      "after_ref": "sw2:eth2:6",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-32",
+        "observation_refs": [
+          "sw2:eth2:6",
+          "webserver:eth1:6"
+        ],
+        "probe_key": [
+          "echo_reply",
+          758,
+          1,
+          "f8c41e8ba4e7f616573efa36b6f595df818d191a23fb392219f438dec2f407cd",
+          "fc00:1000:1213::10",
+          "fc00:1000:1101::10"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    }
+  ],
+  "unmatched_observation_refs": [
+    "R1:eth1:1",
+    "R1:eth1:2",
+    "R1:eth4:1",
+    "R1:eth4:2",
+    "R7:eth1:1",
+    "R7:eth1:2",
+    "backup-server:eth1:1",
+    "backup-server:eth1:2",
+    "ce1:eth1:1",
+    "ce1:eth1:2",
+    "ce1:eth2:2",
+    "ce1:eth2:3",
+    "ce2:eth1:1",
+    "ce2:eth1:2",
+    "ce2:eth1:4",
+    "ce2:eth1:5",
+    "ce2:eth2:1",
+    "ce2:eth2:2",
+    "client1:eth1:1",
+    "client1:eth1:2",
+    "client1:eth1:4",
+    "client2:eth1:1",
+    "client3:eth1:1",
+    "cloudserver:eth1:1",
+    "cloudserver:eth1:2",
+    "edge1:eth1:2",
+    "edge1:eth1:3",
+    "edge4:eth2:1",
+    "edge4:eth2:2",
+    "ids1:eth2:1",
+    "ids1:eth2:2",
+    "sw1:eth1:1",
+    "sw1:eth1:2",
+    "sw1:eth1:4",
+    "sw1:eth2:1",
+    "sw1:eth3:1",
+    "sw1:eth4:1",
+    "sw1:eth4:2",
+    "sw1:eth4:3",
+    "sw2:eth1:1",
+    "sw2:eth1:2",
+    "sw2:eth1:4",
+    "sw2:eth1:5",
+    "sw2:eth1:6",
+    "sw2:eth2:1",
+    "sw2:eth2:2",
+    "sw2:eth2:3",
+    "sw2:eth2:4",
+    "sw2:eth2:5",
+    "sw2:eth3:1",
+    "sw2:eth3:2",
+    "sw2:eth4:1",
+    "sw2:eth4:2",
+    "webserver:eth1:1",
+    "webserver:eth1:2",
+    "webserver:eth1:3",
+    "webserver:eth1:4",
+    "webserver:eth1:5"
+  ],
+  "observation_directions": {
+    "R1:eth1:1": "ingress",
+    "R1:eth1:2": "egress",
+    "R1:eth1:3": "ingress",
+    "R1:eth1:4": "egress",
+    "R1:eth4:1": "egress",
+    "R1:eth4:2": "ingress",
+    "R1:eth4:3": "egress",
+    "R1:eth4:4": "ingress",
+    "R7:eth1:1": "ingress",
+    "R7:eth1:2": "egress",
+    "R7:eth1:3": "ingress",
+    "R7:eth1:4": "egress",
+    "R7:eth5:1": "egress",
+    "R7:eth5:2": "ingress",
+    "R8:eth3:1": "ingress",
+    "R8:eth3:2": "egress",
+    "R8:eth4:1": "egress",
+    "R8:eth4:2": "ingress",
+    "backup-server:eth1:1": "ingress",
+    "backup-server:eth1:2": "ingress",
+    "ce1:eth1:1": "ingress",
+    "ce1:eth1:2": "egress",
+    "ce1:eth1:3": "ingress",
+    "ce1:eth1:4": "egress",
+    "ce1:eth2:1": "egress",
+    "ce1:eth2:2": "ingress",
+    "ce1:eth2:3": "egress",
+    "ce1:eth2:4": "ingress",
+    "ce2:eth1:1": "egress",
+    "ce2:eth1:2": "ingress",
+    "ce2:eth1:3": "egress",
+    "ce2:eth1:4": "ingress",
+    "ce2:eth1:5": "egress",
+    "ce2:eth1:6": "ingress",
+    "ce2:eth2:1": "ingress",
+    "ce2:eth2:2": "egress",
+    "ce2:eth2:3": "ingress",
+    "ce2:eth2:4": "egress",
+    "client1:eth1:1": "egress",
+    "client1:eth1:2": "ingress",
+    "client1:eth1:3": "egress",
+    "client1:eth1:4": "ingress",
+    "client2:eth1:1": "ingress",
+    "client3:eth1:1": "ingress",
+    "cloudserver:eth1:1": "ingress",
+    "cloudserver:eth1:2": "ingress",
+    "edge1:eth1:1": "ingress",
+    "edge1:eth1:2": "egress",
+    "edge1:eth1:3": "ingress",
+    "edge1:eth1:4": "egress",
+    "edge1:eth2:1": "egress",
+    "edge1:eth2:2": "ingress",
+    "edge4:eth1:1": "ingress",
+    "edge4:eth1:2": "egress",
+    "edge4:eth2:1": "egress",
+    "edge4:eth2:2": "ingress",
+    "edge4:eth2:3": "egress",
+    "edge4:eth2:4": "ingress",
+    "firewall:eth2:1": "ingress",
+    "firewall:eth2:2": "egress",
+    "firewall:eth3:1": "egress",
+    "firewall:eth3:2": "ingress",
+    "ids1:eth1:1": "ingress",
+    "ids1:eth1:2": "egress",
+    "ids1:eth2:1": "egress",
+    "ids1:eth2:2": "ingress",
+    "ids1:eth2:3": "egress",
+    "ids1:eth2:4": "ingress",
+    "sw1:eth1:1": "ingress",
+    "sw1:eth1:2": "ingress",
+    "sw1:eth1:3": "ingress",
+    "sw1:eth1:4": "ingress",
+    "sw1:eth2:1": "ingress",
+    "sw1:eth3:1": "ingress",
+    "sw1:eth4:1": "ingress",
+    "sw1:eth4:2": "ingress",
+    "sw1:eth4:3": "ingress",
+    "sw1:eth4:4": "ingress",
+    "sw2:eth1:1": "ingress",
+    "sw2:eth1:2": "ingress",
+    "sw2:eth1:3": "ingress",
+    "sw2:eth1:4": "ingress",
+    "sw2:eth1:5": "ingress",
+    "sw2:eth1:6": "ingress",
+    "sw2:eth2:1": "ingress",
+    "sw2:eth2:2": "ingress",
+    "sw2:eth2:3": "ingress",
+    "sw2:eth2:4": "ingress",
+    "sw2:eth2:5": "ingress",
+    "sw2:eth2:6": "ingress",
+    "sw2:eth3:1": "ingress",
+    "sw2:eth3:2": "ingress",
+    "sw2:eth4:1": "ingress",
+    "sw2:eth4:2": "ingress",
+    "webserver:eth1:1": "ingress",
+    "webserver:eth1:2": "egress",
+    "webserver:eth1:3": "ingress",
+    "webserver:eth1:4": "egress",
+    "webserver:eth1:5": "ingress",
+    "webserver:eth1:6": "egress"
+  },
+  "verification": "provisional_only_no_confirmed_sr_endpoint_execution"
+}

@@ -1,0 +1,752 @@
+name: IPv6-lab
+
+topology:
+  defaults:
+    binds:
+      - ../deployment/tools/install-tshark.sh:/opt/lab-tools/install-tshark.sh:ro
+    sysctls:
+      net.ipv6.conf.all.forwarding: "1"
+
+  nodes:
+
+    # =========================
+    # Ingress
+    # =========================
+    edge1:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/Ipv6/edge1.conf:/etc/frr/frr.conf
+        - ../configs/Ipv6/daemons:/etc/frr/daemons
+      exec:
+        - sh /opt/lab-tools/install-tshark.sh
+        - /usr/lib/frr/frrinit.sh start
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+
+    # =========================
+    # Spine Routers
+    # =========================
+    R2:
+      kind: linux
+      image: frr-usid:10.6.0
+      cpu: 0.5
+      memory: 256Mi
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/Ipv6/R2.conf:/etc/frr/frr.conf
+        - ../configs/Ipv6/daemons:/etc/frr/daemons
+      exec:
+        - sh /opt/lab-tools/install-tshark.sh
+        - /usr/lib/frr/frrinit.sh start
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    R3:
+      kind: linux
+      image: frr-usid:10.6.0
+      cpu: 0.5
+      memory: 256Mi
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/Ipv6/R3.conf:/etc/frr/frr.conf
+        - ../configs/Ipv6/daemons:/etc/frr/daemons
+      exec:
+        - sh /opt/lab-tools/install-tshark.sh
+        - /usr/lib/frr/frrinit.sh start
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    R7:
+      kind: linux
+      image: frr-usid:10.6.0
+      cpu: 0.5
+      memory: 256Mi
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/Ipv6/R7.conf:/etc/frr/frr.conf
+        - ../configs/Ipv6/daemons:/etc/frr/daemons
+      exec:
+        - sh /opt/lab-tools/install-tshark.sh
+        - /usr/lib/frr/frrinit.sh start
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    # =========================
+    # Leaf Routers
+    # =========================
+    R1:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/Ipv6/R1.conf:/etc/frr/frr.conf
+        - ../configs/Ipv6/daemons:/etc/frr/daemons
+      exec:
+        - sh /opt/lab-tools/install-tshark.sh
+        - /usr/lib/frr/frrinit.sh start
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    R4:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/Ipv6/R4.conf:/etc/frr/frr.conf
+        - ../configs/Ipv6/daemons:/etc/frr/daemons
+      exec:
+        - sh /opt/lab-tools/install-tshark.sh
+        - /usr/lib/frr/frrinit.sh start
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    R5:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/Ipv6/R5.conf:/etc/frr/frr.conf
+        - ../configs/Ipv6/daemons:/etc/frr/daemons
+      exec:
+        - sh /opt/lab-tools/install-tshark.sh
+        - /usr/lib/frr/frrinit.sh start
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    R6:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/Ipv6/R6.conf:/etc/frr/frr.conf
+        - ../configs/Ipv6/daemons:/etc/frr/daemons
+      exec:
+        - sh /opt/lab-tools/install-tshark.sh
+        - /usr/lib/frr/frrinit.sh start
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    R8:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/Ipv6/R8.conf:/etc/frr/frr.conf
+        - ../configs/Ipv6/daemons:/etc/frr/daemons
+      exec:
+        - sh /opt/lab-tools/install-tshark.sh
+        - /usr/lib/frr/frrinit.sh start
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    R9:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/Ipv6/R9.conf:/etc/frr/frr.conf
+        - ../configs/Ipv6/daemons:/etc/frr/daemons
+      exec:
+        - sh /opt/lab-tools/install-tshark.sh
+        - /usr/lib/frr/frrinit.sh start
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    # =========================
+    # edge4
+    # =========================
+    edge4:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/Ipv6/edge4.conf:/etc/frr/frr.conf
+        - ../configs/Ipv6/daemons:/etc/frr/daemons
+      exec:
+        - sh /opt/lab-tools/install-tshark.sh
+        - /usr/lib/frr/frrinit.sh start
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    # =========================
+    # Service Function Chain
+    # =========================
+
+    firewall:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/Ipv6/firewall.conf:/etc/frr/frr.conf
+        - ../configs/Ipv6/daemons:/etc/frr/daemons
+
+      exec:
+        - sh /opt/lab-tools/install-tshark.sh
+        - /usr/lib/frr/frrinit.sh start
+        - ip link set eth1 up
+        - ip link set eth2 up
+        - ip link set eth3 up
+
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    ids1:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/Ipv6/ids1.conf:/etc/frr/frr.conf
+        - ../configs/Ipv6/daemons:/etc/frr/daemons
+
+      exec:
+        - sh /opt/lab-tools/install-tshark.sh
+        - /usr/lib/frr/frrinit.sh start
+        - ip link set eth1 up
+        - ip link set eth2 up
+        - ip link set eth3 up
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    # =========================
+    # End Hosts
+    # =========================
+    client1:
+      kind: linux
+      image: nicolaka/netshoot
+      exec:
+        - sh /opt/lab-tools/install-tshark.sh
+        - ip link set eth1 up
+        - ip -6 addr add fc00:1000:1101::10/64 dev eth1
+        - ip -6 route replace default via fc00:1000:1101::1 dev eth1
+
+    client2:
+      kind: linux
+      image: nicolaka/netshoot
+      exec:
+        - sh /opt/lab-tools/install-tshark.sh
+        - ip link set eth1 up
+        - ip -6 addr add fc00:1000:1101::20/64 dev eth1
+        - ip -6 route replace default via fc00:1000:1101::1 dev eth1
+
+    client3:
+      kind: linux
+      image: nicolaka/netshoot
+      exec:
+        - sh /opt/lab-tools/install-tshark.sh
+        - ip link set eth1 up
+        - ip -6 addr add fc00:1000:1101::30/64 dev eth1
+        - ip -6 route replace default via fc00:1000:1101::1 dev eth1
+
+    webserver:
+      kind: linux
+      image: nicolaka/netshoot
+      exec:
+        - sh /opt/lab-tools/install-tshark.sh
+        - ip link set eth1 up
+        - ip -6 addr add fc00:1000:1213::10/64 dev eth1
+        - ip -6 route replace default via fc00:1000:1213::1 dev eth1
+
+    backup-server:
+      kind: linux
+      image: nicolaka/netshoot
+      exec:
+        - sh /opt/lab-tools/install-tshark.sh
+        - ip link set eth1 up
+        - ip -6 addr add fc00:1000:1213::20/64 dev eth1
+        - ip -6 route replace default via fc00:1000:1213::1 dev eth1
+
+    cloudserver:
+      kind: linux
+      image: nicolaka/netshoot
+      exec:
+        - sh /opt/lab-tools/install-tshark.sh
+        - ip link set eth1 up
+        - ip -6 addr add fc00:1000:1213::30/64 dev eth1
+        - ip -6 route replace default via fc00:1000:1213::1 dev eth1
+
+    #==========================
+    #Customer Edge Routers
+    #==========================
+    ce1:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/Ipv6/ce1.conf:/etc/frr/frr.conf
+        - ../configs/Ipv6/daemons:/etc/frr/daemons
+      exec:
+        - sh /opt/lab-tools/install-tshark.sh
+        - /usr/lib/frr/frrinit.sh start
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    ce2:
+      kind: linux
+      image: frr-usid:10.6.0
+      sysctls:
+        net.ipv6.conf.all.seg6_enabled: "1"
+        net.ipv6.conf.default.seg6_enabled: "1"
+        net.ipv6.conf.all.seg6_require_hmac: "0"
+        net.ipv6.conf.lo.seg6_enabled: "1"
+      binds:
+        - ../configs/Ipv6/ce2.conf:/etc/frr/frr.conf
+        - ../configs/Ipv6/daemons:/etc/frr/daemons
+      exec:
+        - sh /opt/lab-tools/install-tshark.sh
+        - /usr/lib/frr/frrinit.sh start
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    # =========================
+    # Switch (L2 bridge)
+    # =========================
+    sw1:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - sh /opt/lab-tools/install-tshark.sh
+        - ip link add name br0 type bridge
+        - ip link set eth1 master br0
+        - ip link set eth2 master br0
+        - ip link set eth3 master br0
+        - ip link set eth4 master br0
+        - ip link set br0 up
+        - ip link set eth1 up
+        - ip link set eth2 up
+        - ip link set eth3 up
+        - ip link set eth4 up
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+    sw2:
+      kind: linux
+      image: alpine:latest
+      exec:
+        - sh /opt/lab-tools/install-tshark.sh
+        - ip link add name br0 type bridge
+        - ip link set eth1 master br0
+        - ip link set eth2 master br0
+        - ip link set eth3 master br0
+        - ip link set eth4 master br0
+        - ip link set br0 up
+        - ip link set eth1 up
+        - ip link set eth2 up
+        - ip link set eth3 up
+        - ip link set eth4 up
+      cap-add:
+        - NET_ADMIN
+        - SYS_ADMIN
+
+  # =========================
+  # Links
+  # =========================
+  links:
+
+    # Clients → Switch1
+    - endpoints: ["client1:eth1", "sw1:eth1"]
+    - endpoints: ["client2:eth1", "sw1:eth2"]
+    - endpoints: ["client3:eth1", "sw1:eth3"]
+
+    # Switch1 → ce1
+    - endpoints: ["sw1:eth4", "ce1:eth1"]
+
+    # ce1 → sw2
+    - endpoints: ["ce1:eth2", "edge1:eth1"]
+
+    # Ingress → ids1
+    - endpoints: ["edge1:eth2", "ids1:eth1"]
+
+    # ids1 → R1 and R4
+    - endpoints: ["ids1:eth2", "R1:eth1"]
+    - endpoints: ["ids1:eth3", "R4:eth1"]
+
+    # Leaf → Spine (Clos Fabric)
+    - endpoints: ["R1:eth2", "R2:eth1"]
+    - endpoints: ["R1:eth3", "R3:eth1"]
+    - endpoints: ["R1:eth4", "R7:eth1"]
+
+    - endpoints: ["R4:eth2", "R2:eth2"]
+    - endpoints: ["R4:eth3", "R3:eth2"]
+    - endpoints: ["R4:eth4", "R7:eth2"]
+
+    - endpoints: ["R5:eth1", "R2:eth3"]
+    - endpoints: ["R5:eth2", "R3:eth3"]
+    - endpoints: ["R5:eth3", "R7:eth3"]
+
+    - endpoints: ["R6:eth1", "R2:eth4"]
+    - endpoints: ["R6:eth2", "R3:eth4"]
+    - endpoints: ["R6:eth3", "R7:eth4"]
+
+    - endpoints: ["R8:eth1", "R2:eth5"]
+    - endpoints: ["R8:eth2", "R3:eth5"]
+    - endpoints: ["R8:eth3", "R7:eth5"]
+
+    - endpoints: ["R9:eth1", "R2:eth6"]
+    - endpoints: ["R9:eth2", "R3:eth6"]
+    - endpoints: ["R9:eth3", "R7:eth6"]
+
+    # Exit Path: R6/R8 → Firewall
+    - endpoints: ["R6:eth4", "firewall:eth1"]
+    - endpoints: ["R8:eth4", "firewall:eth2"]
+
+    # Firewall → edge4
+    - endpoints: ["firewall:eth3", "edge4:eth1"]
+
+    # edge4 → sw2
+    - endpoints: ["edge4:eth2", "ce2:eth2"]
+    - endpoints: ["ce2:eth1", "sw2:eth1"]
+
+    # sw2 → webserver and backup_server
+    - endpoints: ["sw2:eth2", "webserver:eth1"]
+    - endpoints: ["sw2:eth3", "backup-server:eth1"]
+
+    # sw2 → cloudserver
+    - endpoints: ["sw2:eth4", "cloudserver:eth1"]
+
+
+    # ============================================================================
+# Fiber-Optic Physical Link Model  (second YAML document — containerlab only
+# reads the first document, so this block is invisible to clab deploy)
+# ============================================================================
+#
+# Physical underlay model for link impairment scripts.
+# Python scripts read this via yaml.safe_load_all() which reads all documents.
+---
+#
+# Every link is assigned:
+#   - distance_km:    simulated fiber run length
+#   - tier:           access | metro | core | wan | sfc
+#   - quality:        premium | normal | degraded
+#
+# Derived values (computed at apply-time):
+#   - propagation delay = distance_km × 4.9 µs/km
+#   - jitter            = delay × quality_jitter_factor
+#   - packet loss       = 0.01% × distance_km / 50 × quality_loss_factor
+#   - tc rate (scaled)  = capacity mapped to lab-scale bandwidth
+#
+# Distance values are intentionally scaled up from physical reality to
+# produce RTT differences in the ms range for observable path differentiation.
+#
+# Quality classes create distinct path characteristics (delay, jitter, loss)
+# representative of real-world fiber conditions.
+# ============================================================================
+
+fiber_model:
+
+  defaults:
+    fiber_type: "SMF-28"             # standard single-mode fiber
+    refractive_index: 1.468
+    propagation_us_per_km: 4.9       # ≈ 5 µs/km
+    loss_formula: "0.01 * distance_km / 50"   # base packet loss %
+    # Resulting loss after the quality multiplier: access/metro links are
+    # effectively lossless (0.0002–0.009%), core spans run 0.08% (premium)
+    # to 0.48% (degraded), and the degraded WAN exit reaches 0.8%. The core
+    # and WAN figures are deliberately pessimistic relative to real carrier
+    # fiber — they exist to make the degraded path measurably worse over a
+    # feasible number of probe packets, not to model typical link health.
+
+  # Quality class profiles — applied as multipliers to base values
+  quality_profiles:
+    premium:
+      jitter_factor: 0.02            # 2% of delay
+      loss_multiplier: 0.5           # half the base loss
+      burst_factor: 1.5              # 50% larger TBF burst buffer
+      description: "Premium fiber, well-maintained, low noise"
+
+    normal:
+      jitter_factor: 0.05            # 5% of delay
+      loss_multiplier: 1.0           # base loss
+      burst_factor: 1.0              # standard burst buffer
+      description: "Standard fiber, typical conditions"
+
+    degraded:
+      jitter_factor: 0.10            # 10% of delay
+      loss_multiplier: 2.0           # double the base loss
+      burst_factor: 0.7              # smaller burst → more drops under load
+      description: "Aged fiber, sub-optimal splicing, higher attenuation"
+
+  # Bandwidth scaling: real-world → lab-scale
+  # tc tbf enforces the lab_mbps value; real_gbps reflects the modelled capacity.
+  bandwidth_tiers:
+    access:    { real_gbps: 1,   lab_mbps: 10   }
+    metro:     { real_gbps: 10,  lab_mbps: 100  }
+    core:      { real_gbps: 100, lab_mbps: 1000 }
+    wan:       { real_gbps: 10,  lab_mbps: 50   }
+    sfc:       { real_gbps: 10,  lab_mbps: 100  }
+
+  # ════════════════════════════════════════════════════════════════════════
+  # Physical Link Definitions
+  # ════════════════════════════════════════════════════════════════════════
+  # Endpoints match topology links exactly. Both directions of a link
+  # share the same physical cable — impairments are applied symmetrically.
+  # ════════════════════════════════════════════════════════════════════════
+
+  links:
+
+    # ── ACCESS: Client/Host ↔ Switch ↔ CE ──────────────────────────────
+
+    # Site A: Clients → sw1 → ce1
+    - endpoints: ["client1:eth1", "sw1:eth1"]
+      distance_km: 5
+      tier: access
+      quality: normal
+
+    - endpoints: ["client2:eth1", "sw1:eth2"]
+      distance_km: 3
+      tier: access
+      quality: normal
+
+    - endpoints: ["client3:eth1", "sw1:eth3"]
+      distance_km: 8
+      tier: access
+      quality: normal
+
+    - endpoints: ["sw1:eth4", "ce1:eth1"]
+      distance_km: 10
+      tier: access
+      quality: normal
+
+    # Site B: Servers → sw2 → ce2
+    - endpoints: ["sw2:eth2", "webserver:eth1"]
+      distance_km: 2
+      tier: access
+      quality: premium
+
+    - endpoints: ["sw2:eth3", "backup-server:eth1"]
+      distance_km: 4
+      tier: access
+      quality: normal
+
+    - endpoints: ["sw2:eth4", "cloudserver:eth1"]
+      distance_km: 6
+      tier: access
+      quality: normal
+
+    - endpoints: ["ce2:eth1", "sw2:eth1"]
+      distance_km: 10
+      tier: access
+      quality: normal
+
+    # ── METRO: CE ↔ Edge, Edge ↔ IDS, IDS ↔ Leaf ──────────────────────
+
+    # Ingress path A: ce1 → edge1 → ids1 → R1/R4
+    - endpoints: ["ce1:eth2", "edge1:eth1"]
+      distance_km: 30
+      tier: metro
+      quality: normal
+
+    - endpoints: ["edge1:eth2", "ids1:eth1"]
+      distance_km: 20
+      tier: metro
+      quality: normal
+
+    - endpoints: ["ids1:eth2", "R1:eth1"]
+      distance_km: 40
+      tier: metro
+      quality: premium
+
+    - endpoints: ["ids1:eth3", "R4:eth1"]
+      distance_km: 45
+      tier: metro
+      quality: normal
+
+    # Egress path D: firewall → edge4 → ce2
+    - endpoints: ["firewall:eth3", "edge4:eth1"]
+      distance_km: 20
+      tier: sfc
+      quality: normal
+
+    - endpoints: ["edge4:eth2", "ce2:eth2"]
+      distance_km: 30
+      tier: metro
+      quality: normal
+
+    # ── CORE: Leaf ↔ Spine (Clos fabric) ───────────────────────────────
+    # Path diversity:
+    #   R7 (spine) = premium  → "fast spine"
+    #   R2 (spine) = normal   → baseline
+    #   R3 (spine) = degraded → "slow spine"
+
+    # R1 (leaf) → spines
+    - endpoints: ["R1:eth2", "R2:eth1"]
+      distance_km: 900
+      tier: core
+      quality: normal
+
+    - endpoints: ["R1:eth3", "R3:eth1"]
+      distance_km: 1100
+      tier: core
+      quality: degraded
+
+    - endpoints: ["R1:eth4", "R7:eth1"]
+      distance_km: 800
+      tier: core
+      quality: premium
+
+    # R4 (leaf) → spines
+    - endpoints: ["R4:eth2", "R2:eth2"]
+      distance_km: 950
+      tier: core
+      quality: normal
+
+    - endpoints: ["R4:eth3", "R3:eth2"]
+      distance_km: 1200
+      tier: core
+      quality: degraded
+
+    - endpoints: ["R4:eth4", "R7:eth2"]
+      distance_km: 850
+      tier: core
+      quality: premium
+
+    # R5 (leaf) → spines
+    - endpoints: ["R5:eth1", "R2:eth3"]
+      distance_km: 1000
+      tier: core
+      quality: normal
+
+    - endpoints: ["R5:eth2", "R3:eth3"]
+      distance_km: 1050
+      tier: core
+      quality: normal
+
+    - endpoints: ["R5:eth3", "R7:eth3"]
+      distance_km: 850
+      tier: core
+      quality: premium
+
+    # R6 (leaf) → spines
+    - endpoints: ["R6:eth1", "R2:eth4"]
+      distance_km: 1000
+      tier: core
+      quality: normal
+
+    - endpoints: ["R6:eth2", "R3:eth4"]
+      distance_km: 1100
+      tier: core
+      quality: degraded
+
+    - endpoints: ["R6:eth3", "R7:eth4"]
+      distance_km: 900
+      tier: core
+      quality: premium
+
+    # R8 (leaf) → spines
+    - endpoints: ["R8:eth1", "R2:eth5"]
+      distance_km: 950
+      tier: core
+      quality: normal
+
+    - endpoints: ["R8:eth2", "R3:eth5"]
+      distance_km: 1150
+      tier: core
+      quality: degraded
+
+    - endpoints: ["R8:eth3", "R7:eth5"]
+      distance_km: 800
+      tier: core
+      quality: premium
+
+    # R9 (leaf) → spines
+    - endpoints: ["R9:eth1", "R2:eth6"]
+      distance_km: 1050
+      tier: core
+      quality: normal
+
+    - endpoints: ["R9:eth2", "R3:eth6"]
+      distance_km: 1200
+      tier: core
+      quality: degraded
+
+    - endpoints: ["R9:eth3", "R7:eth6"]
+      distance_km: 850
+      tier: core
+      quality: premium
+
+    # ── WAN: Leaf ↔ Firewall (cross-region) ────────────────────────────
+    # R8→FW = shorter, normal  → preferred exit
+    # R6→FW = longer, degraded → backup exit
+
+    - endpoints: ["R6:eth4", "firewall:eth1"]
+      distance_km: 2000
+      tier: wan
+      quality: degraded
+
+    - endpoints: ["R8:eth4", "firewall:eth2"]
+      distance_km: 1500
+      tier: wan
+      quality: normal
+

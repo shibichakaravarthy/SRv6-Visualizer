@@ -1,0 +1,13 @@
+
+# Containerlab topology and configuration
+PyYAML>=6.0,<7.0
+
+# IPv6 / SRv6 packet parsing
+scapy>=2.6,<3.0
+
+# Automated tests
+pytest>=8,<10
+
+# TShark is an OS package, not a pip dependency.
+# Node startup: lab/deployment/tools/install-tshark.sh
+# Phase 3 also needs tshark installed on the host PATH.

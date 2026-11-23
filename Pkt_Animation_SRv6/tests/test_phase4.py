@@ -1,0 +1,187 @@
+import unittest
+from pathlib import Path
+import shutil
+import tempfile
+from lab.src.phase4 import (build_journeys, change, classify_event, direction, find_installed_sid,
+    mac_by_interface, packet_compat, unique_pairs)
+
+PROJECT = Path(__file__).resolve().parents[1]
+
+
+def observation(id, iface, mac, hl=60, sl=2):
+    return {'id':id,'run_id':'run1','node':'r4','interface':iface,'ethernet':{'src':mac,'dst':'ff:ff:ff:ff:ff:ff'},
+            'reader_agreement':True,'timestamp_ns':'100','wire_length':216,
+            'probe':{'type':'echo_request','icmp_id':3,'sequence':1,'payload_sha256':'xyz','logical_src':'2001:db8::1','logical_dst':'2001:db8::2'},
+            'ipv6_headers':[{'src':'2001:db8::1','dst':'fcbb:2000:4:5::','hop_limit':hl,'srh':{'present':True,'segments_left':sl}}]}
+
+class TestPhase4(unittest.TestCase):
+    def test_direction(self):
+        m={('r4','eth1'):'aa:bb:cc:00:00:01'}
+        self.assertEqual(direction(observation('a','eth1','aa:bb:cc:00:00:01'),m),'egress')
+        self.assertEqual(direction(observation('b','eth1','aa:bb:cc:00:00:02'),m),'ingress')
+        self.assertEqual(direction(observation('b','eth2','aa:bb:cc:00:00:02'),m),'unresolved')
+    def test_probe_match(self):
+        a=observation('a','eth1','a'); b=observation('b','eth2','b')
+        self.assertTrue(packet_compat(a,b))
+        b['probe']['sequence']=2
+        self.assertFalse(packet_compat(a,b))
+    def test_unique_bracket(self):
+        a=observation('a','eth1','a');b=observation('b','eth2','b')
+        lookup={'a':a,'b':b}
+        result=unique_pairs([{'observation_refs':['a','b']}],lookup,{'a':'ingress','b':'egress'},'ingress','egress')
+        self.assertEqual(result[0]['status'],'unique_directional_pair')
+    def test_ambiguity(self):
+        lookup={n:observation(n,'eth'+str(i),'a') for i,n in enumerate('abc')}
+        candidates=[{'observation_refs':['a','b']},{'observation_refs':['a','c']}]
+        result=unique_pairs(candidates,lookup,{'a':'ingress','b':'egress','c':'egress'},'ingress','egress')
+        self.assertTrue(all(x['status']=='ambiguous' for x in result))
+    def test_srh_absent_distinct(self):
+        a=observation('a','eth1','a');b=observation('b','eth2','b')
+        a['ipv6_headers'][0]['srh']={'present':False}
+        b['ipv6_headers'][0]['srh']={'present':False}
+        self.assertEqual(change(a,b)['segments_left_state'],'absent_both')
+    def test_not_comparable_encapsulation(self):
+        a=observation('a','eth1','a');b=observation('b','eth2','b')
+        b['ipv6_headers'].append(b['ipv6_headers'][0].copy())
+        self.assertIn('not_comparable',change(a,b)['segments_left_state'])
+    def test_route_matching(self):
+        routes=[{'dst':'fcbb:2000:4:5::/128','encap':{'encap_type':'seg6local','action':'End.X','nh6':'fc00::2'},'dev':'eth4'}]
+        self.assertEqual(len(find_installed_sid(routes,'fcbb:2000:4:5::')),1)
+        self.assertFalse(find_installed_sid(routes,'fcbb:2000:7:5::'))
+    def test_no_established_execution_without_full_parser(self):
+        a=observation('a','eth1','a');b=observation('b','eth4','b')
+        state={'nodes':{'r4':{'installed_state':{'results':{'ipv6_routes_all_tables':{'status':'ok','data':[
+          {'dst':'fcbb:2000:4:5::/128','encap':{'encap_type':'seg6local','action':'End.X','nh6':'fc00::2'},'dev':'eth4'}]}}}}}}
+        e=classify_event({'before_ref':'a','after_ref':'b','status':'unique_directional_pair'},{'a':a,'b':b},state,{'b':['c']},False)
+        self.assertEqual(e['five_levels']['OCP']['status'],'installed_sid_matched')
+        self.assertEqual(e['execution_status'],'not_established')
+    def test_unknown_route(self):
+        self.assertIsNone(mac_by_interface({'nodes':{}}).get(('r4','eth4')))
+        self.assertEqual(find_installed_sid(None,'2001:db8::1'),[])
+
+
+# --- Journey reconstruction: h1 -- r1 -- h2 ----------------------------------
+MAC = {('h1', 'eth1'): 'aa:00:00:00:00:01', ('r1', 'eth1'): 'aa:00:00:00:01:01',
+       ('r1', 'eth2'): 'aa:00:00:00:01:02', ('h2', 'eth1'): 'aa:00:00:00:00:02'}
+TOPOLOGY = {'nodes': [{'id': 'h1'}, {'id': 'r1'}, {'id': 'h2'}],
+            'links': [{'id': 'link-1', 'endpoints': [{'node': 'h1', 'interface': 'eth1'}, {'node': 'r1', 'interface': 'eth1'}]},
+                      {'id': 'link-2', 'endpoints': [{'node': 'r1', 'interface': 'eth2'}, {'node': 'h2', 'interface': 'eth1'}]}]}
+
+
+def node_state(node, address=None, routes=None):
+    results = {'interfaces': {'status': 'ok', 'data': [{'ifname': i, 'address': m} for (n, i), m in MAC.items() if n == node]},
+               'ipv6_addresses': {'status': 'ok', 'data': [{'ifname': 'eth1', 'addr_info': [
+                   {'family': 'inet6', 'scope': 'global', 'local': address}]}] if address else []}}
+    if routes is not None:
+        results['ipv6_routes_all_tables'] = {'status': 'ok', 'data': routes}
+        results['frr_running_config'] = {'status': 'ok'}
+    return {'installed_state': {'results': results}}
+
+
+STATE = {'nodes': {'h1': node_state('h1', '2001:db8:1::10'), 'h2': node_state('h2', '2001:db8:2::10'),
+                   'r1': node_state('r1', routes=[{'dst': '2001:db8:2::/64', 'dev': 'eth2', 'table': 'main', 'type': 'unicast'}])}}
+PROBE = {'type': 'echo_request', 'icmp_id': 9, 'sequence': 1, 'payload_sha256': 'p',
+         'logical_src': '2001:db8:1::10', 'logical_dst': '2001:db8:2::10'}
+
+
+def sighting(node, iface, src_mac, dst_mac, frame, ts, hop_limit):
+    return {'id': f'{node}:{iface}:{ts}', 'node': node, 'interface': iface, 'timestamp_ns': str(ts),
+            'frame_sha256': frame, 'ethernet': {'src': src_mac, 'dst': dst_mac}, 'probe': dict(PROBE),
+            'reader_agreement': True, 'reader_scope': 'all_ipv6_srh_icmpv6', 'input_integrity': True,
+            'ipv6_headers': [{'src': PROBE['logical_src'], 'dst': PROBE['logical_dst'], 'hop_limit': hop_limit,
+                              'srh': {'present': False}}]}
+
+
+def full_path():
+    h1, r1a, r1b, h2 = MAC[('h1', 'eth1')], MAC[('r1', 'eth1')], MAC[('r1', 'eth2')], MAC[('h2', 'eth1')]
+    return [sighting('h1', 'eth1', h1, r1a, 'f1', 100, 64), sighting('r1', 'eth1', h1, r1a, 'f1', 101, 64),
+            sighting('r1', 'eth2', r1b, h2, 'f2', 105, 63), sighting('h2', 'eth1', r1b, h2, 'f2', 106, 63)]
+
+
+class JourneyTests(unittest.TestCase):
+    def journey(self, observations):
+        result = build_journeys(observations, TOPOLOGY, STATE, {})
+        self.assertEqual(len(result['journeys']), 1)
+        return result['journeys'][0]
+    def test_complete_ipv6_journey(self):
+        j = self.journey(full_path())
+        self.assertEqual([s['action']['code'] for s in j['steps']], ['sent', 'ipv6_forward', 'delivered'])
+        self.assertEqual(j['steps'][1]['in_interface'], 'eth1')
+        self.assertEqual(j['steps'][1]['out_interface'], 'eth2')
+        self.assertEqual(j['steps'][1]['link_in']['id'], 'link-1')
+        self.assertEqual(j['steps'][1]['status'], 'corroborated')  # route to h2 leaves via eth2
+        self.assertTrue(j['complete'])
+    def test_missing_downstream_capture_stops_with_unknown(self):
+        j = self.journey(full_path()[:2])
+        self.assertEqual(j['steps'][-1]['action']['code'], 'evidence_ends')
+        self.assertEqual(j['steps'][-1]['status'], 'unknown')
+        self.assertFalse(j['complete'])
+        self.assertEqual(j['gaps'][0]['reason'], 'no_departure_captured')
+    def test_one_missing_side_is_inferred_not_hidden(self):
+        observations = [o for o in full_path() if o['id'] != 'r1:eth2:105']
+        j = self.journey(observations)
+        self.assertEqual(j['steps'][-1]['action']['code'], 'delivered')
+        self.assertEqual(j['steps'][1]['status'], 'inferred')
+    def test_unverified_frames_are_not_used(self):
+        observations = full_path()
+        for o in observations:
+            o['reader_agreement'] = False
+        self.assertEqual(build_journeys(observations, TOPOLOGY, STATE, {})['journeys'], [])
+    def test_route_inconsistency_is_reported(self):
+        state = {'nodes': {**STATE['nodes'], 'r1': node_state('r1', routes=[
+            {'dst': '2001:db8:2::/64', 'dev': 'eth9', 'table': 'main', 'type': 'unicast'}])}}
+        step = build_journeys(full_path(), TOPOLOGY, state, {})['journeys'][0]['steps'][1]
+        self.assertEqual(step['five_levels']['ODP'], 'inconsistent')
+        self.assertEqual(step['status'], 'observed')
+
+
+SAVED = PROJECT / 'data/sessions/phase2'
+
+
+@unittest.skipUnless((SAVED / 'capture_manifest.json').is_file() and shutil.which('tshark'),
+                     'saved capture or TShark unavailable')
+class SavedCaptureJourneyTests(unittest.TestCase):
+    """End-to-end regression on the real saved capture (client1 -> webserver, 1 ping)."""
+    @classmethod
+    def setUpClass(cls):
+        from lab.src.phase3 import parse_session
+        from lab.src.phase4 import load
+        import json
+        cls.tmp = tempfile.TemporaryDirectory()
+        out = Path(cls.tmp.name) / 'p3'
+        parse_session(SAVED / 'phase1', SAVED, out)
+        observations = [json.loads(l) for l in (out / 'observations.jsonl').read_text().splitlines() if l]
+        cls.result = build_journeys(observations, load(SAVED / 'phase1/topology.json'),
+                                    load(SAVED / 'phase1/network_state.json'), {})
+        cls.by_dir = {j['direction']: j for j in cls.result['journeys']}
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+    def test_request_and_reply_are_paired(self):
+        self.assertEqual([(p['sequence'], p['status']) for p in self.result['pings']], [(1, 'replied')])
+    def test_request_path_and_actions(self):
+        steps = self.by_dir['request']['steps']
+        self.assertEqual([(s['node'], s['action']['code'], s['action']['srv6_behavior']) for s in steps], [
+            ('client1', 'sent', None), ('sw1', 'l2_switch', None), ('ce1', 'ipv6_forward', None),
+            ('edge1', 'srv6_encap', 'H.Encaps'), ('ids1', 'ipv6_forward', None), ('R1', 'srv6_end', 'End'),
+            ('ids1', 'srv6_end', 'End'), ('R4', 'ipv6_forward', None), ('R7', 'srv6_end', 'End'),
+            ('R8', 'srv6_end', 'End'), ('firewall', 'srv6_end', 'End'), ('edge4', 'srv6_decap', 'End.DX6'),
+            ('ce2', 'ipv6_forward', None), ('sw2', 'l2_switch', None), ('webserver', 'delivered', None)])
+    def test_one_armed_r1_and_segments_left(self):
+        r1 = self.by_dir['request']['steps'][5]
+        self.assertEqual((r1['in_interface'], r1['out_interface']), ('eth1', 'eth1'))
+        self.assertEqual((r1['srv6']['before']['segments_left'], r1['srv6']['after']['segments_left']), (5, 4))
+        self.assertEqual(r1['srv6']['next_sid_owner'], 'ids1')
+    def test_every_step_uses_a_declared_link(self):
+        for journey in self.result['journeys']:
+            for prev, step in zip(journey['steps'], journey['steps'][1:]):
+                self.assertEqual(step['link_in']['from_node'], prev['node'])
+    def test_flood_copies_are_not_journey_steps(self):
+        nodes = [s['node'] for s in self.by_dir['request']['steps']]
+        self.assertNotIn('client2', nodes)
+        self.assertEqual({c['to_node'] for c in self.by_dir['request']['steps'][1]['evidence']['flood_copies']},
+                         {'client2', 'client3'})
+    def test_all_sightings_explained(self):
+        self.assertEqual(self.result['unexplained_observations'], [])
+
+if __name__ == '__main__': unittest.main()

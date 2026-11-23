@@ -1,0 +1,31 @@
+{
+  "name": "srv6-evidence-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "export-data": "python3 ../backend/main.py",
+    "build": "npm run export-data && tsc -b && vite build",
+    "test": "node --experimental-strip-types src/journey.test.ts",
+    "dev": "npm run export-data && vite --host 127.0.0.1 --port 5173 --strictPort",
+    "start": "npm run build && npm run serve",
+    "serve": "python3 ../backend/server.py",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@xyflow/react": "^12.8.6",
+    "7.css": "^0.21.1",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "~5.7.3",
+    "vite": "^6.0.5"
+  }
+}

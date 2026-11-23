@@ -1,0 +1,18 @@
+{
+  "schema_version": "phase1-v1",
+  "created_at": "2026-11-15T19:34:10.232209+00:00",
+  "files": {
+    "topology.json": {
+      "sha256": "f9695db2a8765b5fff6bbd06266f361412318b0ca7b1223ecf6e6b213e62422f"
+    },
+    "configuration.json": {
+      "sha256": "a9a931e7c60ec16138d5003abdb607af22c255fd6362a7ea6200a3c5b8352913"
+    },
+    "network_state.json": {
+      "sha256": "73ba7eab3d0ef091cd13dfc4d30902175d6d9b67cbe442e228975c8a0d40a1aa"
+    },
+    "phase1_report.json": {
+      "sha256": "1652baa88a0e1184ef3a402c71943f68904a6112fe981679911dd1c2cb17bed5"
+    }
+  }
+}

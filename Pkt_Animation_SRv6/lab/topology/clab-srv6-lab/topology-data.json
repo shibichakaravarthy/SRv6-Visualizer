@@ -1,0 +1,1283 @@
+{
+  "name": "srv6-lab",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "clab",
+      "mgmt": {
+        "network": "clab",
+        "bridge": "br-8232a7dcc416",
+        "ipv4-subnet": "172.20.20.0/24",
+        "ipv4-gw": "172.20.20.1",
+        "ipv6-subnet": "3fff:172:20:20::/64",
+        "ipv6-gw": "3fff:172:20:20::1",
+        "external-access": true,
+        "ipam": {
+          "provider": "containerlab"
+        }
+      }
+    }
+  },
+  "ssh-pub-keys": [],
+  "nodes": {
+    "R1": {
+      "index": "0",
+      "shortname": "R1",
+      "longname": "clab-srv6-lab-R1",
+      "fqdn": "R1.srv6-lab.io",
+      "group": "",
+      "labdir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/R1",
+      "kind": "linux",
+      "image": "frr-usid:10.6.0",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.21",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::15",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-8232a7dcc416",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/R1",
+        "clab-node-longname": "clab-srv6-lab-R1",
+        "clab-node-name": "R1",
+        "clab-node-type": "",
+        "clab-owner": "shibi",
+        "clab-topo-file": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/SRv6_lab.yml",
+        "containerlab": "srv6-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "R2": {
+      "index": "1",
+      "shortname": "R2",
+      "longname": "clab-srv6-lab-R2",
+      "fqdn": "R2.srv6-lab.io",
+      "group": "",
+      "labdir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/R2",
+      "kind": "linux",
+      "image": "frr-usid:10.6.0",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.22",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::16",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-8232a7dcc416",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/R2",
+        "clab-node-longname": "clab-srv6-lab-R2",
+        "clab-node-name": "R2",
+        "clab-node-type": "",
+        "clab-owner": "shibi",
+        "clab-topo-file": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/SRv6_lab.yml",
+        "containerlab": "srv6-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "R3": {
+      "index": "2",
+      "shortname": "R3",
+      "longname": "clab-srv6-lab-R3",
+      "fqdn": "R3.srv6-lab.io",
+      "group": "",
+      "labdir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/R3",
+      "kind": "linux",
+      "image": "frr-usid:10.6.0",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.10",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::a",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-8232a7dcc416",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/R3",
+        "clab-node-longname": "clab-srv6-lab-R3",
+        "clab-node-name": "R3",
+        "clab-node-type": "",
+        "clab-owner": "shibi",
+        "clab-topo-file": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/SRv6_lab.yml",
+        "containerlab": "srv6-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "R4": {
+      "index": "3",
+      "shortname": "R4",
+      "longname": "clab-srv6-lab-R4",
+      "fqdn": "R4.srv6-lab.io",
+      "group": "",
+      "labdir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/R4",
+      "kind": "linux",
+      "image": "frr-usid:10.6.0",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.5",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::5",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-8232a7dcc416",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/R4",
+        "clab-node-longname": "clab-srv6-lab-R4",
+        "clab-node-name": "R4",
+        "clab-node-type": "",
+        "clab-owner": "shibi",
+        "clab-topo-file": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/SRv6_lab.yml",
+        "containerlab": "srv6-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "R5": {
+      "index": "4",
+      "shortname": "R5",
+      "longname": "clab-srv6-lab-R5",
+      "fqdn": "R5.srv6-lab.io",
+      "group": "",
+      "labdir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/R5",
+      "kind": "linux",
+      "image": "frr-usid:10.6.0",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.6",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::6",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-8232a7dcc416",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/R5",
+        "clab-node-longname": "clab-srv6-lab-R5",
+        "clab-node-name": "R5",
+        "clab-node-type": "",
+        "clab-owner": "shibi",
+        "clab-topo-file": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/SRv6_lab.yml",
+        "containerlab": "srv6-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "R6": {
+      "index": "5",
+      "shortname": "R6",
+      "longname": "clab-srv6-lab-R6",
+      "fqdn": "R6.srv6-lab.io",
+      "group": "",
+      "labdir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/R6",
+      "kind": "linux",
+      "image": "frr-usid:10.6.0",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.23",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::17",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-8232a7dcc416",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/R6",
+        "clab-node-longname": "clab-srv6-lab-R6",
+        "clab-node-name": "R6",
+        "clab-node-type": "",
+        "clab-owner": "shibi",
+        "clab-topo-file": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/SRv6_lab.yml",
+        "containerlab": "srv6-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "R7": {
+      "index": "6",
+      "shortname": "R7",
+      "longname": "clab-srv6-lab-R7",
+      "fqdn": "R7.srv6-lab.io",
+      "group": "",
+      "labdir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/R7",
+      "kind": "linux",
+      "image": "frr-usid:10.6.0",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.7",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::7",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-8232a7dcc416",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/R7",
+        "clab-node-longname": "clab-srv6-lab-R7",
+        "clab-node-name": "R7",
+        "clab-node-type": "",
+        "clab-owner": "shibi",
+        "clab-topo-file": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/SRv6_lab.yml",
+        "containerlab": "srv6-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "R8": {
+      "index": "7",
+      "shortname": "R8",
+      "longname": "clab-srv6-lab-R8",
+      "fqdn": "R8.srv6-lab.io",
+      "group": "",
+      "labdir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/R8",
+      "kind": "linux",
+      "image": "frr-usid:10.6.0",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.24",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::18",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-8232a7dcc416",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/R8",
+        "clab-node-longname": "clab-srv6-lab-R8",
+        "clab-node-name": "R8",
+        "clab-node-type": "",
+        "clab-owner": "shibi",
+        "clab-topo-file": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/SRv6_lab.yml",
+        "containerlab": "srv6-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "R9": {
+      "index": "8",
+      "shortname": "R9",
+      "longname": "clab-srv6-lab-R9",
+      "fqdn": "R9.srv6-lab.io",
+      "group": "",
+      "labdir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/R9",
+      "kind": "linux",
+      "image": "frr-usid:10.6.0",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.14",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::e",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-8232a7dcc416",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/R9",
+        "clab-node-longname": "clab-srv6-lab-R9",
+        "clab-node-name": "R9",
+        "clab-node-type": "",
+        "clab-owner": "shibi",
+        "clab-topo-file": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/SRv6_lab.yml",
+        "containerlab": "srv6-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "backup-server": {
+      "index": "9",
+      "shortname": "backup-server",
+      "longname": "clab-srv6-lab-backup-server",
+      "fqdn": "backup-server.srv6-lab.io",
+      "group": "",
+      "labdir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/backup-server",
+      "kind": "linux",
+      "image": "nicolaka/netshoot",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.15",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::f",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-8232a7dcc416",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/backup-server",
+        "clab-node-longname": "clab-srv6-lab-backup-server",
+        "clab-node-name": "backup-server",
+        "clab-node-type": "",
+        "clab-owner": "shibi",
+        "clab-topo-file": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/SRv6_lab.yml",
+        "containerlab": "srv6-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "ce1": {
+      "index": "10",
+      "shortname": "ce1",
+      "longname": "clab-srv6-lab-ce1",
+      "fqdn": "ce1.srv6-lab.io",
+      "group": "",
+      "labdir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/ce1",
+      "kind": "linux",
+      "image": "frr-usid:10.6.0",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.11",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::b",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-8232a7dcc416",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/ce1",
+        "clab-node-longname": "clab-srv6-lab-ce1",
+        "clab-node-name": "ce1",
+        "clab-node-type": "",
+        "clab-owner": "shibi",
+        "clab-topo-file": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/SRv6_lab.yml",
+        "containerlab": "srv6-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "ce2": {
+      "index": "11",
+      "shortname": "ce2",
+      "longname": "clab-srv6-lab-ce2",
+      "fqdn": "ce2.srv6-lab.io",
+      "group": "",
+      "labdir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/ce2",
+      "kind": "linux",
+      "image": "frr-usid:10.6.0",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.12",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::c",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-8232a7dcc416",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/ce2",
+        "clab-node-longname": "clab-srv6-lab-ce2",
+        "clab-node-name": "ce2",
+        "clab-node-type": "",
+        "clab-owner": "shibi",
+        "clab-topo-file": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/SRv6_lab.yml",
+        "containerlab": "srv6-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "client1": {
+      "index": "12",
+      "shortname": "client1",
+      "longname": "clab-srv6-lab-client1",
+      "fqdn": "client1.srv6-lab.io",
+      "group": "",
+      "labdir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/client1",
+      "kind": "linux",
+      "image": "nicolaka/netshoot",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.2",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::2",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-8232a7dcc416",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/client1",
+        "clab-node-longname": "clab-srv6-lab-client1",
+        "clab-node-name": "client1",
+        "clab-node-type": "",
+        "clab-owner": "shibi",
+        "clab-topo-file": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/SRv6_lab.yml",
+        "containerlab": "srv6-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "client2": {
+      "index": "13",
+      "shortname": "client2",
+      "longname": "clab-srv6-lab-client2",
+      "fqdn": "client2.srv6-lab.io",
+      "group": "",
+      "labdir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/client2",
+      "kind": "linux",
+      "image": "nicolaka/netshoot",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.16",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::10",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-8232a7dcc416",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/client2",
+        "clab-node-longname": "clab-srv6-lab-client2",
+        "clab-node-name": "client2",
+        "clab-node-type": "",
+        "clab-owner": "shibi",
+        "clab-topo-file": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/SRv6_lab.yml",
+        "containerlab": "srv6-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "client3": {
+      "index": "14",
+      "shortname": "client3",
+      "longname": "clab-srv6-lab-client3",
+      "fqdn": "client3.srv6-lab.io",
+      "group": "",
+      "labdir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/client3",
+      "kind": "linux",
+      "image": "nicolaka/netshoot",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.8",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::8",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-8232a7dcc416",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/client3",
+        "clab-node-longname": "clab-srv6-lab-client3",
+        "clab-node-name": "client3",
+        "clab-node-type": "",
+        "clab-owner": "shibi",
+        "clab-topo-file": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/SRv6_lab.yml",
+        "containerlab": "srv6-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "cloudserver": {
+      "index": "15",
+      "shortname": "cloudserver",
+      "longname": "clab-srv6-lab-cloudserver",
+      "fqdn": "cloudserver.srv6-lab.io",
+      "group": "",
+      "labdir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/cloudserver",
+      "kind": "linux",
+      "image": "nicolaka/netshoot",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.17",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::11",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-8232a7dcc416",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/cloudserver",
+        "clab-node-longname": "clab-srv6-lab-cloudserver",
+        "clab-node-name": "cloudserver",
+        "clab-node-type": "",
+        "clab-owner": "shibi",
+        "clab-topo-file": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/SRv6_lab.yml",
+        "containerlab": "srv6-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "edge1": {
+      "index": "16",
+      "shortname": "edge1",
+      "longname": "clab-srv6-lab-edge1",
+      "fqdn": "edge1.srv6-lab.io",
+      "group": "",
+      "labdir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/edge1",
+      "kind": "linux",
+      "image": "frr-usid:10.6.0",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.13",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::d",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-8232a7dcc416",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/edge1",
+        "clab-node-longname": "clab-srv6-lab-edge1",
+        "clab-node-name": "edge1",
+        "clab-node-type": "",
+        "clab-owner": "shibi",
+        "clab-topo-file": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/SRv6_lab.yml",
+        "containerlab": "srv6-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "edge4": {
+      "index": "17",
+      "shortname": "edge4",
+      "longname": "clab-srv6-lab-edge4",
+      "fqdn": "edge4.srv6-lab.io",
+      "group": "",
+      "labdir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/edge4",
+      "kind": "linux",
+      "image": "frr-usid:10.6.0",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.18",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::12",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-8232a7dcc416",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/edge4",
+        "clab-node-longname": "clab-srv6-lab-edge4",
+        "clab-node-name": "edge4",
+        "clab-node-type": "",
+        "clab-owner": "shibi",
+        "clab-topo-file": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/SRv6_lab.yml",
+        "containerlab": "srv6-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "firewall": {
+      "index": "18",
+      "shortname": "firewall",
+      "longname": "clab-srv6-lab-firewall",
+      "fqdn": "firewall.srv6-lab.io",
+      "group": "",
+      "labdir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/firewall",
+      "kind": "linux",
+      "image": "frr-usid:10.6.0",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.3",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::3",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-8232a7dcc416",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/firewall",
+        "clab-node-longname": "clab-srv6-lab-firewall",
+        "clab-node-name": "firewall",
+        "clab-node-type": "",
+        "clab-owner": "shibi",
+        "clab-topo-file": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/SRv6_lab.yml",
+        "containerlab": "srv6-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "ids1": {
+      "index": "19",
+      "shortname": "ids1",
+      "longname": "clab-srv6-lab-ids1",
+      "fqdn": "ids1.srv6-lab.io",
+      "group": "",
+      "labdir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/ids1",
+      "kind": "linux",
+      "image": "frr-usid:10.6.0",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.19",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::13",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-8232a7dcc416",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/ids1",
+        "clab-node-longname": "clab-srv6-lab-ids1",
+        "clab-node-name": "ids1",
+        "clab-node-type": "",
+        "clab-owner": "shibi",
+        "clab-topo-file": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/SRv6_lab.yml",
+        "containerlab": "srv6-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "sw1": {
+      "index": "20",
+      "shortname": "sw1",
+      "longname": "clab-srv6-lab-sw1",
+      "fqdn": "sw1.srv6-lab.io",
+      "group": "",
+      "labdir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/sw1",
+      "kind": "linux",
+      "image": "alpine:latest",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.20",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::14",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-8232a7dcc416",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/sw1",
+        "clab-node-longname": "clab-srv6-lab-sw1",
+        "clab-node-name": "sw1",
+        "clab-node-type": "",
+        "clab-owner": "shibi",
+        "clab-topo-file": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/SRv6_lab.yml",
+        "containerlab": "srv6-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "sw2": {
+      "index": "21",
+      "shortname": "sw2",
+      "longname": "clab-srv6-lab-sw2",
+      "fqdn": "sw2.srv6-lab.io",
+      "group": "",
+      "labdir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/sw2",
+      "kind": "linux",
+      "image": "alpine:latest",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.9",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::9",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-8232a7dcc416",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/sw2",
+        "clab-node-longname": "clab-srv6-lab-sw2",
+        "clab-node-name": "sw2",
+        "clab-node-type": "",
+        "clab-owner": "shibi",
+        "clab-topo-file": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/SRv6_lab.yml",
+        "containerlab": "srv6-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "webserver": {
+      "index": "22",
+      "shortname": "webserver",
+      "longname": "clab-srv6-lab-webserver",
+      "fqdn": "webserver.srv6-lab.io",
+      "group": "",
+      "labdir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/webserver",
+      "kind": "linux",
+      "image": "nicolaka/netshoot",
+      "mgmt-net": "clab",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.4",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::4",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-8232a7dcc416",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/clab-srv6-lab/webserver",
+        "clab-node-longname": "clab-srv6-lab-webserver",
+        "clab-node-name": "webserver",
+        "clab-node-type": "",
+        "clab-owner": "shibi",
+        "clab-topo-file": "/home/shibi/Networking/Pkt_Animation_SRv6/lab/topology/SRv6_lab.yml",
+        "containerlab": "srv6-lab"
+      },
+      "port-bindings": [
+      ]
+    }
+  },
+  "links": [
+    {
+      "endpoints": {
+        "a": {
+          "node": "client1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:96:6c:94",
+          "peer": "z"
+        },
+        "z": {
+          "node": "sw1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:c0:92:b2",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "client2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:ca:d6:27",
+          "peer": "z"
+        },
+        "z": {
+          "node": "sw1",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:e6:5c:c8",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "client3",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:49:99:91",
+          "peer": "z"
+        },
+        "z": {
+          "node": "sw1",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:18:2c:7e",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "sw1",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:52:9a:09",
+          "peer": "z"
+        },
+        "z": {
+          "node": "ce1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:ef:60:ce",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "ce1",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:b5:7b:37",
+          "peer": "z"
+        },
+        "z": {
+          "node": "edge1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:21:bd:aa",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "edge1",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:2f:b8:b0",
+          "peer": "z"
+        },
+        "z": {
+          "node": "ids1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:11:51:0e",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "ids1",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:be:ed:5f",
+          "peer": "z"
+        },
+        "z": {
+          "node": "R1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:e7:f3:f7",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "ids1",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:66:36:ad",
+          "peer": "z"
+        },
+        "z": {
+          "node": "R4",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:52:3b:9f",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "R1",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:32:ec:f5",
+          "peer": "z"
+        },
+        "z": {
+          "node": "R2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:93:5f:96",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "R1",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:0e:53:dc",
+          "peer": "z"
+        },
+        "z": {
+          "node": "R3",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:92:30:ac",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "R1",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:01:9c:d5",
+          "peer": "z"
+        },
+        "z": {
+          "node": "R7",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:c7:38:ec",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "R4",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:03:38:c1",
+          "peer": "z"
+        },
+        "z": {
+          "node": "R2",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:b5:3e:04",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "R4",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:12:67:a1",
+          "peer": "z"
+        },
+        "z": {
+          "node": "R3",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:d8:2f:62",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "R4",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:a1:86:97",
+          "peer": "z"
+        },
+        "z": {
+          "node": "R7",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:1f:50:96",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "R5",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:d4:0b:9f",
+          "peer": "z"
+        },
+        "z": {
+          "node": "R2",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:ee:fb:f1",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "R5",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:22:dd:48",
+          "peer": "z"
+        },
+        "z": {
+          "node": "R3",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:11:81:48",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "R5",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:5b:c5:e6",
+          "peer": "z"
+        },
+        "z": {
+          "node": "R7",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:63:bb:38",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "R6",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:01:51:13",
+          "peer": "z"
+        },
+        "z": {
+          "node": "R2",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:c4:06:1f",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "R6",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:e3:f6:d4",
+          "peer": "z"
+        },
+        "z": {
+          "node": "R3",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:39:d0:58",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "R6",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:8c:b4:e1",
+          "peer": "z"
+        },
+        "z": {
+          "node": "R7",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:13:55:a1",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "R8",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:8a:af:b8",
+          "peer": "z"
+        },
+        "z": {
+          "node": "R2",
+          "interface": "eth5",
+          "mac": "aa:c1:ab:f1:d1:92",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "R8",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:4e:54:5d",
+          "peer": "z"
+        },
+        "z": {
+          "node": "R3",
+          "interface": "eth5",
+          "mac": "aa:c1:ab:4a:d4:7d",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "R8",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:56:b3:30",
+          "peer": "z"
+        },
+        "z": {
+          "node": "R7",
+          "interface": "eth5",
+          "mac": "aa:c1:ab:f7:54:9f",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "R9",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:8b:b6:c2",
+          "peer": "z"
+        },
+        "z": {
+          "node": "R2",
+          "interface": "eth6",
+          "mac": "aa:c1:ab:4a:ed:2f",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "R9",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:88:bc:e1",
+          "peer": "z"
+        },
+        "z": {
+          "node": "R3",
+          "interface": "eth6",
+          "mac": "aa:c1:ab:b4:b8:4c",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "R9",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:43:f1:1a",
+          "peer": "z"
+        },
+        "z": {
+          "node": "R7",
+          "interface": "eth6",
+          "mac": "aa:c1:ab:6c:75:13",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "R6",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:cb:49:cd",
+          "peer": "z"
+        },
+        "z": {
+          "node": "firewall",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:df:76:25",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "R8",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:7f:c2:7e",
+          "peer": "z"
+        },
+        "z": {
+          "node": "firewall",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:0b:67:46",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "firewall",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:a3:7f:31",
+          "peer": "z"
+        },
+        "z": {
+          "node": "edge4",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:c0:f0:b2",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "edge4",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:2c:2f:05",
+          "peer": "z"
+        },
+        "z": {
+          "node": "ce2",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:85:6d:99",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "ce2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:1f:01:72",
+          "peer": "z"
+        },
+        "z": {
+          "node": "sw2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:12:41:cb",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "sw2",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:07:db:64",
+          "peer": "z"
+        },
+        "z": {
+          "node": "webserver",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:36:86:d8",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "sw2",
+          "interface": "eth3",
+          "mac": "aa:c1:ab:03:eb:e2",
+          "peer": "z"
+        },
+        "z": {
+          "node": "backup-server",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:38:70:0b",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "sw2",
+          "interface": "eth4",
+          "mac": "aa:c1:ab:83:cc:15",
+          "peer": "z"
+        },
+        "z": {
+          "node": "cloudserver",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:c9:ae:9e",
+          "peer": "a"
+        }
+      }
+    }
+  ]
+}

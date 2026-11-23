@@ -1,0 +1,2850 @@
+{
+  "schema_version": "phase4-v1",
+  "created_at": "2026-11-23T10:53:16.754753+00:00",
+  "source_phase1": "/home/shibi/Networking/Pkt_Animation_SRv6/data/sessions/live-ebac11289f1d/phase2/phase1",
+  "source_phase3": "/home/shibi/Networking/Pkt_Animation_SRv6/data/sessions/live-ebac11289f1d/phase3",
+  "policy_stage_attribution": "not_implemented_requires_explicit_verified_policy",
+  "events": [
+    {
+      "node": "R3",
+      "probe": {
+        "type": "echo_reply",
+        "icmp_id": 19032,
+        "sequence": 1,
+        "payload_sha256": "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+        "payload_hex_prefix": "0b1b046b000000007b1205000000000031d6a08ca3d145cb31d6a08ca3d145cb",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1213::20",
+        "logical_dst": "fc00:1000:1101::20"
+      },
+      "ingress_ref": "R3:eth4:3",
+      "egress_ref": "R3:eth2:3",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1101::20",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1213::20",
+            "dst": "fc00:1000:1101::20",
+            "hop_limit": 60,
+            "traffic_class": 0,
+            "flow_label": 28219,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1213::20",
+            "dst": "fc00:1000:1101::20",
+            "hop_limit": 59,
+            "traffic_class": 0,
+            "flow_label": 28219,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": false,
+        "hop_limit_delta": -1,
+        "segments_left_state": "absent_both"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "R3:eth4:3",
+          "egress_ref": "R3:eth2:3"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1213::20",
+                "dst": "fc00:1000:1101::20",
+                "hop_limit": 60,
+                "traffic_class": 0,
+                "flow_label": 28219,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1213::20",
+                "dst": "fc00:1000:1101::20",
+                "hop_limit": 59,
+                "traffic_class": 0,
+                "flow_label": 28219,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": false,
+            "hop_limit_delta": -1,
+            "segments_left_state": "absent_both"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "R4:eth3:3"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00001"
+    },
+    {
+      "node": "R4",
+      "probe": {
+        "type": "echo_reply",
+        "icmp_id": 19032,
+        "sequence": 1,
+        "payload_sha256": "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+        "payload_hex_prefix": "0b1b046b000000007b1205000000000031d6a08ca3d145cb31d6a08ca3d145cb",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1213::20",
+        "logical_dst": "fc00:1000:1101::20"
+      },
+      "ingress_ref": "R4:eth3:3",
+      "egress_ref": "R4:eth1:4",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1101::20",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1213::20",
+            "dst": "fc00:1000:1101::20",
+            "hop_limit": 59,
+            "traffic_class": 0,
+            "flow_label": 28219,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1213::20",
+            "dst": "fc00:1000:1101::20",
+            "hop_limit": 58,
+            "traffic_class": 0,
+            "flow_label": 28219,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": false,
+        "hop_limit_delta": -1,
+        "segments_left_state": "absent_both"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "R4:eth3:3",
+          "egress_ref": "R4:eth1:4"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1213::20",
+                "dst": "fc00:1000:1101::20",
+                "hop_limit": 59,
+                "traffic_class": 0,
+                "flow_label": 28219,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1213::20",
+                "dst": "fc00:1000:1101::20",
+                "hop_limit": 58,
+                "traffic_class": 0,
+                "flow_label": 28219,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": false,
+            "hop_limit_delta": -1,
+            "segments_left_state": "absent_both"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "ids1:eth3:4"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00002"
+    },
+    {
+      "node": "R6",
+      "probe": {
+        "type": "echo_reply",
+        "icmp_id": 19032,
+        "sequence": 1,
+        "payload_sha256": "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+        "payload_hex_prefix": "0b1b046b000000007b1205000000000031d6a08ca3d145cb31d6a08ca3d145cb",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1213::20",
+        "logical_dst": "fc00:1000:1101::20"
+      },
+      "ingress_ref": "R6:eth4:3",
+      "egress_ref": "R6:eth2:3",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1101::20",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1213::20",
+            "dst": "fc00:1000:1101::20",
+            "hop_limit": 61,
+            "traffic_class": 0,
+            "flow_label": 28219,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1213::20",
+            "dst": "fc00:1000:1101::20",
+            "hop_limit": 60,
+            "traffic_class": 0,
+            "flow_label": 28219,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": false,
+        "hop_limit_delta": -1,
+        "segments_left_state": "absent_both"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "R6:eth4:3",
+          "egress_ref": "R6:eth2:3"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1213::20",
+                "dst": "fc00:1000:1101::20",
+                "hop_limit": 61,
+                "traffic_class": 0,
+                "flow_label": 28219,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1213::20",
+                "dst": "fc00:1000:1101::20",
+                "hop_limit": 60,
+                "traffic_class": 0,
+                "flow_label": 28219,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": false,
+            "hop_limit_delta": -1,
+            "segments_left_state": "absent_both"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "R3:eth4:3"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00003"
+    },
+    {
+      "node": "ce1",
+      "probe": {
+        "type": "echo_reply",
+        "icmp_id": 19032,
+        "sequence": 1,
+        "payload_sha256": "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+        "payload_hex_prefix": "0b1b046b000000007b1205000000000031d6a08ca3d145cb31d6a08ca3d145cb",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1213::20",
+        "logical_dst": "fc00:1000:1101::20"
+      },
+      "ingress_ref": "ce1:eth2:4",
+      "egress_ref": "ce1:eth1:4",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1101::20",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1213::20",
+            "dst": "fc00:1000:1101::20",
+            "hop_limit": 56,
+            "traffic_class": 0,
+            "flow_label": 28219,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1213::20",
+            "dst": "fc00:1000:1101::20",
+            "hop_limit": 55,
+            "traffic_class": 0,
+            "flow_label": 28219,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": false,
+        "hop_limit_delta": -1,
+        "segments_left_state": "absent_both"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "ce1:eth2:4",
+          "egress_ref": "ce1:eth1:4"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1213::20",
+                "dst": "fc00:1000:1101::20",
+                "hop_limit": 56,
+                "traffic_class": 0,
+                "flow_label": 28219,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1213::20",
+                "dst": "fc00:1000:1101::20",
+                "hop_limit": 55,
+                "traffic_class": 0,
+                "flow_label": 28219,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": false,
+            "hop_limit_delta": -1,
+            "segments_left_state": "absent_both"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "sw1:eth4:4"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00004"
+    },
+    {
+      "node": "ce2",
+      "probe": {
+        "type": "echo_reply",
+        "icmp_id": 19032,
+        "sequence": 1,
+        "payload_sha256": "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+        "payload_hex_prefix": "0b1b046b000000007b1205000000000031d6a08ca3d145cb31d6a08ca3d145cb",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1213::20",
+        "logical_dst": "fc00:1000:1101::20"
+      },
+      "ingress_ref": "ce2:eth1:6",
+      "egress_ref": "ce2:eth2:4",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1101::20",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1213::20",
+            "dst": "fc00:1000:1101::20",
+            "hop_limit": 64,
+            "traffic_class": 0,
+            "flow_label": 28219,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1213::20",
+            "dst": "fc00:1000:1101::20",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 28219,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": false,
+        "hop_limit_delta": -1,
+        "segments_left_state": "absent_both"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "ce2:eth1:6",
+          "egress_ref": "ce2:eth2:4"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1213::20",
+                "dst": "fc00:1000:1101::20",
+                "hop_limit": 64,
+                "traffic_class": 0,
+                "flow_label": 28219,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1213::20",
+                "dst": "fc00:1000:1101::20",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 28219,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": false,
+            "hop_limit_delta": -1,
+            "segments_left_state": "absent_both"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "edge4:eth2:4"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00005"
+    },
+    {
+      "node": "edge1",
+      "probe": {
+        "type": "echo_reply",
+        "icmp_id": 19032,
+        "sequence": 1,
+        "payload_sha256": "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+        "payload_hex_prefix": "0b1b046b000000007b1205000000000031d6a08ca3d145cb31d6a08ca3d145cb",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1213::20",
+        "logical_dst": "fc00:1000:1101::20"
+      },
+      "ingress_ref": "edge1:eth2:4",
+      "egress_ref": "edge1:eth1:4",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1101::20",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1213::20",
+            "dst": "fc00:1000:1101::20",
+            "hop_limit": 57,
+            "traffic_class": 0,
+            "flow_label": 28219,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1213::20",
+            "dst": "fc00:1000:1101::20",
+            "hop_limit": 56,
+            "traffic_class": 0,
+            "flow_label": 28219,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": false,
+        "hop_limit_delta": -1,
+        "segments_left_state": "absent_both"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "edge1:eth2:4",
+          "egress_ref": "edge1:eth1:4"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1213::20",
+                "dst": "fc00:1000:1101::20",
+                "hop_limit": 57,
+                "traffic_class": 0,
+                "flow_label": 28219,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1213::20",
+                "dst": "fc00:1000:1101::20",
+                "hop_limit": 56,
+                "traffic_class": 0,
+                "flow_label": 28219,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": false,
+            "hop_limit_delta": -1,
+            "segments_left_state": "absent_both"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "ce1:eth2:4"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00006"
+    },
+    {
+      "node": "edge4",
+      "probe": {
+        "type": "echo_reply",
+        "icmp_id": 19032,
+        "sequence": 1,
+        "payload_sha256": "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+        "payload_hex_prefix": "0b1b046b000000007b1205000000000031d6a08ca3d145cb31d6a08ca3d145cb",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1213::20",
+        "logical_dst": "fc00:1000:1101::20"
+      },
+      "ingress_ref": "edge4:eth2:4",
+      "egress_ref": "edge4:eth1:4",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1101::20",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1213::20",
+            "dst": "fc00:1000:1101::20",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 28219,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1213::20",
+            "dst": "fc00:1000:1101::20",
+            "hop_limit": 62,
+            "traffic_class": 0,
+            "flow_label": 28219,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": false,
+        "hop_limit_delta": -1,
+        "segments_left_state": "absent_both"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "edge4:eth2:4",
+          "egress_ref": "edge4:eth1:4"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1213::20",
+                "dst": "fc00:1000:1101::20",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 28219,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1213::20",
+                "dst": "fc00:1000:1101::20",
+                "hop_limit": 62,
+                "traffic_class": 0,
+                "flow_label": 28219,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": false,
+            "hop_limit_delta": -1,
+            "segments_left_state": "absent_both"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "firewall:eth3:4"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00007"
+    },
+    {
+      "node": "firewall",
+      "probe": {
+        "type": "echo_reply",
+        "icmp_id": 19032,
+        "sequence": 1,
+        "payload_sha256": "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+        "payload_hex_prefix": "0b1b046b000000007b1205000000000031d6a08ca3d145cb31d6a08ca3d145cb",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1213::20",
+        "logical_dst": "fc00:1000:1101::20"
+      },
+      "ingress_ref": "firewall:eth3:4",
+      "egress_ref": "firewall:eth1:3",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1101::20",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1213::20",
+            "dst": "fc00:1000:1101::20",
+            "hop_limit": 62,
+            "traffic_class": 0,
+            "flow_label": 28219,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1213::20",
+            "dst": "fc00:1000:1101::20",
+            "hop_limit": 61,
+            "traffic_class": 0,
+            "flow_label": 28219,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": false,
+        "hop_limit_delta": -1,
+        "segments_left_state": "absent_both"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "firewall:eth3:4",
+          "egress_ref": "firewall:eth1:3"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1213::20",
+                "dst": "fc00:1000:1101::20",
+                "hop_limit": 62,
+                "traffic_class": 0,
+                "flow_label": 28219,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1213::20",
+                "dst": "fc00:1000:1101::20",
+                "hop_limit": 61,
+                "traffic_class": 0,
+                "flow_label": 28219,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": false,
+            "hop_limit_delta": -1,
+            "segments_left_state": "absent_both"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "R6:eth4:3"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00008"
+    },
+    {
+      "node": "ids1",
+      "probe": {
+        "type": "echo_reply",
+        "icmp_id": 19032,
+        "sequence": 1,
+        "payload_sha256": "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+        "payload_hex_prefix": "0b1b046b000000007b1205000000000031d6a08ca3d145cb31d6a08ca3d145cb",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1213::20",
+        "logical_dst": "fc00:1000:1101::20"
+      },
+      "ingress_ref": "ids1:eth3:4",
+      "egress_ref": "ids1:eth1:4",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1101::20",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1213::20",
+            "dst": "fc00:1000:1101::20",
+            "hop_limit": 58,
+            "traffic_class": 0,
+            "flow_label": 28219,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1213::20",
+            "dst": "fc00:1000:1101::20",
+            "hop_limit": 57,
+            "traffic_class": 0,
+            "flow_label": 28219,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": false,
+        "hop_limit_delta": -1,
+        "segments_left_state": "absent_both"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "ids1:eth3:4",
+          "egress_ref": "ids1:eth1:4"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1213::20",
+                "dst": "fc00:1000:1101::20",
+                "hop_limit": 58,
+                "traffic_class": 0,
+                "flow_label": 28219,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1213::20",
+                "dst": "fc00:1000:1101::20",
+                "hop_limit": 57,
+                "traffic_class": 0,
+                "flow_label": 28219,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": false,
+            "hop_limit_delta": -1,
+            "segments_left_state": "absent_both"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "edge1:eth2:4"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00009"
+    },
+    {
+      "node": "R4",
+      "probe": {
+        "type": "echo_request",
+        "icmp_id": 19032,
+        "sequence": 1,
+        "payload_sha256": "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+        "payload_hex_prefix": "0b1b046b000000007b1205000000000031d6a08ca3d145cb31d6a08ca3d145cb",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1101::20",
+        "logical_dst": "fc00:1000:1213::20"
+      },
+      "ingress_ref": "R4:eth1:3",
+      "egress_ref": "R4:eth4:3",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1213::20",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1101::20",
+            "dst": "fc00:1000:1213::20",
+            "hop_limit": 61,
+            "traffic_class": 0,
+            "flow_label": 355675,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1101::20",
+            "dst": "fc00:1000:1213::20",
+            "hop_limit": 60,
+            "traffic_class": 0,
+            "flow_label": 355675,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": false,
+        "hop_limit_delta": -1,
+        "segments_left_state": "absent_both"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "R4:eth1:3",
+          "egress_ref": "R4:eth4:3"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1101::20",
+                "dst": "fc00:1000:1213::20",
+                "hop_limit": 61,
+                "traffic_class": 0,
+                "flow_label": 355675,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1101::20",
+                "dst": "fc00:1000:1213::20",
+                "hop_limit": 60,
+                "traffic_class": 0,
+                "flow_label": 355675,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": false,
+            "hop_limit_delta": -1,
+            "segments_left_state": "absent_both"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "R7:eth2:3"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00010"
+    },
+    {
+      "node": "R7",
+      "probe": {
+        "type": "echo_request",
+        "icmp_id": 19032,
+        "sequence": 1,
+        "payload_sha256": "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+        "payload_hex_prefix": "0b1b046b000000007b1205000000000031d6a08ca3d145cb31d6a08ca3d145cb",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1101::20",
+        "logical_dst": "fc00:1000:1213::20"
+      },
+      "ingress_ref": "R7:eth2:3",
+      "egress_ref": "R7:eth5:3",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1213::20",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1101::20",
+            "dst": "fc00:1000:1213::20",
+            "hop_limit": 60,
+            "traffic_class": 0,
+            "flow_label": 355675,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1101::20",
+            "dst": "fc00:1000:1213::20",
+            "hop_limit": 59,
+            "traffic_class": 0,
+            "flow_label": 355675,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": false,
+        "hop_limit_delta": -1,
+        "segments_left_state": "absent_both"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "R7:eth2:3",
+          "egress_ref": "R7:eth5:3"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1101::20",
+                "dst": "fc00:1000:1213::20",
+                "hop_limit": 60,
+                "traffic_class": 0,
+                "flow_label": 355675,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1101::20",
+                "dst": "fc00:1000:1213::20",
+                "hop_limit": 59,
+                "traffic_class": 0,
+                "flow_label": 355675,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": false,
+            "hop_limit_delta": -1,
+            "segments_left_state": "absent_both"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "R8:eth3:3"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00011"
+    },
+    {
+      "node": "R8",
+      "probe": {
+        "type": "echo_request",
+        "icmp_id": 19032,
+        "sequence": 1,
+        "payload_sha256": "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+        "payload_hex_prefix": "0b1b046b000000007b1205000000000031d6a08ca3d145cb31d6a08ca3d145cb",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1101::20",
+        "logical_dst": "fc00:1000:1213::20"
+      },
+      "ingress_ref": "R8:eth3:3",
+      "egress_ref": "R8:eth4:3",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1213::20",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1101::20",
+            "dst": "fc00:1000:1213::20",
+            "hop_limit": 59,
+            "traffic_class": 0,
+            "flow_label": 355675,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1101::20",
+            "dst": "fc00:1000:1213::20",
+            "hop_limit": 58,
+            "traffic_class": 0,
+            "flow_label": 355675,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": false,
+        "hop_limit_delta": -1,
+        "segments_left_state": "absent_both"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "R8:eth3:3",
+          "egress_ref": "R8:eth4:3"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1101::20",
+                "dst": "fc00:1000:1213::20",
+                "hop_limit": 59,
+                "traffic_class": 0,
+                "flow_label": 355675,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1101::20",
+                "dst": "fc00:1000:1213::20",
+                "hop_limit": 58,
+                "traffic_class": 0,
+                "flow_label": 355675,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": false,
+            "hop_limit_delta": -1,
+            "segments_left_state": "absent_both"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "firewall:eth2:3"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00012"
+    },
+    {
+      "node": "ce1",
+      "probe": {
+        "type": "echo_request",
+        "icmp_id": 19032,
+        "sequence": 1,
+        "payload_sha256": "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+        "payload_hex_prefix": "0b1b046b000000007b1205000000000031d6a08ca3d145cb31d6a08ca3d145cb",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1101::20",
+        "logical_dst": "fc00:1000:1213::20"
+      },
+      "ingress_ref": "ce1:eth1:3",
+      "egress_ref": "ce1:eth2:3",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1213::20",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1101::20",
+            "dst": "fc00:1000:1213::20",
+            "hop_limit": 64,
+            "traffic_class": 0,
+            "flow_label": 355675,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1101::20",
+            "dst": "fc00:1000:1213::20",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 355675,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": false,
+        "hop_limit_delta": -1,
+        "segments_left_state": "absent_both"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "ce1:eth1:3",
+          "egress_ref": "ce1:eth2:3"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1101::20",
+                "dst": "fc00:1000:1213::20",
+                "hop_limit": 64,
+                "traffic_class": 0,
+                "flow_label": 355675,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1101::20",
+                "dst": "fc00:1000:1213::20",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 355675,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": false,
+            "hop_limit_delta": -1,
+            "segments_left_state": "absent_both"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "edge1:eth1:3"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00013"
+    },
+    {
+      "node": "ce2",
+      "probe": {
+        "type": "echo_request",
+        "icmp_id": 19032,
+        "sequence": 1,
+        "payload_sha256": "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+        "payload_hex_prefix": "0b1b046b000000007b1205000000000031d6a08ca3d145cb31d6a08ca3d145cb",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1101::20",
+        "logical_dst": "fc00:1000:1213::20"
+      },
+      "ingress_ref": "ce2:eth2:3",
+      "egress_ref": "ce2:eth1:3",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1213::20",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1101::20",
+            "dst": "fc00:1000:1213::20",
+            "hop_limit": 56,
+            "traffic_class": 0,
+            "flow_label": 355675,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1101::20",
+            "dst": "fc00:1000:1213::20",
+            "hop_limit": 55,
+            "traffic_class": 0,
+            "flow_label": 355675,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": false,
+        "hop_limit_delta": -1,
+        "segments_left_state": "absent_both"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "ce2:eth2:3",
+          "egress_ref": "ce2:eth1:3"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1101::20",
+                "dst": "fc00:1000:1213::20",
+                "hop_limit": 56,
+                "traffic_class": 0,
+                "flow_label": 355675,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1101::20",
+                "dst": "fc00:1000:1213::20",
+                "hop_limit": 55,
+                "traffic_class": 0,
+                "flow_label": 355675,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": false,
+            "hop_limit_delta": -1,
+            "segments_left_state": "absent_both"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "sw2:eth1:3"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00014"
+    },
+    {
+      "node": "edge1",
+      "probe": {
+        "type": "echo_request",
+        "icmp_id": 19032,
+        "sequence": 1,
+        "payload_sha256": "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+        "payload_hex_prefix": "0b1b046b000000007b1205000000000031d6a08ca3d145cb31d6a08ca3d145cb",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1101::20",
+        "logical_dst": "fc00:1000:1213::20"
+      },
+      "ingress_ref": "edge1:eth1:3",
+      "egress_ref": "edge1:eth2:3",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1213::20",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1101::20",
+            "dst": "fc00:1000:1213::20",
+            "hop_limit": 63,
+            "traffic_class": 0,
+            "flow_label": 355675,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1101::20",
+            "dst": "fc00:1000:1213::20",
+            "hop_limit": 62,
+            "traffic_class": 0,
+            "flow_label": 355675,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": false,
+        "hop_limit_delta": -1,
+        "segments_left_state": "absent_both"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "edge1:eth1:3",
+          "egress_ref": "edge1:eth2:3"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1101::20",
+                "dst": "fc00:1000:1213::20",
+                "hop_limit": 63,
+                "traffic_class": 0,
+                "flow_label": 355675,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1101::20",
+                "dst": "fc00:1000:1213::20",
+                "hop_limit": 62,
+                "traffic_class": 0,
+                "flow_label": 355675,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": false,
+            "hop_limit_delta": -1,
+            "segments_left_state": "absent_both"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "ids1:eth1:3"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00015"
+    },
+    {
+      "node": "edge4",
+      "probe": {
+        "type": "echo_request",
+        "icmp_id": 19032,
+        "sequence": 1,
+        "payload_sha256": "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+        "payload_hex_prefix": "0b1b046b000000007b1205000000000031d6a08ca3d145cb31d6a08ca3d145cb",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1101::20",
+        "logical_dst": "fc00:1000:1213::20"
+      },
+      "ingress_ref": "edge4:eth1:3",
+      "egress_ref": "edge4:eth2:3",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1213::20",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1101::20",
+            "dst": "fc00:1000:1213::20",
+            "hop_limit": 57,
+            "traffic_class": 0,
+            "flow_label": 355675,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1101::20",
+            "dst": "fc00:1000:1213::20",
+            "hop_limit": 56,
+            "traffic_class": 0,
+            "flow_label": 355675,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": false,
+        "hop_limit_delta": -1,
+        "segments_left_state": "absent_both"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "edge4:eth1:3",
+          "egress_ref": "edge4:eth2:3"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1101::20",
+                "dst": "fc00:1000:1213::20",
+                "hop_limit": 57,
+                "traffic_class": 0,
+                "flow_label": 355675,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1101::20",
+                "dst": "fc00:1000:1213::20",
+                "hop_limit": 56,
+                "traffic_class": 0,
+                "flow_label": 355675,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": false,
+            "hop_limit_delta": -1,
+            "segments_left_state": "absent_both"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "ce2:eth2:3"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00016"
+    },
+    {
+      "node": "firewall",
+      "probe": {
+        "type": "echo_request",
+        "icmp_id": 19032,
+        "sequence": 1,
+        "payload_sha256": "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+        "payload_hex_prefix": "0b1b046b000000007b1205000000000031d6a08ca3d145cb31d6a08ca3d145cb",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1101::20",
+        "logical_dst": "fc00:1000:1213::20"
+      },
+      "ingress_ref": "firewall:eth2:3",
+      "egress_ref": "firewall:eth3:3",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1213::20",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1101::20",
+            "dst": "fc00:1000:1213::20",
+            "hop_limit": 58,
+            "traffic_class": 0,
+            "flow_label": 355675,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1101::20",
+            "dst": "fc00:1000:1213::20",
+            "hop_limit": 57,
+            "traffic_class": 0,
+            "flow_label": 355675,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": false,
+        "hop_limit_delta": -1,
+        "segments_left_state": "absent_both"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "firewall:eth2:3",
+          "egress_ref": "firewall:eth3:3"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1101::20",
+                "dst": "fc00:1000:1213::20",
+                "hop_limit": 58,
+                "traffic_class": 0,
+                "flow_label": 355675,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1101::20",
+                "dst": "fc00:1000:1213::20",
+                "hop_limit": 57,
+                "traffic_class": 0,
+                "flow_label": 355675,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": false,
+            "hop_limit_delta": -1,
+            "segments_left_state": "absent_both"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "edge4:eth1:3"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00017"
+    },
+    {
+      "node": "ids1",
+      "probe": {
+        "type": "echo_request",
+        "icmp_id": 19032,
+        "sequence": 1,
+        "payload_sha256": "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+        "payload_hex_prefix": "0b1b046b000000007b1205000000000031d6a08ca3d145cb31d6a08ca3d145cb",
+        "payload_length": 56,
+        "logical_src": "fc00:1000:1101::20",
+        "logical_dst": "fc00:1000:1213::20"
+      },
+      "ingress_ref": "ids1:eth1:3",
+      "egress_ref": "ids1:eth3:3",
+      "kind": "ordinary_forwarding_or_unresolved",
+      "behavior": null,
+      "active_destination": "fc00:1000:1213::20",
+      "installed_sid_matches": [],
+      "transform": {
+        "before": [
+          {
+            "src": "fc00:1000:1101::20",
+            "dst": "fc00:1000:1213::20",
+            "hop_limit": 62,
+            "traffic_class": 0,
+            "flow_label": 355675,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "after": [
+          {
+            "src": "fc00:1000:1101::20",
+            "dst": "fc00:1000:1213::20",
+            "hop_limit": 61,
+            "traffic_class": 0,
+            "flow_label": 355675,
+            "payload_length": 64,
+            "next_header": 58,
+            "srh": {
+              "present": false
+            }
+          }
+        ],
+        "encapsulation_depth_delta": 0,
+        "wire_length_delta": 0,
+        "destination_changed": false,
+        "hop_limit_delta": -1,
+        "segments_left_state": "absent_both"
+      },
+      "five_levels": {
+        "OCP": {
+          "status": "not_established",
+          "state_ref": "phase1/network_state.json"
+        },
+        "ON": {
+          "status": "supported",
+          "ingress_ref": "ids1:eth1:3",
+          "egress_ref": "ids1:eth3:3"
+        },
+        "ODP": {
+          "status": "not_established",
+          "matching_entries": []
+        },
+        "OP": {
+          "status": "provisional_outer_header_only",
+          "transform": {
+            "before": [
+              {
+                "src": "fc00:1000:1101::20",
+                "dst": "fc00:1000:1213::20",
+                "hop_limit": 62,
+                "traffic_class": 0,
+                "flow_label": 355675,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "after": [
+              {
+                "src": "fc00:1000:1101::20",
+                "dst": "fc00:1000:1213::20",
+                "hop_limit": 61,
+                "traffic_class": 0,
+                "flow_label": 355675,
+                "payload_length": 64,
+                "next_header": 58,
+                "srh": {
+                  "present": false
+                }
+              }
+            ],
+            "encapsulation_depth_delta": 0,
+            "wire_length_delta": 0,
+            "destination_changed": false,
+            "hop_limit_delta": -1,
+            "segments_left_state": "absent_both"
+          }
+        },
+        "ONW": {
+          "status": "supported",
+          "downstream_refs": [
+            "R4:eth1:3"
+          ]
+        }
+      },
+      "execution_status": "not_established",
+      "blockers": [
+        "installed_active_sid_not_uniquely_matched",
+        "forwarding_context_incomplete",
+        "phase3_independent_parser_did_not_validate_full_srh_and_inner_packet"
+      ],
+      "event_id": "event-00018"
+    }
+  ],
+  "link_crossings": [
+    {
+      "before_ref": "ce1:eth1:4",
+      "after_ref": "sw1:eth4:4",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-4",
+        "observation_refs": [
+          "sw1:eth4:4",
+          "ce1:eth1:4"
+        ],
+        "probe_key": [
+          "echo_reply",
+          19032,
+          1,
+          "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+          "fc00:1000:1213::20",
+          "fc00:1000:1101::20"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "edge1:eth1:4",
+      "after_ref": "ce1:eth2:4",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-5",
+        "observation_refs": [
+          "ce1:eth2:4",
+          "edge1:eth1:4"
+        ],
+        "probe_key": [
+          "echo_reply",
+          19032,
+          1,
+          "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+          "fc00:1000:1213::20",
+          "fc00:1000:1101::20"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "ids1:eth1:4",
+      "after_ref": "edge1:eth2:4",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-6",
+        "observation_refs": [
+          "edge1:eth2:4",
+          "ids1:eth1:4"
+        ],
+        "probe_key": [
+          "echo_reply",
+          19032,
+          1,
+          "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+          "fc00:1000:1213::20",
+          "fc00:1000:1101::20"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "R4:eth1:4",
+      "after_ref": "ids1:eth3:4",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-8",
+        "observation_refs": [
+          "ids1:eth3:4",
+          "R4:eth1:4"
+        ],
+        "probe_key": [
+          "echo_reply",
+          19032,
+          1,
+          "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+          "fc00:1000:1213::20",
+          "fc00:1000:1101::20"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "R3:eth2:3",
+      "after_ref": "R4:eth3:3",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-13",
+        "observation_refs": [
+          "R4:eth3:3",
+          "R3:eth2:3"
+        ],
+        "probe_key": [
+          "echo_reply",
+          19032,
+          1,
+          "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+          "fc00:1000:1213::20",
+          "fc00:1000:1101::20"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "R6:eth2:3",
+      "after_ref": "R3:eth4:3",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-19",
+        "observation_refs": [
+          "R6:eth2:3",
+          "R3:eth4:3"
+        ],
+        "probe_key": [
+          "echo_reply",
+          19032,
+          1,
+          "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+          "fc00:1000:1213::20",
+          "fc00:1000:1101::20"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "firewall:eth1:3",
+      "after_ref": "R6:eth4:3",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-27",
+        "observation_refs": [
+          "R6:eth4:3",
+          "firewall:eth1:3"
+        ],
+        "probe_key": [
+          "echo_reply",
+          19032,
+          1,
+          "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+          "fc00:1000:1213::20",
+          "fc00:1000:1101::20"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "edge4:eth1:4",
+      "after_ref": "firewall:eth3:4",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-29",
+        "observation_refs": [
+          "firewall:eth3:4",
+          "edge4:eth1:4"
+        ],
+        "probe_key": [
+          "echo_reply",
+          19032,
+          1,
+          "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+          "fc00:1000:1213::20",
+          "fc00:1000:1101::20"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "ce2:eth2:4",
+      "after_ref": "edge4:eth2:4",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-30",
+        "observation_refs": [
+          "edge4:eth2:4",
+          "ce2:eth2:4"
+        ],
+        "probe_key": [
+          "echo_reply",
+          19032,
+          1,
+          "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+          "fc00:1000:1213::20",
+          "fc00:1000:1101::20"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "backup-server:eth1:6",
+      "after_ref": "sw2:eth3:6",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-33",
+        "observation_refs": [
+          "sw2:eth3:6",
+          "backup-server:eth1:6"
+        ],
+        "probe_key": [
+          "echo_reply",
+          19032,
+          1,
+          "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+          "fc00:1000:1213::20",
+          "fc00:1000:1101::20"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "client2:eth1:3",
+      "after_ref": "sw1:eth2:3",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-2",
+        "observation_refs": [
+          "client2:eth1:3",
+          "sw1:eth2:3"
+        ],
+        "probe_key": [
+          "echo_request",
+          19032,
+          1,
+          "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+          "fc00:1000:1101::20",
+          "fc00:1000:1213::20"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "ce1:eth2:3",
+      "after_ref": "edge1:eth1:3",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-5",
+        "observation_refs": [
+          "ce1:eth2:3",
+          "edge1:eth1:3"
+        ],
+        "probe_key": [
+          "echo_request",
+          19032,
+          1,
+          "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+          "fc00:1000:1101::20",
+          "fc00:1000:1213::20"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "edge1:eth2:3",
+      "after_ref": "ids1:eth1:3",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-6",
+        "observation_refs": [
+          "edge1:eth2:3",
+          "ids1:eth1:3"
+        ],
+        "probe_key": [
+          "echo_request",
+          19032,
+          1,
+          "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+          "fc00:1000:1101::20",
+          "fc00:1000:1213::20"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "ids1:eth3:3",
+      "after_ref": "R4:eth1:3",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-8",
+        "observation_refs": [
+          "ids1:eth3:3",
+          "R4:eth1:3"
+        ],
+        "probe_key": [
+          "echo_request",
+          19032,
+          1,
+          "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+          "fc00:1000:1101::20",
+          "fc00:1000:1213::20"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "R4:eth4:3",
+      "after_ref": "R7:eth2:3",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-14",
+        "observation_refs": [
+          "R4:eth4:3",
+          "R7:eth2:3"
+        ],
+        "probe_key": [
+          "echo_request",
+          19032,
+          1,
+          "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+          "fc00:1000:1101::20",
+          "fc00:1000:1213::20"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "R7:eth5:3",
+      "after_ref": "R8:eth3:3",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-23",
+        "observation_refs": [
+          "R8:eth3:3",
+          "R7:eth5:3"
+        ],
+        "probe_key": [
+          "echo_request",
+          19032,
+          1,
+          "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+          "fc00:1000:1101::20",
+          "fc00:1000:1213::20"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "R8:eth4:3",
+      "after_ref": "firewall:eth2:3",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-28",
+        "observation_refs": [
+          "R8:eth4:3",
+          "firewall:eth2:3"
+        ],
+        "probe_key": [
+          "echo_request",
+          19032,
+          1,
+          "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+          "fc00:1000:1101::20",
+          "fc00:1000:1213::20"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "firewall:eth3:3",
+      "after_ref": "edge4:eth1:3",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-29",
+        "observation_refs": [
+          "firewall:eth3:3",
+          "edge4:eth1:3"
+        ],
+        "probe_key": [
+          "echo_request",
+          19032,
+          1,
+          "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+          "fc00:1000:1101::20",
+          "fc00:1000:1213::20"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "edge4:eth2:3",
+      "after_ref": "ce2:eth2:3",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-30",
+        "observation_refs": [
+          "edge4:eth2:3",
+          "ce2:eth2:3"
+        ],
+        "probe_key": [
+          "echo_request",
+          19032,
+          1,
+          "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+          "fc00:1000:1101::20",
+          "fc00:1000:1213::20"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    },
+    {
+      "before_ref": "ce2:eth1:3",
+      "after_ref": "sw2:eth1:3",
+      "status": "unique_directional_pair",
+      "source_candidate": {
+        "link_id": "link-31",
+        "observation_refs": [
+          "ce2:eth1:3",
+          "sw2:eth1:3"
+        ],
+        "probe_key": [
+          "echo_request",
+          19032,
+          1,
+          "570cadaac73ffe49beab660e3a69d056bf2033567f2146b19a69ddb75a4d2344",
+          "fc00:1000:1101::20",
+          "fc00:1000:1213::20"
+        ],
+        "status": "candidate",
+        "reason": "matching_wire_headers_on_declared_link; direction_unverified"
+      },
+      "direction": "egress_to_ingress"
+    }
+  ],
+  "unmatched_observation_refs": [
+    "R3:eth2:1",
+    "R3:eth2:2",
+    "R3:eth4:1",
+    "R3:eth4:2",
+    "R4:eth1:1",
+    "R4:eth1:2",
+    "R4:eth3:1",
+    "R4:eth3:2",
+    "R4:eth4:1",
+    "R4:eth4:2",
+    "R6:eth2:1",
+    "R6:eth2:2",
+    "R6:eth4:1",
+    "R6:eth4:2",
+    "R7:eth2:1",
+    "R7:eth2:2",
+    "R7:eth5:1",
+    "R7:eth5:2",
+    "R8:eth3:1",
+    "R8:eth3:2",
+    "R8:eth4:1",
+    "R8:eth4:2",
+    "backup-server:eth1:1",
+    "backup-server:eth1:2",
+    "backup-server:eth1:3",
+    "backup-server:eth1:4",
+    "backup-server:eth1:5",
+    "ce1:eth1:1",
+    "ce1:eth1:2",
+    "ce1:eth2:1",
+    "ce1:eth2:2",
+    "ce2:eth1:1",
+    "ce2:eth1:2",
+    "ce2:eth1:4",
+    "ce2:eth1:5",
+    "ce2:eth2:1",
+    "ce2:eth2:2",
+    "client1:eth1:1",
+    "client2:eth1:1",
+    "client2:eth1:2",
+    "client2:eth1:4",
+    "client3:eth1:1",
+    "cloudserver:eth1:1",
+    "cloudserver:eth1:2",
+    "edge1:eth1:1",
+    "edge1:eth1:2",
+    "edge1:eth2:1",
+    "edge1:eth2:2",
+    "edge4:eth1:1",
+    "edge4:eth1:2",
+    "edge4:eth2:1",
+    "edge4:eth2:2",
+    "firewall:eth1:1",
+    "firewall:eth1:2",
+    "firewall:eth2:1",
+    "firewall:eth2:2",
+    "firewall:eth3:1",
+    "firewall:eth3:2",
+    "ids1:eth1:1",
+    "ids1:eth1:2",
+    "ids1:eth3:1",
+    "ids1:eth3:2",
+    "sw1:eth1:1",
+    "sw1:eth2:1",
+    "sw1:eth2:2",
+    "sw1:eth2:4",
+    "sw1:eth3:1",
+    "sw1:eth4:1",
+    "sw1:eth4:2",
+    "sw1:eth4:3",
+    "sw2:eth1:1",
+    "sw2:eth1:2",
+    "sw2:eth1:4",
+    "sw2:eth1:5",
+    "sw2:eth1:6",
+    "sw2:eth2:1",
+    "sw2:eth2:2",
+    "sw2:eth3:1",
+    "sw2:eth3:2",
+    "sw2:eth3:3",
+    "sw2:eth3:4",
+    "sw2:eth3:5",
+    "sw2:eth4:1",
+    "sw2:eth4:2",
+    "webserver:eth1:1",
+    "webserver:eth1:2"
+  ],
+  "observation_directions": {
+    "R3:eth2:1": "egress",
+    "R3:eth2:2": "ingress",
+    "R3:eth2:3": "egress",
+    "R3:eth4:1": "ingress",
+    "R3:eth4:2": "egress",
+    "R3:eth4:3": "ingress",
+    "R4:eth1:1": "ingress",
+    "R4:eth1:2": "egress",
+    "R4:eth1:3": "ingress",
+    "R4:eth1:4": "egress",
+    "R4:eth3:1": "ingress",
+    "R4:eth3:2": "egress",
+    "R4:eth3:3": "ingress",
+    "R4:eth4:1": "egress",
+    "R4:eth4:2": "ingress",
+    "R4:eth4:3": "egress",
+    "R6:eth2:1": "egress",
+    "R6:eth2:2": "ingress",
+    "R6:eth2:3": "egress",
+    "R6:eth4:1": "ingress",
+    "R6:eth4:2": "egress",
+    "R6:eth4:3": "ingress",
+    "R7:eth2:1": "ingress",
+    "R7:eth2:2": "egress",
+    "R7:eth2:3": "ingress",
+    "R7:eth5:1": "egress",
+    "R7:eth5:2": "ingress",
+    "R7:eth5:3": "egress",
+    "R8:eth3:1": "ingress",
+    "R8:eth3:2": "egress",
+    "R8:eth3:3": "ingress",
+    "R8:eth4:1": "egress",
+    "R8:eth4:2": "ingress",
+    "R8:eth4:3": "egress",
+    "backup-server:eth1:1": "ingress",
+    "backup-server:eth1:2": "egress",
+    "backup-server:eth1:3": "ingress",
+    "backup-server:eth1:4": "egress",
+    "backup-server:eth1:5": "ingress",
+    "backup-server:eth1:6": "egress",
+    "ce1:eth1:1": "ingress",
+    "ce1:eth1:2": "egress",
+    "ce1:eth1:3": "ingress",
+    "ce1:eth1:4": "egress",
+    "ce1:eth2:1": "egress",
+    "ce1:eth2:2": "ingress",
+    "ce1:eth2:3": "egress",
+    "ce1:eth2:4": "ingress",
+    "ce2:eth1:1": "egress",
+    "ce2:eth1:2": "ingress",
+    "ce2:eth1:3": "egress",
+    "ce2:eth1:4": "ingress",
+    "ce2:eth1:5": "egress",
+    "ce2:eth1:6": "ingress",
+    "ce2:eth2:1": "ingress",
+    "ce2:eth2:2": "egress",
+    "ce2:eth2:3": "ingress",
+    "ce2:eth2:4": "egress",
+    "client1:eth1:1": "ingress",
+    "client2:eth1:1": "egress",
+    "client2:eth1:2": "ingress",
+    "client2:eth1:3": "egress",
+    "client2:eth1:4": "ingress",
+    "client3:eth1:1": "ingress",
+    "cloudserver:eth1:1": "ingress",
+    "cloudserver:eth1:2": "ingress",
+    "edge1:eth1:1": "ingress",
+    "edge1:eth1:2": "egress",
+    "edge1:eth1:3": "ingress",
+    "edge1:eth1:4": "egress",
+    "edge1:eth2:1": "egress",
+    "edge1:eth2:2": "ingress",
+    "edge1:eth2:3": "egress",
+    "edge1:eth2:4": "ingress",
+    "edge4:eth1:1": "ingress",
+    "edge4:eth1:2": "egress",
+    "edge4:eth1:3": "ingress",
+    "edge4:eth1:4": "egress",
+    "edge4:eth2:1": "egress",
+    "edge4:eth2:2": "ingress",
+    "edge4:eth2:3": "egress",
+    "edge4:eth2:4": "ingress",
+    "firewall:eth1:1": "egress",
+    "firewall:eth1:2": "ingress",
+    "firewall:eth1:3": "egress",
+    "firewall:eth2:1": "ingress",
+    "firewall:eth2:2": "egress",
+    "firewall:eth2:3": "ingress",
+    "firewall:eth3:1": "egress",
+    "firewall:eth3:2": "ingress",
+    "firewall:eth3:3": "egress",
+    "firewall:eth3:4": "ingress",
+    "ids1:eth1:1": "ingress",
+    "ids1:eth1:2": "egress",
+    "ids1:eth1:3": "ingress",
+    "ids1:eth1:4": "egress",
+    "ids1:eth3:1": "egress",
+    "ids1:eth3:2": "ingress",
+    "ids1:eth3:3": "egress",
+    "ids1:eth3:4": "ingress",
+    "sw1:eth1:1": "ingress",
+    "sw1:eth2:1": "ingress",
+    "sw1:eth2:2": "ingress",
+    "sw1:eth2:3": "ingress",
+    "sw1:eth2:4": "ingress",
+    "sw1:eth3:1": "ingress",
+    "sw1:eth4:1": "ingress",
+    "sw1:eth4:2": "ingress",
+    "sw1:eth4:3": "ingress",
+    "sw1:eth4:4": "ingress",
+    "sw2:eth1:1": "ingress",
+    "sw2:eth1:2": "ingress",
+    "sw2:eth1:3": "ingress",
+    "sw2:eth1:4": "ingress",
+    "sw2:eth1:5": "ingress",
+    "sw2:eth1:6": "ingress",
+    "sw2:eth2:1": "ingress",
+    "sw2:eth2:2": "ingress",
+    "sw2:eth3:1": "ingress",
+    "sw2:eth3:2": "ingress",
+    "sw2:eth3:3": "ingress",
+    "sw2:eth3:4": "ingress",
+    "sw2:eth3:5": "ingress",
+    "sw2:eth3:6": "ingress",
+    "sw2:eth4:1": "ingress",
+    "sw2:eth4:2": "ingress",
+    "webserver:eth1:1": "ingress",
+    "webserver:eth1:2": "ingress"
+  },
+  "verification": "provisional_only_no_confirmed_sr_endpoint_execution"
+}

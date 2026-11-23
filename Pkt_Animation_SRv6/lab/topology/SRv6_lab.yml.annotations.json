@@ -1,0 +1,192 @@
+{
+  "freeTextAnnotations": [],
+  "freeShapeAnnotations": [],
+  "trafficRateAnnotations": [],
+  "scriptButtonAnnotations": [],
+  "groupStyleAnnotations": [],
+  "networkNodeAnnotations": [],
+  "nodeAnnotations": [
+    {
+      "id": "edge1",
+      "position": {
+        "x": 260,
+        "y": 200
+      }
+    },
+    {
+      "id": "edge4",
+      "position": {
+        "x": 1620,
+        "y": 200
+      }
+    },
+    {
+      "id": "R2",
+      "position": {
+        "x": 720,
+        "y": 560
+      }
+    },
+    {
+      "id": "R3",
+      "position": {
+        "x": 720,
+        "y": 240
+      }
+    },
+    {
+      "id": "R7",
+      "position": {
+        "x": 720,
+        "y": -40
+      }
+    },
+    {
+      "id": "R1",
+      "position": {
+        "x": 500,
+        "y": 460
+      }
+    },
+    {
+      "id": "R4",
+      "position": {
+        "x": 540,
+        "y": 20
+      }
+    },
+    {
+      "id": "R5",
+      "position": {
+        "x": 1180,
+        "y": 520
+      }
+    },
+    {
+      "id": "R6",
+      "position": {
+        "x": 1160,
+        "y": 320
+      }
+    },
+    {
+      "id": "R8",
+      "position": {
+        "x": 1140,
+        "y": 80
+      }
+    },
+    {
+      "id": "R9",
+      "position": {
+        "x": 1140,
+        "y": -140
+      }
+    },
+    {
+      "id": "firewall",
+      "position": {
+        "x": 1380,
+        "y": 200
+      }
+    },
+    {
+      "id": "ids1",
+      "position": {
+        "x": 420,
+        "y": 200
+      }
+    },
+    {
+      "id": "client1",
+      "position": {
+        "x": 20,
+        "y": -480
+      }
+    },
+    {
+      "id": "client2",
+      "position": {
+        "x": 240,
+        "y": -500
+      }
+    },
+    {
+      "id": "client3",
+      "position": {
+        "x": 540,
+        "y": -500
+      }
+    },
+    {
+      "id": "webserver",
+      "position": {
+        "x": 1820,
+        "y": 780
+      }
+    },
+    {
+      "id": "backup-server",
+      "position": {
+        "x": 1380,
+        "y": 800
+      }
+    },
+    {
+      "id": "cloudserver",
+      "position": {
+        "x": 1620,
+        "y": 800
+      }
+    },
+    {
+      "id": "ce1",
+      "position": {
+        "x": 260,
+        "y": 40
+      }
+    },
+    {
+      "id": "ce2",
+      "position": {
+        "x": 1620,
+        "y": 360
+      }
+    },
+    {
+      "id": "sw1",
+      "position": {
+        "x": 260,
+        "y": -140
+      }
+    },
+    {
+      "id": "sw2",
+      "position": {
+        "x": 1620,
+        "y": 560
+      }
+    }
+  ],
+  "edgeAnnotations": [],
+  "aliasEndpointAnnotations": [],
+  "viewerSettings": {
+    "nodeStyle": "boxed",
+    "style": "default",
+    "linkLabelMode": "show-all",
+    "lastNonTelemetryLinkLabelMode": "show-all",
+    "nodeBoxSpacing": "narrow",
+    "linkStyle": "straight",
+    "mgmtNetworkBadge": "hover",
+    "showNodeCpu": false,
+    "telemetryNodeSizePx": 40,
+    "telemetryInterfaceSizePercent": 100,
+    "showRateLabels": false,
+    "autoCreateTrafficRateAnnotations": false,
+    "animateTraffic": false,
+    "gridLineWidth": 0.5,
+    "gridStyle": "quadratic",
+    "gridColor": "#121314",
+    "gridBgColor": "#ffffff"
+  }
+}

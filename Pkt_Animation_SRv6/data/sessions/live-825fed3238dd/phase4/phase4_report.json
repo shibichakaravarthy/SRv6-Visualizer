@@ -1,0 +1,17 @@
+{
+  "phase": 4,
+  "observations": 128,
+  "candidate_node_events": 18,
+  "journeys": 2,
+  "complete_journeys": 2,
+  "pings": [
+    {
+      "sequence": 1,
+      "status": "replied"
+    }
+  ],
+  "directional_link_crossings": 20,
+  "established_sid_execution_events": 0,
+  "phase3_issues": [],
+  "note": "Five-level evidence is provisional; full SRH parser verification and policy-stage mapping are required before execution proof."
+}

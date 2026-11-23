@@ -1,0 +1,2 @@
+# Live capture uses the root project dependencies. The HTTP server uses stdlib.
+-r ../requirements.txt
