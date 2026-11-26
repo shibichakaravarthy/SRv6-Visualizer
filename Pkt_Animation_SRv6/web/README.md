@@ -8,7 +8,7 @@ packet envelopes, saved evidence replay, and live IPv6 ping capture controls.
 From a terminal:
 
 ```sh
-cd /home/shibi/Networking/Pkt_Animation_SRv6/web/frontend
+cd /home/shibi/Networking/SRv6-Visualizer/Pkt_Animation_SRv6/web/frontend
 npm ci       # first setup, or after dependency changes
 npm start
 ```

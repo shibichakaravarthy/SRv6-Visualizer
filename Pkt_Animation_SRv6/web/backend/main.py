@@ -25,6 +25,33 @@ def contained(root, name):
     return path
 
 
+def relocate(recorded, anchor):
+    """Find a recorded session path again after the project folder was moved.
+
+    Saved reports store absolute paths. If one no longer exists, keep the part
+    after ``data/sessions/`` and look for it under the sessions folder that
+    contains ``anchor``. Callers still check content hashes, so this only finds
+    the candidate; it never vouches for it.
+    """
+    path = Path(recorded)
+    if not recorded or path.exists():
+        return path
+
+    def sessions_index(parts):
+        for i in range(len(parts) - 1, 0, -1):
+            if parts[i - 1:i + 1] == ('data', 'sessions'):
+                return i
+        return None
+
+    old = sessions_index(path.parts)
+    here = Path(anchor).resolve()
+    new = sessions_index(here.parts)
+    if old is None or new is None:
+        return path
+    candidate = Path(*here.parts[:new + 1], *path.parts[old + 1:])
+    return candidate if candidate.exists() else path
+
+
 def read_object(path):
     value = json.loads(path.read_text(encoding='utf-8'))
     if not isinstance(value, dict):
@@ -294,8 +321,8 @@ def build_studio(phase4_dir):
     issues = []
     verified = verify(phase4_dir, issues, ('journeys.json', 'phase4_report.json'))
     journeys = read_object(phase4_dir / 'journeys.json')
-    phase1 = Path(journeys.get('source_phase1', ''))
-    phase3 = Path(journeys.get('source_phase3', ''))
+    phase1 = relocate(journeys.get('source_phase1', ''), phase4_dir)
+    phase3 = relocate(journeys.get('source_phase3', ''), phase4_dir)
     refs = read_document(phase3, 'input_references.json', issues) if phase3.name else {}
     topology = {'lab_name': '', 'collected_at': None, 'nodes': [], 'links': []}
     if phase1.name and matches(phase1, refs.get('phase1_hashes')):

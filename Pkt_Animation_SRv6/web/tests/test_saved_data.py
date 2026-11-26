@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'backend'))
-from main import build_dataset, build_studio, contained, make_view, configuration_files, capture_frames
+from main import build_dataset, build_studio, contained, make_view, configuration_files, capture_frames, relocate
 
 
 def write(folder, name, value):
@@ -184,6 +184,26 @@ class StudioExportTests(unittest.TestCase):
             data = json.loads((p4 / 'journeys.json').read_text()); data['pings'] = [{'sequence': 9}]
             (p4 / 'journeys.json').write_text(json.dumps(data))
             self.assertTrue(any('journeys.json' in i for i in build_studio(p4)['issues']))
+
+
+class RelocateTests(unittest.TestCase):
+    """Recorded absolute paths must still resolve after the project folder moves."""
+
+    def test_moved_project_finds_session_under_current_data(self):
+        with tempfile.TemporaryDirectory() as t:
+            target = Path(t) / 'new' / 'data' / 'sessions' / 'live-x' / 'phase3'
+            target.mkdir(parents=True)
+            anchor = Path(t) / 'new' / 'data' / 'sessions' / 'live-x' / 'phase4'
+            old = '/gone/project/data/sessions/live-x/phase3'
+            self.assertEqual(relocate(old, anchor), target.resolve())
+
+    def test_existing_or_unmatched_paths_are_left_alone(self):
+        with tempfile.TemporaryDirectory() as t:
+            here = Path(t)
+            self.assertEqual(relocate(str(here), here / 'x'), here)
+            self.assertEqual(relocate('/gone/elsewhere/p3', here), Path('/gone/elsewhere/p3'))
+            self.assertEqual(relocate('', here).name, '')
+
 
 if __name__ == '__main__':
     unittest.main()

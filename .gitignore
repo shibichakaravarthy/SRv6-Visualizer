@@ -1,0 +1,41 @@
+# Python environments, bytecode, and tool caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+.coverage.*
+htmlcov/
+
+# Frontend dependencies, builds, and test reports
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+test-results/
+playwright-report/
+npm-debug.log*
+
+# Generated packet captures, reports, and Containerlab runtime state
+/Pkt_Animation_SRv6/data/
+/Pkt_Animation_SRv6/web/backend/data/
+/Pkt_Animation_SRv6/lab/topology/clab-*/
+
+# Local environment settings (keep example files versionable)
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+/.aws/
+
+# Editor and operating-system temporary files
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

@@ -180,17 +180,17 @@ This produces useful intermediate **auditable evidence**, rather than pretending
 
 ## Installation on Ubuntu
 
-Extract `srv6_phase4_evidence.zip`, and copy the `phase4_evidence/` folder to the root of `~/Networking/Pkt_Animation_SRv6`. Copy `tests/test_phase4.py` into the existing `tests/` directory. No new pip dependencies are required for Phase 4 itself.
+Phase 4 lives in `lab/src/phase4.py` and its tests in `tests/test_phase4.py`. No new pip dependencies are required for Phase 4 itself.
 
 ```bash
-cd ~/Networking/Pkt_Animation_SRv6
+cd ~/Networking/SRv6-Visualizer/Pkt_Animation_SRv6
 .venv/bin/python -m unittest discover -s tests -p 'test_phase4.py' -v
 ```
 
 ## Execute (requires Phase 3 outputs)
 
 ```bash
-.venv/bin/python -m phase4_evidence \
+.venv/bin/python lab/src/phase4.py \
   --phase1 data/sessions/phase1 \
   --phase3 data/sessions/phase3-test-001 \
   --output data/sessions/phase4-test-001

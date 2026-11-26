@@ -14,6 +14,33 @@ from pathlib import Path
 import sys
 
 
+def relocate(recorded, anchor):
+    """Find a recorded session path again after the project folder was moved.
+
+    Saved reports store absolute paths. If one no longer exists, keep the part
+    after ``data/sessions/`` and look for it under the sessions folder that
+    contains ``anchor``. Callers still check content hashes, so this only finds
+    the candidate; it never vouches for it.
+    """
+    path = Path(recorded)
+    if not recorded or path.exists():
+        return path
+
+    def sessions_index(parts):
+        for i in range(len(parts) - 1, 0, -1):
+            if parts[i - 1:i + 1] == ('data', 'sessions'):
+                return i
+        return None
+
+    old = sessions_index(path.parts)
+    here = Path(anchor).resolve()
+    new = sessions_index(here.parts)
+    if old is None or new is None:
+        return path
+    candidate = Path(*here.parts[:new + 1], *path.parts[old + 1:])
+    return candidate if candidate.exists() else path
+
+
 def load(path):
     obj = json.loads(path.read_text(encoding='utf-8'))
     if not isinstance(obj, dict):
@@ -797,10 +824,11 @@ def node_roles(topology, state, owners):
     return roles
 
 
-def probe_details(report3):
+def probe_details(report3, phase3=None):
     """Ping command facts from the Phase 2 manifest named by the Phase 3 report, if present."""
     try:
-        manifest = load(Path(report3['phase2']) / 'capture_manifest.json')
+        phase2 = relocate(report3['phase2'], phase3) if phase3 else Path(report3['phase2'])
+        manifest = load(phase2 / 'capture_manifest.json')
     except (KeyError, OSError, ValueError, TypeError):
         return None
     probe = manifest.get('probe') or {}
@@ -809,7 +837,7 @@ def probe_details(report3):
             'output': probe.get('stdout'), 'session_id': manifest.get('session_id')}
 
 
-def build_journeys(observations, topology, state, report3):
+def build_journeys(observations, topology, state, report3, phase3=None):
     macs = mac_by_interface(state)
     owners = node_addresses(state)
     roles = node_roles(topology, state, owners)
@@ -843,7 +871,7 @@ def build_journeys(observations, topology, state, report3):
             entry['status'] = 'no_reply_captured'
         else:
             entry['status'] = 'request_not_captured'
-    probe = probe_details(report3)
+    probe = probe_details(report3, phase3)
     if probe and isinstance(probe.get('count'), int):
         known = {e['sequence'] for e in pings.values()}
         for seq in range(1, probe['count'] + 1):
@@ -894,7 +922,7 @@ def default_phase1(phase3):
     recorded = load(phase3 / 'phase3_report.json').get('phase1')
     if not recorded:
         raise ValueError('Phase 3 report does not name its Phase 1 snapshot; pass --phase1')
-    return Path(recorded)
+    return relocate(recorded, phase3)
 
 
 def reconstruct(phase1, phase3, output):
@@ -939,7 +967,7 @@ def reconstruct(phase1, phase3, output):
               'verification': 'provisional_only_no_confirmed_sr_endpoint_execution'}
     output.mkdir(parents=True)
     (output / 'evidence.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
-    journeys = build_journeys(observations, topology, state, report3)
+    journeys = build_journeys(observations, topology, state, report3, phase3)
     journeys.update({'created_at': result['created_at'], 'session_id': report3.get('session_id'),
                      'source_phase1': str(phase1.resolve()), 'source_phase3': str(phase3.resolve()),
                      'phase3_status': report3.get('status'), 'phase3_issue_count': len(report3.get('issues', []))})
