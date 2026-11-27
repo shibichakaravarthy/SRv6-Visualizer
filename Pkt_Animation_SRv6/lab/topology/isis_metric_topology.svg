@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1810" height="800" viewBox="0 0 1810 800" font-family="Helvetica,Arial,sans-serif">
+<rect width="1810" height="800" fill="#ffffff"/>
+<text x="30" y="40" font-size="24" font-weight="700" fill="#202124">SRv6 lab: IS-IS L2 topology (instance CORE, wide metrics)</text>
+<text x="30" y="66" font-size="15" fill="#5f6368">Link labels are IS-IS level-2 metrics (the same in both directions). Highlighted: lowest-cost ce1 → ce2 path, total 80.</text>
+<line x1="60" y1="300" x2="170" y2="400" stroke="#bdc1c6" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="60" y1="400" x2="170" y2="400" stroke="#bdc1c6" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="60" y1="500" x2="170" y2="400" stroke="#bdc1c6" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="170" y1="400" x2="285" y2="400" stroke="#bdc1c6" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="285" y1="400" x2="400" y2="400" stroke="#e37400" stroke-width="5" stroke-linecap="round"/>
+<line x1="400" y1="400" x2="515" y2="400" stroke="#e37400" stroke-width="5" stroke-linecap="round"/>
+<line x1="515" y1="400" x2="660" y2="240" stroke="#80868b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="515" y1="400" x2="660" y2="560" stroke="#e37400" stroke-width="5" stroke-linecap="round"/>
+<line x1="660" y1="240" x2="880" y2="170" stroke="#80868b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="660" y1="240" x2="880" y2="400" stroke="#80868b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="660" y1="240" x2="880" y2="630" stroke="#80868b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="660" y1="560" x2="880" y2="170" stroke="#e37400" stroke-width="5" stroke-linecap="round"/>
+<line x1="660" y1="560" x2="880" y2="400" stroke="#80868b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="660" y1="560" x2="880" y2="630" stroke="#80868b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="880" y1="170" x2="1110" y2="110" stroke="#80868b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="880" y1="170" x2="1110" y2="310" stroke="#e37400" stroke-width="5" stroke-linecap="round"/>
+<line x1="880" y1="170" x2="1110" y2="490" stroke="#80868b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="880" y1="170" x2="1110" y2="690" stroke="#80868b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="880" y1="400" x2="1110" y2="110" stroke="#80868b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="880" y1="400" x2="1110" y2="310" stroke="#80868b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="880" y1="400" x2="1110" y2="490" stroke="#80868b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="880" y1="400" x2="1110" y2="690" stroke="#80868b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="880" y1="630" x2="1110" y2="110" stroke="#80868b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="880" y1="630" x2="1110" y2="310" stroke="#80868b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="880" y1="630" x2="1110" y2="490" stroke="#80868b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="880" y1="630" x2="1110" y2="690" stroke="#80868b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1110" y1="310" x2="1290" y2="400" stroke="#e37400" stroke-width="5" stroke-linecap="round"/>
+<line x1="1110" y1="490" x2="1290" y2="400" stroke="#80868b" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1290" y1="400" x2="1405" y2="400" stroke="#e37400" stroke-width="5" stroke-linecap="round"/>
+<line x1="1405" y1="400" x2="1520" y2="400" stroke="#e37400" stroke-width="5" stroke-linecap="round"/>
+<line x1="1520" y1="400" x2="1635" y2="400" stroke="#bdc1c6" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="1635" y1="400" x2="1745" y2="300" stroke="#bdc1c6" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="1635" y1="400" x2="1745" y2="400" stroke="#bdc1c6" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="1635" y1="400" x2="1745" y2="500" stroke="#bdc1c6" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="12" y="286" width="96" height="28" rx="5" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.2"/>
+<text x="60" y="305" font-size="12.5" text-anchor="middle" fill="#3c4043">client1</text>
+<rect x="12" y="386" width="96" height="28" rx="5" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.2"/>
+<text x="60" y="405" font-size="12.5" text-anchor="middle" fill="#3c4043">client2</text>
+<rect x="12" y="486" width="96" height="28" rx="5" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.2"/>
+<text x="60" y="505" font-size="12.5" text-anchor="middle" fill="#3c4043">client3</text>
+<rect x="142" y="384" width="56" height="32" rx="4" fill="#f1f3f4" stroke="#5f6368" stroke-width="1.5"/>
+<text x="170" y="405" font-size="13" text-anchor="middle" fill="#3c4043">sw1</text>
+<circle cx="285" cy="400" r="32" fill="#fef7e0" stroke="#e37400" stroke-width="3"/>
+<text x="285" y="405" font-size="12.5" font-weight="700" text-anchor="middle" fill="#202124">ce1</text>
+<circle cx="400" cy="400" r="32" fill="#e6f4ea" stroke="#e37400" stroke-width="3"/>
+<text x="400" y="405" font-size="12.5" font-weight="700" text-anchor="middle" fill="#202124">edge1</text>
+<circle cx="515" cy="400" r="32" fill="#fce8e6" stroke="#e37400" stroke-width="3"/>
+<text x="515" y="405" font-size="12.5" font-weight="700" text-anchor="middle" fill="#202124">ids1</text>
+<circle cx="660" cy="240" r="30" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+<text x="660" y="245" font-size="15" font-weight="700" text-anchor="middle" fill="#202124">R1</text>
+<circle cx="660" cy="560" r="30" fill="#e8f0fe" stroke="#e37400" stroke-width="3"/>
+<text x="660" y="565" font-size="15" font-weight="700" text-anchor="middle" fill="#202124">R4</text>
+<circle cx="880" cy="170" r="30" fill="#e8f0fe" stroke="#e37400" stroke-width="3"/>
+<text x="880" y="175" font-size="15" font-weight="700" text-anchor="middle" fill="#202124">R2</text>
+<circle cx="880" cy="400" r="30" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+<text x="880" y="405" font-size="15" font-weight="700" text-anchor="middle" fill="#202124">R3</text>
+<circle cx="880" cy="630" r="30" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+<text x="880" y="635" font-size="15" font-weight="700" text-anchor="middle" fill="#202124">R7</text>
+<circle cx="1110" cy="110" r="30" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+<text x="1110" y="115" font-size="15" font-weight="700" text-anchor="middle" fill="#202124">R5</text>
+<circle cx="1110" cy="310" r="30" fill="#e8f0fe" stroke="#e37400" stroke-width="3"/>
+<text x="1110" y="315" font-size="15" font-weight="700" text-anchor="middle" fill="#202124">R6</text>
+<circle cx="1110" cy="490" r="30" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+<text x="1110" y="495" font-size="15" font-weight="700" text-anchor="middle" fill="#202124">R8</text>
+<circle cx="1110" cy="690" r="30" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+<text x="1110" y="695" font-size="15" font-weight="700" text-anchor="middle" fill="#202124">R9</text>
+<circle cx="1290" cy="400" r="32" fill="#fce8e6" stroke="#e37400" stroke-width="3"/>
+<text x="1290" y="405" font-size="12.5" font-weight="700" text-anchor="middle" fill="#202124">firewall</text>
+<circle cx="1405" cy="400" r="32" fill="#e6f4ea" stroke="#e37400" stroke-width="3"/>
+<text x="1405" y="405" font-size="12.5" font-weight="700" text-anchor="middle" fill="#202124">edge4</text>
+<circle cx="1520" cy="400" r="32" fill="#fef7e0" stroke="#e37400" stroke-width="3"/>
+<text x="1520" y="405" font-size="12.5" font-weight="700" text-anchor="middle" fill="#202124">ce2</text>
+<rect x="1607" y="384" width="56" height="32" rx="4" fill="#f1f3f4" stroke="#5f6368" stroke-width="1.5"/>
+<text x="1635" y="405" font-size="13" text-anchor="middle" fill="#3c4043">sw2</text>
+<rect x="1697" y="286" width="96" height="28" rx="5" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.2"/>
+<text x="1745" y="305" font-size="12.5" text-anchor="middle" fill="#3c4043">webserver</text>
+<rect x="1697" y="386" width="96" height="28" rx="5" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.2"/>
+<text x="1745" y="405" font-size="12.5" text-anchor="middle" fill="#3c4043">backup-server</text>
+<rect x="1697" y="486" width="96" height="28" rx="5" fill="#ffffff" stroke="#9aa0a6" stroke-width="1.2"/>
+<text x="1745" y="505" font-size="12.5" text-anchor="middle" fill="#3c4043">cloudserver</text>
+<rect x="329.5" y="389.0" width="26" height="22" rx="11" fill="#e37400" stroke="#e37400" stroke-width="1.2"/>
+<text x="342.5" y="404.5" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">10</text>
+<rect x="444.5" y="389.0" width="26" height="22" rx="11" fill="#e37400" stroke="#e37400" stroke-width="1.2"/>
+<text x="457.5" y="404.5" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">10</text>
+<rect x="574.5" y="309.0" width="26" height="22" rx="11" fill="#ffffff" stroke="#5f6368" stroke-width="1.2"/>
+<text x="587.5" y="324.5" font-size="13" font-weight="700" text-anchor="middle" fill="#202124">20</text>
+<rect x="574.5" y="469.0" width="26" height="22" rx="11" fill="#e37400" stroke="#e37400" stroke-width="1.2"/>
+<text x="587.5" y="484.5" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">10</text>
+<rect x="757.0" y="194.0" width="26" height="22" rx="11" fill="#ffffff" stroke="#5f6368" stroke-width="1.2"/>
+<text x="770.0" y="209.5" font-size="13" font-weight="700" text-anchor="middle" fill="#202124">32</text>
+<rect x="713.0" y="277.0" width="26" height="22" rx="11" fill="#ffffff" stroke="#5f6368" stroke-width="1.2"/>
+<text x="726.0" y="292.5" font-size="13" font-weight="700" text-anchor="middle" fill="#202124">33</text>
+<rect x="695.4" y="314.8" width="26" height="22" rx="11" fill="#ffffff" stroke="#5f6368" stroke-width="1.2"/>
+<text x="708.4" y="330.3" font-size="13" font-weight="700" text-anchor="middle" fill="#202124">21</text>
+<rect x="695.4" y="463.2" width="26" height="22" rx="11" fill="#e37400" stroke="#e37400" stroke-width="1.2"/>
+<text x="708.4" y="478.7" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">10</text>
+<rect x="713.0" y="501.0" width="26" height="22" rx="11" fill="#ffffff" stroke="#5f6368" stroke-width="1.2"/>
+<text x="726.0" y="516.5" font-size="13" font-weight="700" text-anchor="middle" fill="#202124">37</text>
+<rect x="757.0" y="584.0" width="26" height="22" rx="11" fill="#ffffff" stroke="#5f6368" stroke-width="1.2"/>
+<text x="770.0" y="599.5" font-size="13" font-weight="700" text-anchor="middle" fill="#202124">41</text>
+<rect x="982.0" y="129.0" width="26" height="22" rx="11" fill="#ffffff" stroke="#5f6368" stroke-width="1.2"/>
+<text x="995.0" y="144.5" font-size="13" font-weight="700" text-anchor="middle" fill="#202124">43</text>
+<rect x="936.0" y="201.0" width="26" height="22" rx="11" fill="#e37400" stroke="#e37400" stroke-width="1.2"/>
+<text x="949.0" y="216.5" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">10</text>
+<rect x="970.5" y="303.0" width="26" height="22" rx="11" fill="#ffffff" stroke="#5f6368" stroke-width="1.2"/>
+<text x="983.5" y="318.5" font-size="13" font-weight="700" text-anchor="middle" fill="#202124">67</text>
+<rect x="913.0" y="263.0" width="26" height="22" rx="11" fill="#ffffff" stroke="#5f6368" stroke-width="1.2"/>
+<text x="926.0" y="278.5" font-size="13" font-weight="700" text-anchor="middle" fill="#202124">73</text>
+<rect x="1032.6" y="180.20000000000002" width="26" height="22" rx="11" fill="#ffffff" stroke="#5f6368" stroke-width="1.2"/>
+<text x="1045.6" y="195.70000000000002" font-size="13" font-weight="700" text-anchor="middle" fill="#202124">47</text>
+<rect x="1032.6" y="324.2" width="26" height="22" rx="11" fill="#ffffff" stroke="#5f6368" stroke-width="1.2"/>
+<text x="1045.6" y="339.7" font-size="13" font-weight="700" text-anchor="middle" fill="#202124">59</text>
+<rect x="1032.6" y="453.8" width="26" height="22" rx="11" fill="#ffffff" stroke="#5f6368" stroke-width="1.2"/>
+<text x="1045.6" y="469.3" font-size="13" font-weight="700" text-anchor="middle" fill="#202124">71</text>
+<rect x="1032.6" y="597.8" width="26" height="22" rx="11" fill="#ffffff" stroke="#5f6368" stroke-width="1.2"/>
+<text x="1045.6" y="613.3" font-size="13" font-weight="700" text-anchor="middle" fill="#202124">79</text>
+<rect x="913.0" y="515.0" width="26" height="22" rx="11" fill="#ffffff" stroke="#5f6368" stroke-width="1.2"/>
+<text x="926.0" y="530.5" font-size="13" font-weight="700" text-anchor="middle" fill="#202124">53</text>
+<rect x="970.5" y="475.0" width="26" height="22" rx="11" fill="#ffffff" stroke="#5f6368" stroke-width="1.2"/>
+<text x="983.5" y="490.5" font-size="13" font-weight="700" text-anchor="middle" fill="#202124">61</text>
+<rect x="936.0" y="577.0" width="26" height="22" rx="11" fill="#ffffff" stroke="#5f6368" stroke-width="1.2"/>
+<text x="949.0" y="592.5" font-size="13" font-weight="700" text-anchor="middle" fill="#202124">20</text>
+<rect x="982.0" y="649.0" width="26" height="22" rx="11" fill="#ffffff" stroke="#5f6368" stroke-width="1.2"/>
+<text x="995.0" y="664.5" font-size="13" font-weight="700" text-anchor="middle" fill="#202124">83</text>
+<rect x="1187.0" y="344.0" width="26" height="22" rx="11" fill="#e37400" stroke="#e37400" stroke-width="1.2"/>
+<text x="1200.0" y="359.5" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">10</text>
+<rect x="1187.0" y="434.0" width="26" height="22" rx="11" fill="#ffffff" stroke="#5f6368" stroke-width="1.2"/>
+<text x="1200.0" y="449.5" font-size="13" font-weight="700" text-anchor="middle" fill="#202124">22</text>
+<rect x="1334.5" y="389.0" width="26" height="22" rx="11" fill="#e37400" stroke="#e37400" stroke-width="1.2"/>
+<text x="1347.5" y="404.5" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">10</text>
+<rect x="1449.5" y="389.0" width="26" height="22" rx="11" fill="#e37400" stroke="#e37400" stroke-width="1.2"/>
+<text x="1462.5" y="404.5" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">10</text>
+<circle cx="39" cy="752" r="9" fill="#e8f0fe" stroke="#1a73e8" stroke-width="2"/>
+<text x="55" y="757" font-size="13.5" fill="#3c4043">SRv6 core router</text>
+<circle cx="186.2" cy="752" r="9" fill="#e6f4ea" stroke="#188038" stroke-width="2"/>
+<text x="202.2" y="757" font-size="13.5" fill="#3c4043">PE / edge</text>
+<circle cx="286.5" cy="752" r="9" fill="#fce8e6" stroke="#d93025" stroke-width="2"/>
+<text x="302.5" y="757" font-size="13.5" fill="#3c4043">Service node (IDS / firewall)</text>
+<circle cx="520.8" cy="752" r="9" fill="#fef7e0" stroke="#b06000" stroke-width="2"/>
+<text x="536.8" y="757" font-size="13.5" fill="#3c4043">CE (IS-IS, host LAN passive)</text>
+<circle cx="748.4" cy="752" r="9" fill="#f1f3f4" stroke="#5f6368" stroke-width="2"/>
+<text x="764.4" y="757" font-size="13.5" fill="#3c4043">L2 switch / hosts (no IS-IS)</text>
+<line x1="967.0" y1="752" x2="1007.0" y2="752" stroke="#e37400" stroke-width="5" stroke-linecap="round"/>
+<text x="1017.0" y="757" font-size="13.5" fill="#3c4043">Best path: ce1 → edge1 → ids1 → R4 → R2 → R6 → firewall → edge4 → ce2 = 80</text>
+</svg>
