@@ -12,6 +12,7 @@ import json
 import subprocess
 import sys
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -25,6 +26,10 @@ else:
     from phase2 import PROJECT_ROOT, inspect_pcap
 
 SESSIONS_DIR = PROJECT_ROOT / "data" / "sessions"
+
+# TShark (the independent second reader) runs once per PCAP; files are independent, so
+# up to this many run at the same time. Results are still used in capture-plan order.
+TSHARK_WORKERS = 8
 
 
 def sha256(path: Path) -> str:
@@ -576,6 +581,14 @@ def parse_session(
     by_point = {(x["node"], x["interface"]): x for x in plan["capture_points"]}
     observations = []
     capture_records = []
+    pool = ThreadPoolExecutor(max_workers=TSHARK_WORKERS)
+    tshark_jobs = {}
+    for record in manifest["capture_points"]:
+        rel = record.get("file")
+        if rel and (record["node"], record["interface"]) in by_point:
+            pcap = resolve_inside(phase2, rel)
+            if pcap.is_file():
+                tshark_jobs[pcap] = pool.submit(tshark_rows, pcap)
     for record in manifest["capture_points"]:
         key = (record["node"], record["interface"])
         if key not in by_point:
@@ -622,7 +635,8 @@ def parse_session(
                         ob["input_integrity"] = input_integrity
                         ob["reader_agreement"] = False
                         parsed.append(ob)
-            cross = compare_readers(parsed, tshark_rows(pcap))
+            # .result() re-raises a TShark failure here, inside this capture's try.
+            cross = compare_readers(parsed, tshark_jobs[pcap].result())
             capture["reader_mismatches"] = cross
             capture["status"] = (
                 "verified_outer_ipv6" if not cross else "reader_disagreement"
@@ -638,6 +652,7 @@ def parse_session(
         capture["observations"] = len(parsed)
         observations.extend(parsed)
         capture_records.append(capture)
+    pool.shutdown(cancel_futures=True)
     linked = correlate(observations, topology)
     output.mkdir(parents=True, exist_ok=True)
     replace_bytes(

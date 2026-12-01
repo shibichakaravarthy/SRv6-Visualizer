@@ -248,6 +248,53 @@ class PacketRegressionTests(unittest.TestCase):
             self.assertFalse(ob["reader_agreement"])
             self.assertTrue((root / "out/manifest.json").exists())
 
+    def test_parallel_tshark_failure_stays_with_its_capture(self):
+        """TShark runs in parallel (audit perf); one failing file must not affect another."""
+        from scapy.utils import wrpcap
+
+        from lab.src.phase3 import parse_session, tshark_rows
+
+        with tempfile.TemporaryDirectory() as t:
+            root = Path(t)
+            p1, p2 = root / "p1", root / "p2"
+            p1.mkdir()
+            p2.mkdir()
+            (p1 / "topology.json").write_text(json.dumps(TOPO))
+            (p1 / "network_state.json").write_text("{}")
+            points = []
+            for node in ("a", "b"):
+                point = {"node": node, "interface": "eth1", "file": f"{node}.pcap"}
+                wrpcap(str(p2 / point["file"]), self.packet())
+                point["sha256"] = sha256(p2 / point["file"])
+                points.append(point)
+            (p2 / "capture_plan.json").write_text(
+                json.dumps({"capture_points": points})
+            )
+            (p2 / "capture_manifest.json").write_text(
+                json.dumps(
+                    {
+                        "status": "captured_unverified",
+                        "session_id": "s",
+                        "capture_points": points,
+                        "phase1_hashes": {p.name: sha256(p) for p in p1.iterdir()},
+                    }
+                )
+            )
+            (p2 / "manifest.json").write_text(
+                json.dumps({"files": {p.name: sha256(p) for p in p2.iterdir()}})
+            )
+
+            def reader(pcap):
+                if pcap.name == "b.pcap":
+                    raise RuntimeError("TShark parse failed: b")
+                return tshark_rows(pcap)
+
+            with patch("lab.src.phase3.tshark_rows", side_effect=reader):
+                report = parse_session(p1, p2, root / "out")
+            status = {c["node"]: c["status"] for c in report["captures"]}
+            self.assertEqual(status, {"a": "verified_outer_ipv6", "b": "parse_error"})
+            self.assertEqual(report["observations"], 2)
+
 
 class IntegrationRegressionTests(unittest.TestCase):
     def test_extra_tshark_frame_is_disagreement(self):
