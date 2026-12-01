@@ -294,3 +294,13 @@ class PollingPayloadTests(unittest.TestCase):
             self.assertEqual(server.job_snapshot(), {"stage": "idle", "busy": False})
         with patch.object(server, "job", {"id": "j", "stage": "capture"}):
             self.assertNotIn("dataset_ready", server.job_snapshot())
+
+
+class RequestValidationTests(unittest.TestCase):
+    def test_invalid_destination_message_is_plain(self):
+        for bad in ("not-an-ip", "", "10.0.0.1", 42):
+            with self.assertRaises(ValueError) as caught:
+                server.validate_request({"source": "R1", "destination": bad}, {"R1"})
+            self.assertEqual(
+                str(caught.exception), "Enter a valid IPv6 destination address."
+            )

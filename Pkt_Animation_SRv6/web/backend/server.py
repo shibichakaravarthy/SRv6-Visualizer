@@ -237,8 +237,14 @@ def validate_request(body, nodes):
     source = body.get("source")
     if not isinstance(source, str) or source not in nodes:
         raise ValueError("Select a known lab source node.")
-    destination = str(ipaddress.IPv6Address(body.get("destination", "")))
-    address = ipaddress.IPv6Address(destination)
+    raw = body.get("destination")
+    try:
+        if not isinstance(raw, str):  # IPv6Address(42) would silently mean ::2a
+            raise ValueError
+        address = ipaddress.IPv6Address(raw)
+    except ValueError:
+        raise ValueError("Enter a valid IPv6 destination address.") from None
+    destination = str(address)
     if (
         address.is_multicast
         or address.is_unspecified
