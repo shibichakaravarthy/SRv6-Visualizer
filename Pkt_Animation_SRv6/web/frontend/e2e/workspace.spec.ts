@@ -177,6 +177,27 @@ test('a completed live ping replaces the replay with its own journeys', async ({
   await expect(page.getByRole('button', {name: 'Ping', exact: true})).toBeEnabled();
 });
 
+test('a finished job is polled without its dataset, which is fetched once (audit M6)', async ({page}) => {
+  const live = structuredClone(studio);
+  live.journeys.pings = live.journeys.pings.slice(0, 1);
+  let job: any = {id: 'job-2', stage: 'capture', busy: true, message: 'capturing'};
+  let fullRequests = 0;
+  await page.route(/\/api\/job(\?.*)?$/, route => {
+    if (new URL(route.request().url()).searchParams.get('full') === '1') {
+      fullRequests++;
+      return route.fulfill({json: {...job, dataset: live}});
+    }
+    return route.fulfill({json: job});
+  });
+  await page.route('**/api/studio', route => route.fulfill({json: studio}));
+  await page.goto('/');
+  await expect(page.getByRole('tab', {name: /^Ping #/})).toHaveCount(studio.journeys.pings.length);
+  job = {id: 'job-2', stage: 'complete', busy: false, dataset_ready: true, message: 'done'};
+  await expect(page.getByRole('tab', {name: /^Ping #/})).toHaveCount(1);
+  await page.waitForTimeout(3500);   // two more polls: the dataset must not be fetched again
+  expect(fullRequests).toBe(1);
+});
+
 test('a job that finished before the page opened does not replace the newest saved capture', async ({page}) => {
   const old = structuredClone(studio);
   old.journeys.pings = old.journeys.pings.slice(0, 1);

@@ -8,7 +8,7 @@ import sys
 import threading
 import uuid
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from main import ROOT, build_studio, latest_phase4, make_view
 
@@ -166,6 +166,20 @@ def routing_evidence(view):
     return checks, signatures
 
 
+def job_snapshot(full=False):
+    """The job state for polling. The finished dataset (hundreds of KB) is sent only on
+    request (?full=1), so the 1.5 s poll stays small; dataset_ready tells the page to ask."""
+    with lock:
+        if job is None:
+            return {"stage": "idle", "busy": False}
+        if full or "dataset" not in job:
+            return dict(job)
+        return {
+            **{k: v for k, v in job.items() if k != "dataset"},
+            "dataset_ready": True,
+        }
+
+
 def evidence_problems(p2, p3):
     """Short, specific reasons why a capture gave limited or no journeys."""
     reasons = []
@@ -267,7 +281,7 @@ def run_job(source, destination, count, identifier):
             state = json.loads((p1 / "network_state.json").read_text())
             view = make_view(topology, state)
             checks, signature = routing_evidence(view)
-            update(checks=checks, view=view)
+            update(checks=checks)
             if checks and all(c["ready"] for c in checks) and signature == previous:
                 stable = True
                 break
@@ -398,10 +412,11 @@ class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         if not self.valid_host():
             return self.reply(403, {"error": "Local access only."})
-        path = urlsplit(self.path).path
+        url = urlsplit(self.path)
+        path = url.path
         if path == "/api/job":
-            with lock:
-                return self.reply(200, job or {"stage": "idle", "busy": False})
+            full = parse_qs(url.query).get("full") == ["1"]
+            return self.reply(200, job_snapshot(full))
         if path == "/api/health":
             return self.reply(200, {"live": True})
         if path == "/api/studio":

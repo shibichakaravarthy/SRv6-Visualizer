@@ -142,3 +142,70 @@ class MappingRegressionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ParallelCollectionTests(unittest.TestCase):
+    """Bounded parallel collection keeps topology order and per-node results (audit M3)."""
+
+    def test_parallel_results_match_sequential_and_keep_order(self):
+        import threading
+        import time
+
+        nodes = [f"r{i}" for i in range(12)]
+        topo_text = "name: lab\ntopology:\n  nodes:\n" + "".join(
+            f"    {n}: {{kind: linux}}\n" for n in nodes
+        )
+        containers = {
+            f"clab-lab-{n}": {
+                "name": f"clab-lab-{n}",
+                "labels": {"clab-node-name": n, "clab-topo-name": "lab"},
+                "running": True,
+                "id": n,
+            }
+            for n in nodes
+        }
+        active, peak = [0], [0]
+        lock = threading.Lock()
+
+        def collect(container):
+            with lock:
+                active[0] += 1
+                peak[0] = max(peak[0], active[0])
+            # Later nodes finish first, to expose any order dependence.
+            time.sleep(0.002 * (20 - int(container.rsplit("r", 1)[1])))
+            with lock:
+                active[0] -= 1
+            return {"container": container, "results": {}}
+
+        outputs = {}
+        with tempfile.TemporaryDirectory() as t:
+            root = Path(t)
+            (root / "lab.yml").write_text(topo_text)
+            for workers in (1, 4):
+                with (
+                    patch(
+                        "lab.src.phase1.list_running_containers",
+                        return_value=(containers, {"status": "ok"}),
+                    ),
+                    patch("lab.src.phase1.collect_router", side_effect=collect),
+                ):
+                    phase1(
+                        root / "lab.yml",
+                        root,
+                        root,
+                        root / f"w{workers}",
+                        False,
+                        workers,
+                    )
+                outputs[workers] = json.loads(
+                    (root / f"w{workers}" / "network_state.json").read_text()
+                )["nodes"]
+                if workers == 4:
+                    self.assertLessEqual(peak[0], 4)
+                    self.assertGreater(peak[0], 1)
+                peak[0] = 0
+        self.assertEqual(list(outputs[4]), nodes)
+        self.assertEqual(outputs[1], outputs[4])
+        self.assertEqual(
+            outputs[4]["r7"]["installed_state"]["container"], "clab-lab-r7"
+        )

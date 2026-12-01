@@ -164,6 +164,10 @@ class LiveServerTests(unittest.TestCase):
         assert server.job is not None
         return calls, server.job
 
+    def test_job_does_not_carry_the_full_routing_view(self):
+        _, result = self.run_pipeline()
+        self.assertNotIn("view", result)
+
     def test_unready_routing_never_sends_ping(self):
         calls, result = self.run_pipeline(ready=False)
         self.assertEqual(calls, [1, 1, 1])
@@ -269,3 +273,24 @@ class LabNodesTests(unittest.TestCase):
         ):
             server.lab_nodes()
         self.assertIn("PyYAML", str(caught.exception))
+
+
+class PollingPayloadTests(unittest.TestCase):
+    """The 1.5 s poll must not resend the finished dataset (audit M6)."""
+
+    def test_dataset_only_on_request(self):
+        dataset = {"journeys": {"journeys": [1] * 1000}}
+        with patch.object(
+            server, "job", {"id": "j", "stage": "complete", "dataset": dataset}
+        ):
+            light = server.job_snapshot()
+            full = server.job_snapshot(full=True)
+        self.assertNotIn("dataset", light)
+        self.assertTrue(light["dataset_ready"])
+        self.assertEqual(full["dataset"], dataset)
+
+    def test_idle_and_running_jobs(self):
+        with patch.object(server, "job", None):
+            self.assertEqual(server.job_snapshot(), {"stage": "idle", "busy": False})
+        with patch.object(server, "job", {"id": "j", "stage": "capture"}):
+            self.assertNotIn("dataset_ready", server.job_snapshot())

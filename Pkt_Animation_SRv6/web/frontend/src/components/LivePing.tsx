@@ -30,7 +30,12 @@ export function LivePing({devices, onResult}: {devices: Device[]; onResult: (dat
         // A job that had already finished before this page opened is only remembered: the page
         // loads the newest saved capture from /api/studio instead. Jobs finishing later are loaded.
         if (loaded === undefined) setLoaded(next.stage === 'complete' ? next.id : null);
-        else if (next.stage === 'complete' && next.dataset && next.id !== loaded) {setLoaded(next.id); onResult(next.dataset);}
+        else if (next.stage === 'complete' && next.id !== loaded && (next.dataset || next.dataset_ready)) {
+          // The poll omits the large finished dataset; fetch it once for this job.
+          const dataset = next.dataset ?? await (await fetch('/api/job?full=1')).json().then((j: Json) => j.id === next.id ? j.dataset : null);
+          if (cancelled || !dataset) return;
+          setLoaded(next.id); onResult(dataset);
+        }
       } catch {if (!cancelled) setAvailable(false);}
     };
     void poll();

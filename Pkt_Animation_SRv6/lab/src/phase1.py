@@ -8,6 +8,7 @@ import json
 import os
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -68,6 +69,10 @@ JSON_COMMANDS = {
     "frr_isis_neighbors": ["vtysh", "-c", "show isis neighbor json"],
     "frr_isis_database": ["vtysh", "-c", "show isis database json"],
 }
+
+# How many router containers are queried at the same time. Each node's commands still
+# run one after another; nodes are independent, so their order does not matter.
+MAX_PARALLEL_NODES = 8
 
 # Commands that print a single value (not JSON).
 VALUE_COMMANDS = {
@@ -482,7 +487,12 @@ def collect_router(container):
 
 
 def run_phase1(
-    topology_path, configs_folder, deployment_folder, output_folder, offline
+    topology_path,
+    configs_folder,
+    deployment_folder,
+    output_folder,
+    offline,
+    workers=MAX_PARALLEL_NODES,
 ):
     repo_root = str(topology_path.resolve().parent.parent.parent)
 
@@ -496,18 +506,28 @@ def run_phase1(
         containers, docker_status = list_running_containers()
 
     network_state = {"collected_at": utc_now(), "docker": docker_status, "nodes": {}}
-    matched = 0
     for node in topology_data["nodes"]:
         logical_id = node["id"]
         if docker_status["status"] == "ok":
             mapping = map_node(logical_id, topology_data["lab_name"], containers)
         else:
             mapping = {"status": "unavailable"}
-        entry = {"mapping": mapping}
-        if mapping["status"] == "matched":
-            matched = matched + 1
-            entry["installed_state"] = collect_router(mapping["container"])
-        network_state["nodes"][logical_id] = entry
+        network_state["nodes"][logical_id] = {"mapping": mapping}
+
+    # Query matched containers in parallel (bounded). Results are written back into the
+    # dictionary built above, so the saved file keeps the topology's node order.
+    matched_nodes = [
+        entry
+        for entry in network_state["nodes"].values()
+        if entry["mapping"]["status"] == "matched"
+    ]
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        states = pool.map(
+            collect_router, [e["mapping"]["container"] for e in matched_nodes]
+        )
+        for entry, installed in zip(matched_nodes, states, strict=True):
+            entry["installed_state"] = installed
+    matched = len(matched_nodes)
 
     # No packet capture happens in Phase 1, so no execution claims are made.
     report = {
@@ -563,6 +583,12 @@ def main():
     parser.add_argument("--deployment", type=Path, default=DEPLOYMENT_DIR)
     parser.add_argument("--output", type=Path, default=OUTPUT_DIR)
     parser.add_argument("--offline", action="store_true", help="Skip Docker collection")
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=MAX_PARALLEL_NODES,
+        help=f"Containers queried in parallel (default {MAX_PARALLEL_NODES}; 1 = sequential)",
+    )
 
     args = parser.parse_args()
 
@@ -573,6 +599,7 @@ def main():
             deployment_folder=args.deployment,
             output_folder=args.output,
             offline=args.offline,
+            workers=args.workers,
         )
 
     except (OSError, ValueError, yaml.YAMLError) as error:
