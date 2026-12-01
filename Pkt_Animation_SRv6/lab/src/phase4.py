@@ -714,8 +714,8 @@ def classify_visit(node, role, before, after, state, sids):
         elif encap_kind(encap) == "seg6" and _same_sids(reversed(segs), observed):
             result["ocp"] = "matched"
             # Name the RFC 8986 behaviour only from the installed route's mode.
-            mode = encap.get("mode")
-            result["srv6_behavior"] = ENCAP_MODES.get(mode, mode)
+            mode = str(encap.get("mode", ""))
+            result["srv6_behavior"] = ENCAP_MODES.get(mode, mode or None)
         else:
             result["ocp"] = "not_found"
         result["odp"] = (
