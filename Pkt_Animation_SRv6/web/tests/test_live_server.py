@@ -196,3 +196,76 @@ class LiveServerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EvidenceMessageTests(unittest.TestCase):
+    """The user is told *why* evidence is limited, not just that it is (audit M7)."""
+
+    def write(self, root, manifest, report):
+        p2, p3 = root / "p2", root / "p3"
+        p2.mkdir()
+        p3.mkdir()
+        (p2 / "capture_manifest.json").write_text(json.dumps(manifest))
+        (p3 / "phase3_report.json").write_text(json.dumps(report))
+        return p2, p3
+
+    def test_incomplete_capture_and_untrusted_inputs_are_explained(self):
+        with tempfile.TemporaryDirectory() as t:
+            p2, p3 = self.write(
+                Path(t),
+                {
+                    "status": "incomplete",
+                    "errors": ["Kernel capture drops reported: srv6cap-x-3"],
+                    "probe": {"status": "command_failed"},
+                },
+                {"input_integrity": False, "issues": [{"kind": "phase2_incomplete"}]},
+            )
+            text = " ".join(server.evidence_problems(p2, p3))
+        self.assertIn("Kernel capture drops reported", text)
+        self.assertIn("ping command reported failure", text)
+        self.assertIn("phase2_incomplete", text)
+        self.assertIn("no observation was used", text)
+
+    def test_clean_capture_has_no_reasons(self):
+        with tempfile.TemporaryDirectory() as t:
+            p2, p3 = self.write(
+                Path(t),
+                {"status": "captured_unverified", "errors": [], "probe": {}},
+                {"input_integrity": True, "issues": []},
+            )
+            self.assertEqual(server.evidence_problems(p2, p3), [])
+
+    def test_missing_files_are_reported_not_raised(self):
+        with tempfile.TemporaryDirectory() as t:
+            self.assertEqual(
+                server.evidence_problems(Path(t), Path(t)),
+                ["The capture manifest could not be read."],
+            )
+
+
+class CommandTimeoutTests(unittest.TestCase):
+    """A phase that ignores SIGINT is killed after a bounded wait (audit M5)."""
+
+    def test_timeout_interrupts_then_kills(self):
+        server.stopping.clear()
+        ignore_sigint = (
+            "import signal, time; signal.signal(signal.SIGINT, signal.SIG_IGN); "
+            "time.sleep(30)"
+        )
+        with (
+            patch.object(server, "CLEANUP_SECONDS", 1),
+            self.assertRaises(RuntimeError) as caught,
+        ):
+            server.command([sys.executable, "-c", ignore_sigint], timeout=1)
+        self.assertIn("timed out", str(caught.exception))
+        self.assertIsNone(server.process)
+
+
+class LabNodesTests(unittest.TestCase):
+    def test_missing_yaml_becomes_a_clear_request_error(self):
+        with (
+            patch.dict(sys.modules, {"phase1": None}),
+            self.assertRaises(ValueError) as caught,
+        ):
+            server.lab_nodes()
+        self.assertIn("PyYAML", str(caught.exception))

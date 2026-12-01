@@ -4,12 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "export-data": "python3 ../backend/main.py",
+    "export-data": "sh -c 'P=../../.venv/bin/python; [ -x \"$P\" ] || P=python3; exec \"$P\" ../backend/main.py'",
     "build": "tsc -b && vite build",
     "test": "node --experimental-strip-types src/journey.test.ts",
     "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
     "start": "npm run build && npm run serve",
-    "serve": "python3 ../backend/server.py",
+    "serve": "sh -c 'P=../../.venv/bin/python; [ -x \"$P\" ] || P=python3; exec \"$P\" ../backend/server.py'",
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
     "test:e2e": "playwright test"
   },

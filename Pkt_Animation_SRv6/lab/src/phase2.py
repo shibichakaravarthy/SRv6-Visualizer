@@ -11,7 +11,9 @@ import hashlib
 import ipaddress
 import json
 import math
+import os
 import re
+import signal
 import struct
 import subprocess
 import sys
@@ -30,6 +32,12 @@ else:
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 PHASE1_OUTPUT_DIR = PROJECT_ROOT / "data" / "sessions" / "phase1"
+
+# Every capture helper is named srv6cap-<session>-<n> and labelled with the PID of the
+# Phase 2 process that owns it, so leftovers can be found without touching other containers.
+SIDECAR_PREFIX = "srv6cap-"
+CAPTURE_LABEL = "io.srv6-packet-studio.capture"
+OWNER_LABEL = "io.srv6-packet-studio.owner-pid"
 
 
 def utc() -> str:
@@ -228,6 +236,10 @@ def start_sidecar(
         "--pull=never",
         "--name",
         name,
+        "--label",
+        f"{CAPTURE_LABEL}=1",
+        "--label",
+        f"{OWNER_LABEL}={os.getpid()}",
         "--network",
         f"container:{point.get('container_id', point['container'])}",
         "--cap-add",
@@ -318,6 +330,60 @@ def stop_sidecars(names: list[str], runner: Callable = call) -> list[dict]:
         removed = runner(["docker", "rm", "-f", name], timeout=10)
         outcome["removed"] = removed["ok"]
     return outcomes
+
+
+def live_capture_pids() -> set[int]:
+    """PIDs of other Phase 2 processes running on this host (Linux /proc)."""
+    pids = set()
+    for entry in Path("/proc").iterdir():
+        if not entry.name.isdigit() or int(entry.name) == os.getpid():
+            continue
+        try:
+            cmdline = (entry / "cmdline").read_bytes().split(b"\0")
+        except OSError:
+            continue
+        if any(part.endswith(b"phase2.py") for part in cmdline):
+            pids.add(int(entry.name))
+    return pids
+
+
+def cleanup_orphans(
+    runner: Callable = call, live_pids: Callable[[], set[int]] = live_capture_pids
+) -> list[dict]:
+    """Remove capture helpers left behind by a Phase 2 run that no longer exists.
+
+    Only containers named srv6cap-* are considered. A labelled helper is kept while
+    its owner PID is still a running Phase 2 process. An unlabelled helper (created
+    before labels existed) is removed only when no other Phase 2 process is running.
+    """
+    listing = runner(
+        [
+            "docker",
+            "ps",
+            "-a",
+            "--filter",
+            f"name={SIDECAR_PREFIX}",
+            "--format",
+            '{{.Names}}\t{{.Label "' + OWNER_LABEL + '"}}',
+        ]
+    )
+    if not listing["ok"]:
+        return [{"error": "Cannot list capture helpers: " + listing["stderr"]}]
+    active = live_pids()
+    removed = []
+    for line in listing["stdout"].splitlines():
+        name, _, owner = line.partition("\t")
+        if not name.startswith(SIDECAR_PREFIX):
+            continue
+        if owner.isdigit() and int(owner) in active:
+            continue  # an active capture session still owns it
+        if not owner.isdigit() and active:
+            continue  # unlabelled: owner unknown while another capture runs
+        result = runner(["docker", "rm", "-f", name], timeout=15)
+        removed.append(
+            {"sidecar": name, "owner_pid": owner or None, "removed": result["ok"]}
+        )
+    return removed
 
 
 def inspect_pcap(path: Path) -> dict:
@@ -478,6 +544,7 @@ def run_capture(
         "status": "incomplete",
     }
     try:
+        result["orphan_cleanup"] = cleanup_orphans(runner)
         ensure_containers(plan, runner)
         result["interface_checks"] = check_interfaces(plan, runner)
         failed = [x for x in result["interface_checks"] if not x["ok"]]
@@ -572,6 +639,11 @@ def run_capture(
         )
         # Allow downstream captures to flush, but never claim packet delivery on timeout.
         time.sleep(duration)
+    except KeyboardInterrupt:
+        # Ctrl+C, the web server's timeout, or SIGTERM: stop the helpers (finally) and
+        # record that the capture window was cut short, so it is never marked complete.
+        result["errors"].append("Capture interrupted before it completed")
+        raise
     except Exception as exc:
         result["errors"].append(str(exc))
     finally:
@@ -645,6 +717,11 @@ def run_capture(
             },
         )
     return result
+
+
+def _raise_interrupt(signum, frame):
+    """Treat SIGTERM like Ctrl+C so run_capture's cleanup always runs."""
+    raise KeyboardInterrupt
 
 
 def interactive_capture_args(
@@ -724,8 +801,18 @@ def main(argv: list[str] | None = None) -> int:
         help="Seconds to continue capturing after the probe finishes (0.5–120)",
     )
     parser.add_argument("--image", default="nicolaka/netshoot:latest")
+    parser.add_argument(
+        "--cleanup-orphans",
+        action="store_true",
+        help="Remove capture helpers left by Phase 2 runs that no longer exist, then exit",
+    )
     arguments = sys.argv[1:] if argv is None else argv
     args = parser.parse_args(arguments)
+    if args.cleanup_orphans:
+        print(json.dumps(cleanup_orphans(), indent=2))
+        return 0
+    signal.signal(signal.SIGTERM, _raise_interrupt)
+    capturing = False
     try:
         topology, state = load_phase1(args.phase1)
         if args.plan:
@@ -735,6 +822,7 @@ def main(argv: list[str] | None = None) -> int:
             args.source, args.destination_ipv6, args.output = interactive_capture_args(
                 topology, state, args.source, args.destination_ipv6, args.output
             )
+        capturing = True
         report = run_capture(
             args.phase1,
             args.output,
@@ -763,8 +851,15 @@ def main(argv: list[str] | None = None) -> int:
         )
         return 0 if report["status"] == "captured_unverified" else 2
     except KeyboardInterrupt:
-        print("Capture setup cancelled.")
-        return 0
+        if not capturing:
+            print("Capture setup cancelled.")
+            return 0
+        print(
+            "Capture interrupted. Capture helpers were stopped; the partial manifest "
+            f"is in {args.output}",
+            file=sys.stderr,
+        )
+        return 130
     except EOFError:
         print(
             "Interactive input is unavailable. Supply --output, --source, and "

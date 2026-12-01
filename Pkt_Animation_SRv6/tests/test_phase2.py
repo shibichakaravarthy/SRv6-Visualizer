@@ -80,7 +80,9 @@ class Phase2Tests(unittest.TestCase):
                 run_capture(base, base, "image", "client1", "2001:db8::1", 1, 100, 1)
 
 
-class CaptureEvidenceTests(unittest.TestCase):
+class CaptureHarness(unittest.TestCase):
+    """Fake Docker runner and a one-link Phase 1 snapshot; no tests of its own."""
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -159,6 +161,8 @@ class CaptureEvidenceTests(unittest.TestCase):
             self.runner,
         )
 
+
+class CaptureEvidenceTests(CaptureHarness):
     @patch("lab.src.phase2.time.sleep")
     def test_quiet_links_and_failed_ping_preserve_valid_evidence(self, sleep):
         result = self.capture()
@@ -398,3 +402,94 @@ class InteractiveStartupTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OrphanCleanupTests(unittest.TestCase):
+    """Leftover capture helpers are removed only when nothing owns them (audit M4)."""
+
+    # owner 111 is gone (orphan); 222 is still capturing; one unlabelled legacy helper;
+    # and a foreign name that only substring-matches docker's name filter.
+    LISTING = (
+        "srv6cap-aaa-0\t111\nsrv6cap-bbb-0\t222\nsrv6cap-old-0\t\nother-srv6cap-x\t111"
+    )
+
+    def run_cleanup(self, active):
+        from lab.src.phase2 import cleanup_orphans
+
+        calls = []
+
+        def runner(args, timeout=20):
+            calls.append(args)
+            out = self.LISTING if args[:2] == ["docker", "ps"] else ""
+            return {"ok": True, "stdout": out, "stderr": "", "code": 0}
+
+        result = cleanup_orphans(runner, lambda: active)
+        removed = [c[-1] for c in calls if c[:3] == ["docker", "rm", "-f"]]
+        return result, removed, calls[0]
+
+    def test_only_unowned_helpers_are_removed(self):
+        _, removed, listing = self.run_cleanup(active={222})
+        self.assertEqual(removed, ["srv6cap-aaa-0"])
+        self.assertIn("name=srv6cap-", listing)
+
+    def test_unlabelled_helpers_removed_only_when_no_capture_runs(self):
+        _, removed, _ = self.run_cleanup(active=set())
+        self.assertEqual(removed, ["srv6cap-aaa-0", "srv6cap-bbb-0", "srv6cap-old-0"])
+
+    def test_listing_failure_removes_nothing(self):
+        from lab.src.phase2 import cleanup_orphans
+
+        def runner(args, timeout=20):
+            return {"ok": False, "stdout": "", "stderr": "denied", "code": 1}
+
+        self.assertIn("error", cleanup_orphans(runner, set)[0])
+
+    def test_new_helpers_carry_owner_labels(self):
+        import os
+
+        from lab.src.phase2 import start_sidecar
+
+        calls = []
+        start_sidecar(
+            "srv6cap-x-0",
+            {"node": "r1", "interface": "eth1", "container": "c"},
+            Path("."),
+            "img",
+            10,
+            lambda args, timeout=20: (
+                calls.append(args)
+                or {"ok": True, "stdout": "", "stderr": "", "code": 0}
+            ),
+        )
+        self.assertIn(f"io.srv6-packet-studio.owner-pid={os.getpid()}", calls[0])
+
+
+class InterruptTests(CaptureHarness):
+    """An interrupted capture is cleaned up and never reported complete (audit M5)."""
+
+    @patch("lab.src.phase2.time.sleep", side_effect=KeyboardInterrupt)
+    def test_interrupt_during_capture_cleans_up_and_is_incomplete(self, sleep):
+        with self.assertRaises(KeyboardInterrupt):
+            self.capture()
+        saved = json.loads((self.root / "session/capture_manifest.json").read_text())
+        self.assertEqual(saved["status"], "incomplete")
+        self.assertIn("Capture interrupted before it completed", saved["errors"])
+        self.assertTrue(any(c[:2] == ["docker", "rm"] for c in self.commands))
+
+    @patch("lab.src.phase2.run_capture", side_effect=KeyboardInterrupt)
+    @patch("lab.src.phase2.load_phase1", return_value=(TOPO, STATE))
+    @patch("lab.src.phase2.signal.signal")
+    def test_main_exit_code_distinguishes_interrupt(self, sig, load, capture):
+        from lab.src.phase2 import main
+
+        code = main(
+            [
+                "--output",
+                str(self.root / "s"),
+                "--source",
+                "client1",
+                "--destination-ipv6",
+                "2001:db8::1",
+            ]
+        )
+        self.assertEqual(code, 130)

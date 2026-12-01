@@ -674,6 +674,8 @@ def parse_session(
         "status": "parsed_candidates_only"
         if not issues
         else "incomplete_or_unverified",
+        # False when any input check failed: then no observation is correlated.
+        "input_integrity": input_integrity,
         "issues": issues,
         "captures": capture_records,
         "five_levels": {

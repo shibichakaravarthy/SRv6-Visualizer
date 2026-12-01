@@ -18,6 +18,7 @@ PYTHON = (
     if (ROOT / ".venv/bin/python").exists()
     else sys.executable
 )
+CLEANUP_SECONDS = 120
 lock = threading.Lock()
 job: dict | None = None
 worker = None
@@ -46,10 +47,14 @@ def command(args, timeout=600):
     try:
         output, _ = process.communicate(timeout=timeout)
     except subprocess.TimeoutExpired:
+        # SIGINT lets Phase 2's finally block stop its capture helpers; give it a bounded
+        # time, then kill (Phase 2 also removes leftovers on its next start).
         process.send_signal(signal.SIGINT)
-        output, _ = (
-            process.communicate()
-        )  # Allow Phase 2's finally block to clean up captures.
+        try:
+            output, _ = process.communicate(timeout=CLEANUP_SECONDS)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            output, _ = process.communicate()
         raise RuntimeError("Command timed out: " + output[-3000:])
     finally:
         completed = process
@@ -161,11 +166,54 @@ def routing_evidence(view):
     return checks, signatures
 
 
+def evidence_problems(p2, p3):
+    """Short, specific reasons why a capture gave limited or no journeys."""
+    reasons = []
+    try:
+        manifest = json.loads((p2 / "capture_manifest.json").read_text())
+    except (OSError, ValueError):
+        return ["The capture manifest could not be read."]
+    errors = manifest.get("errors") or []
+    if manifest.get("status") != "captured_unverified":
+        reasons.append(
+            "The capture is incomplete"
+            + (": " + "; ".join(errors[:3]) if errors else ".")
+        )
+    probe = manifest.get("probe") or {}
+    if probe.get("status") == "command_failed":
+        reasons.append(
+            "The ping command reported failure (no reply or destination unreachable)."
+        )
+    try:
+        report = json.loads((p3 / "phase3_report.json").read_text())
+    except (OSError, ValueError):
+        return reasons + ["The packet-reader report could not be read."]
+    if report.get("input_integrity") is False:
+        kinds = sorted({i.get("kind", "?") for i in report.get("issues", [])})
+        reasons.append(
+            "Because the capture inputs did not pass every check ("
+            + ", ".join(kinds[:5])
+            + "), no observation was used to build journeys."
+        )
+    elif report.get("issues"):
+        reasons.append(
+            f"The packet readers reported {len(report['issues'])} issue(s); affected frames were not used."
+        )
+    return reasons
+
+
 def lab_nodes():
     """Node names declared in the deployed Containerlab topology (Phase 1 parser)."""
-    sys.path.insert(0, str(ROOT / "lab/src"))
-    from phase1 import TOPOLOGY_PATH, read_topology
-
+    lab_src = str(ROOT / "lab/src")
+    if lab_src not in sys.path:
+        sys.path.insert(0, lab_src)
+    try:
+        from phase1 import TOPOLOGY_PATH, read_topology
+    except (ImportError, SystemExit) as exc:  # phase1 exits when PyYAML is missing
+        raise ValueError(
+            "The web server needs PyYAML: start it with .venv/bin/python "
+            "(npm run serve does this when .venv exists)."
+        ) from exc
     return {n["id"] for n in read_topology(TOPOLOGY_PATH)["nodes"]}
 
 
@@ -305,9 +353,12 @@ def run_job(source, destination, count, identifier):
         phase(4, "--phase3", p3, "--output", p4)
         result = build_studio(p4)
         journeys = result["journeys"].get("journeys", [])
+        problems = evidence_problems(p2, p3)
         if not journeys:
             raise RuntimeError(
-                "No packet journey could be reconstructed from the captures; inspect the saved job artifacts."
+                "No packet journey could be reconstructed. "
+                + (" ".join(problems) or "No probe packet was captured on any link.")
+                + f" Saved artifacts: data/sessions/live-{identifier}/"
             )
         limited = (
             capture_code
@@ -319,7 +370,8 @@ def run_job(source, destination, count, identifier):
             stage="complete",
             message="Ping captured and journeys reconstructed."
             if not limited
-            else "Journeys reconstructed with evidence limitations; check the step statuses.",
+            else "Journeys reconstructed with evidence limitations. "
+            + " ".join(problems or ["Check the step statuses."]),
             dataset=result,
             busy=False,
         )
