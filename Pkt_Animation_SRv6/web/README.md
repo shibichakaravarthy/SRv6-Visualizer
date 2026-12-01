@@ -8,7 +8,7 @@ packet envelopes, saved evidence replay, and live IPv6 ping capture controls.
 From a terminal:
 
 ```sh
-cd /home/shibi/Networking/SRv6-Visualizer/Pkt_Animation_SRv6/web/frontend
+cd web/frontend          # from the Pkt_Animation_SRv6 folder
 npm ci       # first setup, or after dependency changes
 npm start
 ```
@@ -18,8 +18,10 @@ Press **Ctrl+C** in that terminal to stop the web server. If a capture is active
 wait for capture cleanup to finish. Closing the browser tab alone does not stop
 an active capture or the server.
 
-`npm start` exports the saved data, builds the frontend, and starts the Python
-web server and live API on loopback port 4173. Run `npm run serve` to serve an
+`npm start` builds the frontend and starts the Python web server and live API on
+loopback port 4173 (using `.venv/bin/python` when it exists). The page bundles one
+committed demonstration capture and replaces it with the newest saved journeys from
+`/api/studio`. Run `npm run serve` to serve an
 existing build with the live API. `npm run preview` serves a read-only Vite
 preview without live ping support. Do not open `dist/index.html` directly.
 
@@ -107,10 +109,11 @@ Browser checks use desktop Chromium and a mobile viewport. Install Chromium
 once if needed: `npx playwright install chromium`. API responses are controlled
 in browser regression tests so they do not send lab traffic.
 
-From the project root, run the exporter and live orchestration regression checks:
+From the project root, run the exporter and live orchestration regression checks
+(`npm run export-data` writes a static dataset to `data/exports/studio.json`):
 
 ```sh
-python3 -m unittest discover -s web/tests -v
+.venv/bin/python -m pytest -q web/tests
 ```
 
 For frontend development, keep `npm run serve` running in one terminal and run

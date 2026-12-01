@@ -1,4 +1,5 @@
 import json
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -248,6 +249,7 @@ class PacketRegressionTests(unittest.TestCase):
             self.assertFalse(ob["reader_agreement"])
             self.assertTrue((root / "out/manifest.json").exists())
 
+    @unittest.skipUnless(shutil.which("tshark"), "TShark not installed")
     def test_parallel_tshark_failure_stays_with_its_capture(self):
         """TShark runs in parallel (audit perf); one failing file must not affect another."""
         from scapy.utils import wrpcap

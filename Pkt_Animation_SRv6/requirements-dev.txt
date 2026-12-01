@@ -1,0 +1,5 @@
+# Development and CI tools: tests, lint, formatting, static type checking.
+-r requirements.txt
+pytest>=8,<10
+ruff==0.17.6
+pyright==1.1.414

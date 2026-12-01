@@ -1,13 +1,11 @@
+# Runtime dependencies (Python 3.11+). Install into .venv:
+#   python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 
-# Containerlab topology and configuration
+# Containerlab topology parsing (Phase 1, web server request validation)
 PyYAML>=6.0,<7.0
 
-# IPv6 / SRv6 packet parsing
+# IPv6 / SRv6 packet parsing (Phase 3). Licence: GPL-2.0-only.
 scapy>=2.6,<3.0
 
-# Automated tests
-pytest>=8,<10
-
-# TShark is an OS package, not a pip dependency.
-# Node startup: lab/deployment/tools/install-tshark.sh
-# Phase 3 also needs tshark installed on the host PATH.
+# Not pip packages: Docker, Containerlab, and TShark on the host PATH (Phase 3).
+# Node containers install TShark themselves: lab/deployment/tools/install-tshark.sh
