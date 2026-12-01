@@ -286,6 +286,25 @@ class StudioExportTests(unittest.TestCase):
             )
             self.assertEqual(studio["topology"]["links"][0]["source_interface"], "eth1")
 
+    def test_export_has_no_absolute_paths(self):
+        """Exported datasets are committed and shared: no machine paths (audit H5)."""
+        with tempfile.TemporaryDirectory() as t:
+            root = Path(t) / "proj" / "data" / "sessions" / "live-1"
+            root.mkdir(parents=True)
+            _, p4 = self.make_session(root)
+            studio = build_studio(p4)
+            text = json.dumps(studio)
+            self.assertNotIn(t, text)
+            self.assertEqual(studio["source"], "sessions/live-1/p4")
+            self.assertEqual(studio["journeys"]["source_phase1"], "sessions/live-1/p1")
+            self.assertEqual(studio["issues"], [])
+
+    def test_committed_demo_fixture_is_portable(self):
+        fixture = (
+            Path(__file__).resolve().parents[1] / "frontend/fixtures/studio-srv6.json"
+        )
+        self.assertNotIn("/home/", fixture.read_text())
+
     def test_changed_snapshot_hides_topology(self):
         with tempfile.TemporaryDirectory() as t:
             p1, p4 = self.make_session(Path(t))

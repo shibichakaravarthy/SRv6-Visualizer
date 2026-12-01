@@ -524,3 +524,15 @@ class ExplanationTests(unittest.TestCase):
         self.assertEqual(ENCAP_MODES["encap.red"], "H.Encaps.Red")
         self.assertTrue(_same_sids(["fc00:0:0::1"], ["fc00::1"]))
         self.assertFalse(_same_sids(["fc00::1"], ["fc00::1", "fc00::2"]))
+
+    def test_sid_processed_label_needs_installed_sid(self):
+        from lab.src.phase4 import action_label
+
+        self.assertEqual(
+            action_label({"code": "srv6_end", "srv6_behavior": "End"}),
+            "SRv6 SID processed",
+        )
+        self.assertEqual(
+            action_label({"code": "srv6_end", "srv6_behavior": None}),
+            "SRv6 header advanced",
+        )

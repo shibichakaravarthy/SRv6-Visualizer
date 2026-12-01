@@ -1,6 +1,7 @@
 import {useCallback, useEffect, useMemo, useState} from 'react';
 import {Network, Play, Pause, RotateCcw, SkipBack, SkipForward, AlertTriangle} from 'lucide-react';
-import bundled from './data/studio.json';
+// Committed demonstration capture (offline fallback). The live server's /api/studio replaces it.
+import bundled from '../fixtures/studio-srv6.json';
 import {Topology, type Travel} from './components/Topology';
 import {LivePing} from './components/LivePing';
 import {EventList} from './components/EventList';

@@ -844,6 +844,13 @@ ACTION_LABELS = {
 }
 
 
+def action_label(action):
+    """'SID processed' is claimed only when an installed SID route confirmed it."""
+    if action["code"] == "srv6_end" and not action.get("srv6_behavior"):
+        return "SRv6 header advanced"
+    return ACTION_LABELS.get(action["code"], action["code"])
+
+
 def explain(step, packet_name, dst_node):
     """One short sentence per step, built only from facts recorded in the step."""
     code, node = step["action"]["code"], step["node"]
@@ -1017,10 +1024,7 @@ def make_step(
         }
         if departure
         else None,
-        "action": {
-            **action,
-            "label": ACTION_LABELS.get(action["code"], action["code"]),
-        },
+        "action": {**action, "label": action_label(action)},
         "headers": {"before": compact_headers(before), "after": compact_headers(after)},
         "srv6": detail.get("srv6"),
         "timestamps_ns": {

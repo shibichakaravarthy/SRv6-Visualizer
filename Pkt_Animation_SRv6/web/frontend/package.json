@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "export-data": "python3 ../backend/main.py",
-    "build": "npm run export-data && tsc -b && vite build",
+    "build": "tsc -b && vite build",
     "test": "node --experimental-strip-types src/journey.test.ts",
-    "dev": "npm run export-data && vite --host 127.0.0.1 --port 5173 --strictPort",
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
     "start": "npm run build && npm run serve",
     "serve": "python3 ../backend/server.py",
     "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",

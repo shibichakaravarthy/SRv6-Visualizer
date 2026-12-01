@@ -21,7 +21,7 @@ const rows = (page: Page) => page.locator('.event-list tbody tr');
 const currentRow = (page: Page) => page.locator('.event-list tr[aria-current="step"]');
 const pdu = (page: Page) => page.locator('dialog.pdu');
 
-test('topology and one-flow event list, without status legend or headline', async ({page}) => {
+test('topology and one-flow event list with per-step evidence badges, without a status legend', async ({page}) => {
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => {if (m.type() === 'error' && !m.text().includes('404')) errors.push(m.text());});
@@ -34,7 +34,9 @@ test('topology and one-flow event list, without status legend or headline', asyn
   await expect(rows(page).first()).toContainText('Req #1');
   await expect(rows(page).last()).toContainText('Rep #1');
   await expect(page.getByRole('button', {name: 'Echo Reply'})).toHaveCount(0);
-  await expect(page.getByText('Corroborated')).toHaveCount(0);
+  // One small evidence badge per row (audit H2), but still no status legend or headline.
+  await expect(rows(page).locator('.confidence')).toHaveCount(flow1.length);
+  await expect(rows(page).first().locator('.confidence')).toHaveText(/^(Corroborated|Observed|Inferred|Unknown)$/);
   await expect(page.locator('.status-dot')).toHaveCount(0);
   await expect(pdu(page)).toHaveCount(0);
   expect(errors).toEqual([]);
@@ -68,6 +70,22 @@ test('clicking a step opens the PDU window with In/Out layers and a layer walk',
     `Segments Left is decremented from ${step.srv6.before.segments_left} to ${step.srv6.after.segments_left}`);
   await pdu(page).getByRole('button', {name: 'Close'}).click();
   await expect(pdu(page)).toHaveCount(0);
+});
+
+test('the PDU window shows the step status and keeps evidence details collapsed', async ({page}) => {
+  await open(page);
+  await rows(page).nth(srv6End).click();
+  const step = flow1[srv6End];
+  const label = step.status[0].toUpperCase() + step.status.slice(1);
+  await expect(pdu(page).locator('.pdu-info .confidence')).toHaveText(label);
+  const details = pdu(page).locator('details.evidence-details');
+  await expect(details).not.toHaveAttribute('open', /.*/);
+  await expect(details.locator('table.levels')).toBeHidden();
+  await details.locator('summary').click();
+  await expect(details.locator('table.levels tr')).toHaveCount(5);
+  await expect(details).toContainText(`OCP${step.five_levels.OCP}`);
+  await expect(details).toContainText(step.explanation);
+  await expect(details).toContainText(`${step.evidence.ingress.capture_file} frame ${step.evidence.ingress.frame}`);
 });
 
 test('outbound PDU details highlight the fields this device changed', async ({page}) => {

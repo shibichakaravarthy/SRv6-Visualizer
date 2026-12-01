@@ -54,6 +54,20 @@ def relocate(recorded, anchor):
     return candidate if candidate.exists() else path
 
 
+def portable_path(path):
+    """Shorten a recorded path to the part from ``sessions/`` on (e.g. sessions/live-x/phase4).
+
+    Anything outside a data/sessions folder is reduced to its final name.
+    """
+    if not path:
+        return path
+    parts = Path(path).parts
+    for i in range(len(parts) - 1, 0, -1):
+        if parts[i - 1 : i + 1] == ("data", "sessions"):
+            return str(Path(*parts[i:]))
+    return Path(path).name
+
+
 def read_object(path):
     value = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(value, dict):
@@ -498,11 +512,17 @@ def build_studio(phase4_dir):
         )
     if not verified.get("journeys.json"):
         issues.append("journeys.json is not verified by the Phase 4 manifest.")
+    # Exported datasets must not carry machine-specific absolute paths.
+    journeys = {
+        **journeys,
+        "source_phase1": portable_path(journeys.get("source_phase1")),
+        "source_phase3": portable_path(journeys.get("source_phase3")),
+    }
     return {
         "schema_version": "studio-v1",
         "generated_at": datetime.now(UTC).isoformat(),
         "session_id": journeys.get("session_id"),
-        "source": str(phase4_dir),
+        "source": portable_path(phase4_dir),
         "topology": topology,
         "journeys": journeys,
         "issues": issues,
@@ -529,7 +549,7 @@ def main():
         help="Phase 4 folder to export (default: newest with journeys.json)",
     )
     parser.add_argument(
-        "--output", type=Path, default=ROOT / "web/frontend/src/data/studio.json"
+        "--output", type=Path, default=ROOT / "data/exports/studio.json"
     )
     parser.add_argument(
         "--full-workspace",

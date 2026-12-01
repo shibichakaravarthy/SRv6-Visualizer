@@ -39,3 +39,6 @@ npm-debug.log*
 *~
 .DS_Store
 Thumbs.db
+
+# Runtime exports (regenerate with: npm run export-data)
+/Pkt_Animation_SRv6/web/frontend/src/data/
