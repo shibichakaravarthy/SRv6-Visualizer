@@ -1,0 +1,10 @@
+[tool.ruff.lint]
+# ValueError is used deliberately for bad input (callers/tests catch it);
+# the two broad excepts record the error and still run cleanup.
+extend-ignore = ["TRY004", "BLE001"]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+# Scripts add these folders to sys.path at runtime.
+extraPaths = ["lab/src", "web/backend"]
