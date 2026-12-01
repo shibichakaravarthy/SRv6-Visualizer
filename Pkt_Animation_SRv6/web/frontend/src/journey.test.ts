@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
-import {srv6View, actionBadge, arrivesEncapsulated, changedFields, layerStops, osiLayers, packetTag, pduSections, pingFlow, stepForNode, visitNumber} from './journey.ts';
+import {confidence, srv6View, actionBadge, arrivesEncapsulated, changedFields, layerStops, osiLayers, packetTag, pduSections, pingFlow, stepForNode, visitNumber} from './journey.ts';
 import type {Studio} from './types.ts';
 
 // A fixed, real SRv6 capture (client1 -> webserver, 4 pings), independent of the latest live ping.
@@ -118,4 +118,52 @@ test('SRv6 strip: PUSH, NEXT and POP follow the recorded SRH, segments in visiti
   assert.equal(pop.operation, 'POP');
   assert.ok(pop.segments.every(c => c.state === 'done'));
   assert.ok(pop.segments.every(c => c.owner), 'every SID owner is known from the recorded routes');
+});
+
+/** The same step with no installed-route confirmation (as Phase 4 records when OCP is not matched). */
+const unconfirmed = (code: string) => {
+  const item = structuredClone(find(code));
+  item.step.action.srv6_behavior = null;
+  item.step.five_levels.OCP = 'not_found';
+  return item;
+};
+
+test('SRv6 behaviour names appear only when Phase 4 matched an installed route (audit H3)', () => {
+  assert.equal(srv6View(find('srv6_encap'))!.behavior, 'H.Encaps');
+  assert.equal(srv6View(find('srv6_end'))!.behavior, 'End');
+  assert.equal(srv6View(find('srv6_decap'))!.behavior, 'End.DX6');
+  for (const code of ['srv6_encap', 'srv6_end', 'srv6_decap']) {
+    const item = unconfirmed(code);
+    const view = srv6View(item)!;
+    assert.equal(view.behavior, '', `${code} must not invent a behaviour name`);
+    assert.match(view.meaning, /No installed SRv6 route/);
+    const text = layerStops(item).flatMap(s => s.lines).join(' ');
+    assert.doesNotMatch(text, /H\.Encaps|End\.DX6|\(End\)/);
+    assert.doesNotMatch(text, /matches an installed|is an installed local/);
+  }
+  assert.doesNotMatch(srv6View(unconfirmed('srv6_end'))!.meaning, /own SID/);
+});
+
+test('"final segment" is stated only when Segments Left was recorded as 0', () => {
+  const item = structuredClone(find('srv6_decap'));
+  assert.equal(item.step.srv6!.before!.segments_left, 0);
+  assert.match(layerStops(item).flatMap(s => s.lines).join(' '), /final segment/);
+  item.step.srv6!.before!.segments_left = 2;
+  assert.doesNotMatch(layerStops(item).flatMap(s => s.lines).join(' '), /final segment/);
+  assert.doesNotMatch(srv6View(item)!.meaning, /Last segment reached/);
+});
+
+test('hop limit lines quote both captured values instead of assuming a decrement', () => {
+  const hop = find('ipv6_forward');
+  const b = hop.step.headers.before![0].hop_limit, a = hop.step.headers.after![0].hop_limit;
+  assert.match(layerStops(hop).flatMap(s => s.lines).join(' '), new RegExp(`from ${b} to ${a}`));
+});
+
+test('evidence confidence shows the recorded Phase 4 status and its meaning', () => {
+  const step = find('srv6_end').step;
+  const c = confidence(step, data.status_meaning);
+  assert.equal(c.status, step.status);
+  assert.equal(c.label, step.status[0].toUpperCase() + step.status.slice(1));
+  assert.equal(c.meaning, data.status_meaning![step.status]);
+  assert.equal(confidence({...step, status: 'bogus' as never}).status, 'unknown');
 });

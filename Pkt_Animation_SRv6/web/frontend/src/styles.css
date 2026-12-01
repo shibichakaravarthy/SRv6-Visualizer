@@ -243,3 +243,17 @@ h1, h4, p { margin: 0; }
 .win7 .react-flow__controls { box-shadow: 0 1px 4px #0b2b4f40; border-radius: 3px; }
 .win7 .react-flow__controls-button { min-width: 0; width: 28px; height: 26px; padding: 0; border-radius: 0; }
 .win7 .react-flow__controls-button svg { max-width: 11px; max-height: 11px; }
+
+/* Evidence confidence (Phase 4 step status) */
+.confidence { font-size: 10px; padding: 1px 6px; border-radius: 8px; white-space: nowrap; border: 1px solid transparent; }
+.confidence.corroborated { background: #e7f6ee; color: #18794a; border-color: #b7e2c9; }
+.confidence.observed { background: #eaf2fb; color: #1f5f9e; border-color: #c4d9ef; }
+.confidence.inferred { background: #fff6e0; color: #8a5a00; border-color: #f0d9a0; border-style: dashed; }
+.confidence.unknown { background: #f3f3f3; color: #666; border-color: #ddd; }
+.evidence-details { margin-top: 10px; font-size: 12px; }
+.evidence-details summary { cursor: pointer; font-weight: 600; }
+.evidence-details h4 { margin: 8px 0 2px; font-size: 12px; }
+.evidence-details ul { margin: 0; padding-left: 18px; }
+.evidence-details .levels { border-collapse: collapse; margin-top: 6px; }
+.evidence-details .levels th { text-align: left; padding: 1px 10px 1px 0; font-weight: 600; }
+.evidence-details .levels-note { color: var(--muted); font-size: 11px; }

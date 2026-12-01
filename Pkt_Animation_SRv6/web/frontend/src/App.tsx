@@ -140,12 +140,12 @@ export default function App() {
           {warnings.length > 0 && <details className="warnings"><summary><AlertTriangle size={13}/> {warnings.length} capture gap{warnings.length > 1 ? 's' : ''}</summary>
             <ul>{warnings.map((w, i) => <li key={i}>{w}</li>)}</ul></details>}
         </div>
-        {flow.length ? <EventList flow={flow} current={index} onOpen={open}/>
+        {flow.length ? <EventList flow={flow} current={index} onOpen={open} meanings={data.status_meaning}/>
           : <div className="empty-panel">{data.pings.length ? 'No packet of this ping was captured.' : 'No reconstructed journeys yet. Start the live server and send a ping.'}</div>}
         <p className="sidebar-hint">Click a step to open its PDU information.</p>
         </div>
       </aside>
     </main>
-    {pdu !== null && flow[pdu] && <PduDialog key={`${flow[pdu].journey.id}:${pdu}`} item={flow[pdu]} onClose={() => setPdu(null)}/>}
+    {pdu !== null && flow[pdu] && <PduDialog key={`${flow[pdu].journey.id}:${pdu}`} item={flow[pdu]} onClose={() => setPdu(null)} meanings={data.status_meaning}/>}
   </div>;
 }

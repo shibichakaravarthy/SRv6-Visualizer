@@ -1,12 +1,14 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {ChevronRight} from 'lucide-react';
 import type {FlowItem, Section} from '../journey';
-import {changedFields, layerStops, osiLayers, pduSections} from '../journey';
+import {changedFields, confidence, layerStops, osiLayers, pduSections} from '../journey';
+import type {Status} from '../types';
+import {EvidenceBadge} from './EventList';
 
 type Tab = 'osi' | 'in' | 'out';
 
 /** Packet Tracer-style "PDU Information at Device" window for one event. */
-export function PduDialog({item, onClose}: {item: FlowItem; onClose: () => void}) {
+export function PduDialog({item, onClose, meanings}: {item: FlowItem; onClose: () => void; meanings?: Partial<Record<Status, string>>}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [tab, setTab] = useState<Tab>('osi');
   const stops = useMemo(() => layerStops(item), [item]);
@@ -32,6 +34,7 @@ export function PduDialog({item, onClose}: {item: FlowItem; onClose: () => void}
           <div>At Device: {step.node}</div>
           <div>Source: {journey.src_node ?? journey.packet.src}</div>
           <div>Destination: {journey.dst_node ?? journey.packet.dst}</div>
+          <div>Evidence: <EvidenceBadge {...confidence(step, meanings)}/></div>
         </div>
         <div className="osi">
           {(['in', 'out'] as const).map(side => <div key={side} className="osi-col">
@@ -55,6 +58,7 @@ export function PduDialog({item, onClose}: {item: FlowItem; onClose: () => void}
         </div>
       </>}
       {tab !== 'osi' && <PduFormats sections={pduSections(item, tab)} changed={tab === 'out' ? changedFields(item) : new Set()}/>}
+      <EvidenceDetails item={item} meanings={meanings}/>
     </div>
     </div>
     </div>
@@ -78,4 +82,30 @@ function PduFormats({sections, changed}: {sections: Section[]; changed: Set<stri
       {section.note && <p className="pdu-note">{section.note}</p>}
     </section>)}
   </div>;
+}
+
+const LEVELS = ['OCP', 'ON', 'ODP', 'OP', 'ONW'] as const;
+
+/** Collapsed by default: the recorded evidence behind this step, for readers who want to check it. */
+function EvidenceDetails({item, meanings}: {item: FlowItem; meanings?: Partial<Record<Status, string>>}) {
+  const {step} = item;
+  const {meaning} = confidence(step, meanings);
+  const sightings = [['Entering', step.evidence.ingress], ['Leaving', step.evidence.egress]] as const;
+  return <details className="evidence-details">
+    <summary>Evidence details</summary>
+    {meaning && <p>{meaning}</p>}
+    <p>{step.explanation}</p>
+    <table className="levels" aria-label="Observation levels">
+      <tbody>{LEVELS.map(l => <tr key={l}><th>{l}</th><td className="mono">{step.five_levels[l]}</td></tr>)}
+        {step.five_levels.reply_seen && <tr><th>Reply</th><td>reply from this device was captured</td></tr>}</tbody>
+    </table>
+    <p className="levels-note">Observation-level values are shown as Phase 4 recorded them.</p>
+    {step.evidence.notes.length > 0 && <><h4>Notes</h4><ul>{step.evidence.notes.map((n, i) => <li key={i}>{n}</li>)}</ul></>}
+    {step.evidence.routes.length > 0 && <><h4>Installed routes used</h4><ul>{step.evidence.routes.map((r, i) =>
+      <li key={i} className="mono">{r.dst} via {(r.devices ?? []).join(', ') || '—'}{r.encap ? ` · encap ${r.encap.kind}${r.encap.action ? ` ${r.encap.action}` : ''}` : ''}</li>)}</ul></>}
+    <h4>Captured frames</h4>
+    <ul>{sightings.map(([label, s]) => <li key={label}>{label}: {s
+      ? <span className="mono">{s.node}:{s.interface} · {s.capture_file} frame {s.frame}{s.reader_agreement ? ' · two readers agree' : ' · readers disagree'}</span>
+      : 'not captured'}</li>)}</ul>
+  </details>;
 }

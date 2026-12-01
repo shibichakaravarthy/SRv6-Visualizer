@@ -1,6 +1,6 @@
 /** Pure helpers for presenting reconstructed journeys. No guessing happens here:
  * every value and sentence is built from fields Phase 4 recorded. */
-import type {Header, Journey, Journeys, Ping, Step} from './types.ts';
+import type {Header, Journey, Journeys, Ping, Status, Step} from './types.ts';
 
 /** One row of the event list: a step of the request or of the reply, numbered as one flow. */
 export interface FlowItem {journey: Journey; step: Step; number: number}
@@ -93,17 +93,25 @@ export function srv6View(item: FlowItem): Srv6View | null {
   const next = chips.find(c => c.state === 'active');
   const who = (c?: SegmentChip) => c ? `${c.sid}${c.owner ? ` (${c.owner})` : ''}` : '';
   const before = step.srv6?.before?.segments_left, after = step.srv6?.after?.segments_left;
-  let operation = 'CONTINUE', behavior = '', meaning =
+  // PUSH / NEXT / POP describe the header change seen in the captures. The RFC 8986 behaviour name
+  // is shown only when Phase 4 matched it to an installed route; it is never assumed.
+  const behavior = isSrv6Action(step) ? step.action.srv6_behavior ?? '' : '';
+  const unconfirmed = ' No installed SRv6 route on this device was found to confirm it.';
+  let operation = 'CONTINUE', meaning =
     `${header.dst} is not a SID of ${step.node}, so it forwards the packet like any IPv6 packet. The SRH is not changed.`;
   if (code === 'srv6_encap') {
-    operation = 'PUSH'; behavior = 'H.Encaps';
-    meaning = `${step.node} wraps the original packet in a new IPv6 header with an SRH listing ${segments.length} segments. The destination becomes the first segment, ${who(next)}.`;
+    operation = 'PUSH';
+    meaning = `${step.node} wraps the original packet in a new IPv6 header with an SRH listing ${segments.length} segments. The destination becomes the first segment, ${who(next)}.${behavior ? '' : unconfirmed}`;
   } else if (code === 'srv6_end') {
-    operation = 'NEXT'; behavior = step.action.srv6_behavior ?? 'End';
-    meaning = `The destination was ${step.node}'s own SID, so ${step.node} lowers Segments Left${before != null && after != null ? ` from ${before} to ${after}` : ''} and copies the next segment, ${who(next)}, into the destination address.`;
+    operation = 'NEXT';
+    const change = `lowers Segments Left${before != null && after != null ? ` from ${before} to ${after}` : ''} and copies the next segment, ${who(next)}, into the destination address.`;
+    meaning = behavior
+      ? `The destination was ${step.node}'s own SID, so ${step.node} ${change}`
+      : `The packet left ${step.node} with its SRv6 header advanced: it ${change}${unconfirmed}`;
   } else if (decap) {
-    operation = 'POP'; behavior = step.action.srv6_behavior ?? 'End.DX6';
-    meaning = `Last segment reached: ${step.node} removes the outer IPv6 header and SRH and forwards the original packet to ${step.headers.after?.[0]?.dst ?? 'its destination'}.`;
+    operation = 'POP';
+    const final = step.srv6?.before?.segments_left === 0 ? 'Last segment reached: ' : '';
+    meaning = `${final}${step.node} removes the outer IPv6 header and SRH and forwards the original packet to ${step.headers.after?.[0]?.dst ?? 'its destination'}.${behavior ? '' : unconfirmed}`;
   } else if (code === 'l2_switch') {
     meaning = `${step.node} is a layer 2 switch: it forwards the frame by MAC address and never reads the IPv6 or SRv6 headers.`;
   }
@@ -122,6 +130,19 @@ function equalCostLine(step: Step, destination: string): string | null {
   const devices: string[] = route?.devices ?? [];
   if (devices.length < 2) return null;
   return `The routing table has ${devices.length} equal-cost paths toward ${destination} (${devices.join(', ')}); this packet was sent out of ${step.out_interface}.`;
+}
+
+/** Hop limit before and after, exactly as captured. */
+function hopLimitLine(before?: Header, after?: Header): string {
+  return before?.hop_limit != null && after?.hop_limit != null
+    ? `The hop limit goes from ${before.hop_limit} to ${after.hop_limit}.` : `The hop limit is ${after?.hop_limit ?? 'not recorded'}.`;
+}
+
+/** True when two captured IPv6 headers carry identical recorded fields. */
+function sameHeader(a?: Header, b?: Header): boolean {
+  if (!a || !b) return false;
+  const keys = ['src', 'dst', 'hop_limit', 'traffic_class', 'flow_label', 'payload_length', 'next_header'] as const;
+  return keys.every(k => a[k] === b[k]);
 }
 
 /** Choose the flow row for a clicked device: its last visit up to `current`, else its first. */
@@ -189,9 +210,16 @@ export function layerStops(item: FlowItem): LayerStop[] {
         lines.push(`The destination IP ${b0!.dst} is not this device.`);
         if (step.srv6?.transit) lines.push('It is not a SID of this device, so the Segment Routing Header is not processed.');
         lines.push(`The device looks up ${b0!.dst} in its IPv6 routing table.`);
-      } else if (code === 'srv6_encap') lines.push(`The destination IP ${inner.dst} matches an SRv6 policy on this device${behavior ? ` (${behavior})` : ''}.`);
-      else if (code === 'srv6_end') lines.push(`The destination ${b0!.dst} is a local SRv6 SID${behavior ? ` (${behavior})` : ''}.`, `Segments Left is ${sb?.segments_left}.`);
-      else if (code === 'srv6_decap') lines.push(`The destination ${b0!.dst} is a local SRv6 SID${behavior ? ` (${behavior})` : ''}.`, 'Segments Left is 0: this is the final segment.');
+      } else if (code === 'srv6_encap') lines.push(behavior
+        ? `The destination IP ${inner.dst} matches an installed SRv6 policy on this device (${behavior}).`
+        : `No installed SRv6 policy for ${inner.dst} was found on this device; the encapsulation is seen only in the captures.`);
+      else if (code === 'srv6_end' || code === 'srv6_decap') {
+        lines.push(behavior
+          ? `The destination ${b0!.dst} is an installed local SRv6 SID (${behavior}).`
+          : `No installed SID route for ${b0!.dst} was found on this device; the change is seen only in the captures.`);
+        const sl = sb?.segments_left;
+        lines.push(code === 'srv6_decap' && sl === 0 ? 'Segments Left is 0: this is the final segment.' : `Segments Left is ${sl ?? 'not recorded'}.`);
+      }
       else if (code === 'evidence_ends') lines.push('The packet was captured arriving here, but no later capture shows it leaving.');
       else lines.push(step.explanation);
       stops.push({side: 'in', layer: 3, lines});
@@ -203,16 +231,16 @@ export function layerStops(item: FlowItem): LayerStop[] {
       const lines: string[] = [];
       if (code === 'sent') lines.push(`The device creates an ICMPv6 ${icmpName(journey)} (id ${journey.packet.icmp_id}, sequence ${journey.packet.sequence}) for ${inner.dst}.`);
       else if (code === 'ipv6_forward') {
-        lines.push(`The hop limit is decremented to ${a0!.hop_limit}.`, `The packet is sent toward ${a0!.dst}.`);
+        lines.push(hopLimitLine(b0, a0), `The packet is sent toward ${a0!.dst}.`);
         const ecmp = equalCostLine(step, a0!.dst);
         if (ecmp) lines.push(ecmp);
       }
       else if (code === 'srv6_encap') lines.push(`A new outer IPv6 header is added: ${a0!.src} → ${a0!.dst}.`,
         `It carries a Segment Routing Header with ${sa?.segments.length} segments. Segments Left = ${sa?.segments_left}, so the active SID is ${a0!.dst}.`,
-        'The original packet is carried unchanged inside.');
+        ...(sameHeader(before?.[0], inner) ? ['The captured inner packet matches the original packet.'] : []));
       else if (code === 'srv6_end') lines.push(`Segments Left is decremented from ${sb?.segments_left} to ${sa?.segments_left}.`,
         `The destination address becomes the next SID ${a0!.dst}${step.srv6?.next_sid_owner ? ` (${step.srv6.next_sid_owner})` : ''}.`,
-        `The hop limit is decremented to ${a0!.hop_limit}.`, ...[equalCostLine(step, a0!.dst)].filter((l): l is string => Boolean(l)));
+        hopLimitLine(b0, a0), ...[equalCostLine(step, a0!.dst)].filter((l): l is string => Boolean(l)));
       else if (code === 'srv6_decap') lines.push('The outer IPv6 header and its Segment Routing Header are removed.', `The original packet ${inner.src} → ${inner.dst} is forwarded.`);
       else lines.push(step.explanation);
       stops.push({side: 'out', layer: 3, lines});
@@ -290,4 +318,18 @@ export function changedFields(item: FlowItem): Set<string> {
   if (!before.size) return changed;
   for (const [key, value] of after) if (!before.has(key) ? value !== undefined : before.get(key) !== value) changed.add(key);
   return changed;
+}
+
+// ---------------------------------------------------------------------------
+// Evidence confidence (Phase 4 step status) — shown, never recomputed here
+// ---------------------------------------------------------------------------
+
+export const STATUS_LABEL: Record<Status, string> = {
+  corroborated: 'Corroborated', observed: 'Observed', inferred: 'Inferred', unknown: 'Unknown',
+};
+
+/** Label and plain-language meaning of a step's evidence status, as recorded by Phase 4. */
+export function confidence(step: Step, meanings?: Partial<Record<Status, string>>): {status: Status; label: string; meaning: string} {
+  const status: Status = step.status in STATUS_LABEL ? step.status : 'unknown';
+  return {status, label: STATUS_LABEL[status], meaning: meanings?.[status] ?? ''};
 }

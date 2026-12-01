@@ -453,3 +453,74 @@ class SavedCaptureJourneyTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def explained(code, behavior=None, srv6=None, link_in=None, before=None, after=None):
+    from lab.src.phase4 import explain
+
+    step = {
+        "node": "n1",
+        "packet_dst": "2001:db8:2::10",
+        "action": {"code": code, "srv6_behavior": behavior},
+        "srv6": srv6,
+        "link_in": link_in,
+        "headers": {"before": before, "after": after},
+    }
+    return explain(step, "Echo Request #1", "h2")
+
+
+SR_BEFORE = {
+    "active_sid": "fc00::1",
+    "segments_left": 1,
+    "segments": ["fc00::2", "fc00::1"],
+}
+SR_AFTER = {
+    "active_sid": "fc00::2",
+    "segments_left": 0,
+    "segments": ["fc00::2", "fc00::1"],
+}
+
+
+class ExplanationTests(unittest.TestCase):
+    """Explanations must only state what the step's evidence supports (audit M1)."""
+
+    def test_delivered_mac_claim_follows_evidence(self):
+        self.assertIn(
+            "addressed to its interface",
+            explained("delivered", link_in={"addressed_to_receiver": True}),
+        )
+        text = explained("delivered", link_in={"addressed_to_receiver": False})
+        self.assertNotIn("addressed to its interface", text)
+        self.assertIn("does not match", text)
+
+    def test_forward_reports_observed_hop_limits_only(self):
+        text = explained(
+            "ipv6_forward", before=[{"hop_limit": 64}], after=[{"hop_limit": 63}]
+        )
+        self.assertNotIn("only the hop limit", text)
+        self.assertIn("from 64 to 63", text)
+
+    def test_end_without_installed_sid_is_not_called_processed(self):
+        srv6 = {"before": SR_BEFORE, "after": SR_AFTER}
+        unconfirmed = explained("srv6_end", None, srv6)
+        self.assertIn("No installed SID route", unconfirmed)
+        self.assertNotIn("(End)", unconfirmed)
+        self.assertIn("(End)", explained("srv6_end", "End", srv6))
+
+    def test_encap_and_decap_name_behaviour_only_when_matched(self):
+        encap = {"before": None, "after": SR_BEFORE}
+        self.assertNotIn("H.Encaps", explained("srv6_encap", None, encap))
+        self.assertIn("H.Encaps", explained("srv6_encap", "H.Encaps", encap))
+        decap = {"before": SR_AFTER, "after": None}
+        self.assertIn("final segment", explained("srv6_decap", "End.DX6", decap))
+        early = {"before": SR_BEFORE, "after": None}
+        self.assertNotIn("final segment", explained("srv6_decap", None, early))
+        self.assertNotIn("End.DX6", explained("srv6_decap", None, early))
+
+    def test_encap_mode_names(self):
+        from lab.src.phase4 import ENCAP_MODES, _same_sids
+
+        self.assertEqual(ENCAP_MODES["encap"], "H.Encaps")
+        self.assertEqual(ENCAP_MODES["encap.red"], "H.Encaps.Red")
+        self.assertTrue(_same_sids(["fc00:0:0::1"], ["fc00::1"]))
+        self.assertFalse(_same_sids(["fc00::1"], ["fc00::1", "fc00::2"]))

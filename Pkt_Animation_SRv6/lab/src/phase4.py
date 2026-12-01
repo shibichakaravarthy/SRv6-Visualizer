@@ -711,11 +711,11 @@ def classify_visit(node, role, before, after, state, sids):
         # The SRH stores the segment list in reverse order (last segment first).
         if routes is None:
             result["ocp"] = "unavailable"
-        elif encap_kind(encap) == "seg6" and list(reversed(segs)) == observed:
+        elif encap_kind(encap) == "seg6" and _same_sids(reversed(segs), observed):
             result["ocp"] = "matched"
-            result["srv6_behavior"] = (
-                "H.Encaps" if encap.get("mode") == "encap" else encap.get("mode")
-            )
+            # Name the RFC 8986 behaviour only from the installed route's mode.
+            mode = encap.get("mode")
+            result["srv6_behavior"] = ENCAP_MODES.get(mode, mode)
         else:
             result["ocp"] = "not_found"
         result["odp"] = (
@@ -808,6 +808,22 @@ def same_address(a, b):
     return _addr(a) is not None and _addr(a) == _addr(b)
 
 
+def _same_sids(left, right):
+    """Compare SID lists as IPv6 addresses, not as text (iproute2 and Scapy may format differently)."""
+    left, right = list(left), list(right)
+    return len(left) == len(right) and all(map(same_address, left, right))
+
+
+# iproute2 `encap seg6 mode ...` -> RFC 8986 headend behaviour name.
+ENCAP_MODES = {
+    "encap": "H.Encaps",
+    "encap.red": "H.Encaps.Red",
+    "l2encap": "H.Encaps.L2",
+    "l2encap.red": "H.Encaps.L2.Red",
+    "inline": "H.Insert",
+}
+
+
 def _addr(value):
     try:
         return ipaddress.IPv6Address(value)
@@ -839,46 +855,81 @@ def explain(step, packet_name, dst_node):
             f"{node} sends the {packet_name} toward {dst_node or step['packet_dst']}."
         )
     if code == "delivered":
-        return f"{node} receives the {packet_name}; the frame is addressed to its interface."
+        addressed = (step.get("link_in") or {}).get("addressed_to_receiver")
+        mac = (
+            "; the frame is addressed to its interface"
+            if addressed
+            else "; the frame's destination MAC does not match its interface"
+        )
+        return f"{node} receives the {packet_name}{mac}."
     if code == "l2_switch":
         return f"Switch {node} passes the same Ethernet frame on; the IPv6 packet is not changed."
     if code == "ipv6_forward":
+        hops = _hop_limits(step)
         if srv6.get("transit"):
             return (
                 f"{node} is not the active segment ({before.get('active_sid')}). It forwards the "
-                "packet using its IPv6 routing table without touching the SRv6 header."
+                f"packet using its IPv6 routing table without changing the SRv6 header{hops}."
             )
-        return f"{node} forwards the packet using its IPv6 routing table; only the hop limit changes."
+        return (
+            f"{node} forwards the packet using its IPv6 routing table; the destination "
+            f"address is unchanged{hops}."
+        )
     if code == "srv6_encap":
         n = len(after.get("segments", []))
-        how = " (installed SRv6 policy matches)" if behavior else ""
+        how = (
+            f" This matches its installed SRv6 policy ({behavior})."
+            if behavior
+            else " No installed SRv6 policy on this device was found to confirm it."
+        )
         return (
-            f"{node} wraps the original packet in a new IPv6 header with a Segment Routing Header "
-            f"of {n} segments{how}. The first segment to visit is {after.get('active_sid')}."
+            f"{node} adds a new outer IPv6 header with a Segment Routing Header of {n} segments "
+            f"around the original packet. The first segment to visit is "
+            f"{after.get('active_sid')}.{how}"
         )
     if code == "srv6_end":
         owner = f" ({srv6['next_sid_owner']})" if srv6.get("next_sid_owner") else ""
-        who = (
-            f"{node} owns the active SID {before.get('active_sid')}"
-            if behavior
-            else f"{node} processed the active segment {before.get('active_sid')}"
+        change = (
+            f"Segments Left goes from {before.get('segments_left')} to "
+            f"{after.get('segments_left')} and the destination becomes the next SID "
+            f"{after.get('active_sid')}{owner}."
         )
+        if behavior:
+            return (
+                f"{node} has an installed SRv6 SID route for the active segment "
+                f"{before.get('active_sid')} ({behavior}). {change}"
+            )
         return (
-            f"{who}. It lowers Segments Left from {before.get('segments_left')} to "
-            f"{after.get('segments_left')} and sends the packet to the next SID {after.get('active_sid')}{owner}."
+            f"The packet leaves {node} with its SRv6 header advanced: {change} "
+            "No installed SID route on this device was found to confirm SID processing."
         )
     if code == "srv6_decap":
-        what = f" ({behavior})" if behavior else ""
-        return (
-            f"{node} is the final segment{what}. It removes the outer IPv6 header and forwards the "
-            "original packet."
+        final = (
+            " Segments Left was 0, so this was the final segment."
+            if before.get("segments_left") == 0
+            else ""
         )
+        how = (
+            f" This matches its installed SID route ({behavior})."
+            if behavior
+            else " No installed SID route on this device was found to confirm it."
+        )
+        return f"{node} removes the outer IPv6 header and forwards the original packet.{final}{how}"
     if code == "evidence_ends":
         return (
             f"The packet was captured arriving at {node}, but no later capture shows it leaving. "
             "It may have been dropped, or the capture missed it."
         )
     return f"{node} changed the packet in a way this tool does not classify."
+
+
+def _hop_limits(step):
+    """', and the hop limit goes from X to Y' from the captured headers, or ''."""
+    before = (step["headers"].get("before") or [{}])[0].get("hop_limit")
+    after = (step["headers"].get("after") or [{}])[0].get("hop_limit")
+    if isinstance(before, int) and isinstance(after, int):
+        return f", and the hop limit goes from {before} to {after}"
+    return ""
 
 
 def step_status(step):
@@ -955,6 +1006,7 @@ def make_step(
             "from_interface": arrival["sender"][1],
             "to_interface": arrival["receiver"][1],
             "basis": arrival["basis"],
+            "addressed_to_receiver": arrival.get("addressed_to_receiver"),
         }
         if arrival
         else None,
