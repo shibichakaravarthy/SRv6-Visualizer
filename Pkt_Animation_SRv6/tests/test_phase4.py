@@ -536,3 +536,64 @@ class ExplanationTests(unittest.TestCase):
             action_label({"code": "srv6_end", "srv6_behavior": None}),
             "SRv6 header advanced",
         )
+
+
+class EndXForwardingCheckTests(unittest.TestCase):
+    """End.X forwards to its nh6 adjacency, not along the FIB route to the next SID."""
+
+    SEGMENTS = ["fcbb:2000:9::", "fcbb:2000:7::", "fcbb:2000:1::"]  # SRH order
+
+    def visit(self, out_if, encap_extra=None):
+        from lab.src.phase4 import classify_visit
+
+        def side(iface, dst, sl):
+            return {
+                "interface": iface,
+                "ipv6_headers": [
+                    {
+                        "dst": dst,
+                        "hop_limit": 60,
+                        "srh": {
+                            "present": True,
+                            "segments_left": sl,
+                            "addresses": self.SEGMENTS,
+                        },
+                    }
+                ],
+            }
+
+        routes = [
+            {
+                "dst": "fcbb:2000:1::",
+                "encap": {
+                    "encap_type": "seg6local",
+                    "action": "End.X",
+                    "nh6": "fc00:1000:203::2",
+                    **(encap_extra or {}),
+                },
+                "dev": "eth2",
+            },
+            # The IGP route to the next SID leaves on a different interface.
+            {"dst": "fcbb:2000:7::", "dev": "eth4", "protocol": "isis"},
+        ]
+        state = {"nodes": {"R1": node_state("R1", routes=routes)}}
+        return classify_visit(
+            "R1",
+            "router",
+            side("eth1", "fcbb:2000:1::", 2),
+            side(out_if, "fcbb:2000:7::", 1),
+            state,
+            {},
+        )
+
+    def test_end_x_egress_on_its_adjacency_is_consistent(self):
+        result = self.visit("eth2")
+        self.assertEqual(result["code"], "srv6_end")
+        self.assertEqual(result["srv6_behavior"], "End.X")
+        self.assertEqual(result["odp"], "consistent")
+
+    def test_end_x_egress_along_the_fib_route_is_inconsistent(self):
+        self.assertEqual(self.visit("eth4")["odp"], "inconsistent")
+
+    def test_end_x_oif_takes_precedence_over_dev(self):
+        self.assertEqual(self.visit("eth3", {"oif": "eth3"})["odp"], "consistent")

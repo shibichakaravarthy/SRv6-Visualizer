@@ -780,8 +780,14 @@ def classify_visit(node, role, before, after, state, sids):
                 result["srv6_behavior"] = encap.get("action")
             else:
                 result["ocp"] = "not_found"
-            # After End, the kernel forwards on the NEW destination address.
-            result["odp"] = odp_for(a0["dst"])
+            if result["ocp"] == "matched" and (encap.get("nh6") or encap.get("oif")):
+                # End.X (RFC 8986 4.2) sends to its configured layer-3 adjacency
+                # without a FIB lookup, so the SID route's own nh6/oif decides egress.
+                devices = [encap["oif"]] if encap.get("oif") else route_devices(route)
+                result["odp"] = "consistent" if out_if in devices else "inconsistent"
+            else:
+                # After End, the kernel forwards on the NEW destination address.
+                result["odp"] = odp_for(a0["dst"])
             result["srv6"] = {"before": sb, "after": sa}
     srv6: dict | None = result["srv6"]
     if srv6:
