@@ -1,1 +1,0 @@
-Pkt_Animation_SRv6/Docker/*.tar.gz filter=lfs diff=lfs merge=lfs -text
