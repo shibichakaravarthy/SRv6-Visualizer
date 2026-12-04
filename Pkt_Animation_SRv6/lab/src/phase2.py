@@ -1,9 +1,3 @@
-"""Capture IPv6 PCAPs from a running Containerlab using short-lived sidecars.
-
-Run without arguments for interactive capture setup, or use --plan to inspect capture points.
-This tool performs no deployment, configuration changes or route updates.
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -39,11 +33,11 @@ SIDECAR_PREFIX = "srv6cap-"
 CAPTURE_LABEL = "io.srv6-packet-studio.capture"
 OWNER_LABEL = "io.srv6-packet-studio.owner-pid"
 
-
+# Generate current UTC timestamp
 def utc() -> str:
     return datetime.now(UTC).isoformat()
 
-
+# Calculate the SHA256 digest of a file at the given path.
 def digest(path: Path) -> str:
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -51,13 +45,13 @@ def digest(path: Path) -> str:
             h.update(b)
     return h.hexdigest()
 
-
+# Write a JSON object to a file at the given path, replacing its contents.
 def write_json(path: Path, value: Any) -> None:
     replace_bytes(
         path, (json.dumps(value, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
     )
 
-
+# Run a command in a subprocess, capturing its output and return code, with an optional timeout.
 def call(command: list[str], timeout: int = 20) -> dict[str, Any]:
     try:
         p = subprocess.run(
@@ -72,13 +66,13 @@ def call(command: list[str], timeout: int = 20) -> dict[str, Any]:
     except (subprocess.TimeoutExpired, OSError) as e:
         return {"ok": False, "code": None, "stdout": "", "stderr": str(e)}
 
-
+# Check container and interface names for safety, allowing only alphanumeric characters, underscores, hyphens, and periods.
 def validate_identifier(value: str) -> str:
     if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_.-]*", value):
         raise ValueError(f"Unsafe container/interface identifier: {value!r}")
     return value
 
-
+# Load Phase 1 topology and network state from JSON files in the given directory, optionally updating a snapshot dictionary.
 def load_phase1(directory: Path, snapshot: dict | None = None) -> tuple[dict, dict]:
     top_file = directory / "topology.json"
     state_file = directory / "network_state.json"
@@ -119,7 +113,7 @@ def load_phase1(directory: Path, snapshot: dict | None = None) -> tuple[dict, di
         raise ValueError("Phase 1 topology missing lab name")
     return topology, state
 
-
+# Create a capture plan based on the given topology and network state, returning a dictionary with capture points and unresolved mappings.
 def create_plan(topology: dict, state: dict, scope: str = "all-links") -> dict:
     """All declared data-link endpoints; exclude mgmt interfaces by design.
 
@@ -174,7 +168,7 @@ def create_plan(topology: dict, state: dict, scope: str = "all-links") -> dict:
         "note": "These are declared data-link endpoints, not verified packet processing points.",
     }
 
-
+# Ensure that all containers referenced in the capture plan are running, raising a RuntimeError if any are not.
 def ensure_containers(plan: dict, runner: Callable = call) -> None:
     for container in sorted({x["container"] for x in plan["capture_points"]}):
         result = runner(
@@ -185,7 +179,7 @@ def ensure_containers(plan: dict, runner: Callable = call) -> None:
                 f"Container is not running: {container}: {result['stderr']}"
             )
 
-
+# Verify interfaces exist in the live namespace for each node in the capture plan, returning a list of dictionaries with check results.
 def check_interfaces(plan: dict, runner: Callable = call) -> list[dict]:
     """Check the live namespace once per node before creating any capture containers."""
     nodes = {}
@@ -219,7 +213,7 @@ def check_interfaces(plan: dict, runner: Callable = call) -> list[dict]:
         checks.append(check)
     return checks
 
-
+# Start a tcpdump sidecar container for the given capture point, returning a dictionary with the start result and metadata.
 def start_sidecar(
     name: str,
     point: dict,
@@ -275,7 +269,7 @@ def start_sidecar(
         "error": result["stderr"],
     }
 
-
+# Confirm that all sidecar containers are ready by checking their logs for the tcpdump listening message, returning a dictionary of readiness statuses.
 def wait_ready(
     names: list[str], runner: Callable = call, seconds: float = 12
 ) -> dict[str, str]:
@@ -299,7 +293,7 @@ def wait_ready(
         status[name] = "readiness_timeout"
     return status
 
-
+# Stop all sidecar containers by sending SIGINT and waiting for them to exit, returning a list of dictionaries with stop results and statistics.
 def stop_sidecars(names: list[str], runner: Callable = call) -> list[dict]:
     outcomes = []
     # Signal every listener before waiting on any of them.
@@ -331,7 +325,7 @@ def stop_sidecars(names: list[str], runner: Callable = call) -> list[dict]:
         outcome["removed"] = removed["ok"]
     return outcomes
 
-
+# Identify the PIDs of other Phase 2 processes running on this host by inspecting the /proc filesystem, returning a set of PIDs.
 def live_capture_pids() -> set[int]:
     """PIDs of other Phase 2 processes running on this host (Linux /proc)."""
     pids = set()
@@ -346,7 +340,7 @@ def live_capture_pids() -> set[int]:
             pids.add(int(entry.name))
     return pids
 
-
+# Remove capture helpers left behind by a Phase 2 run that no longer exists, returning a list of dictionaries with removal results and metadata.
 def cleanup_orphans(
     runner: Callable = call, live_pids: Callable[[], set[int]] = live_capture_pids
 ) -> list[dict]:
@@ -385,7 +379,7 @@ def cleanup_orphans(
         )
     return removed
 
-
+# Validate classic tcpdump PCAP framing without interpreting packet journeys, returning a dictionary with validation results and packet counts.
 def inspect_pcap(path: Path) -> dict:
     """Validate classic tcpdump PCAP framing without interpreting packet journeys."""
     result = {"valid": False, "packet_count": 0, "truncated_packets": 0}
@@ -431,7 +425,7 @@ def inspect_pcap(path: Path) -> dict:
         result["error"] = str(exc)
     return result
 
-
+# Coordinate the entire capture
 def run_capture(
     phase1: Path,
     output: Path,
@@ -718,12 +712,12 @@ def run_capture(
         )
     return result
 
-
+# Signal handler to treat SIGTERM like Ctrl+C, ensuring that run_capture's cleanup always runs.
 def _raise_interrupt(signum, frame):
     """Treat SIGTERM like Ctrl+C so run_capture's cleanup always runs."""
     raise KeyboardInterrupt
 
-
+# Interactive capture argument collection for IDE Run button usage, prompting for source node and destination IPv6 address if not provided.
 def interactive_capture_args(
     topology: dict,
     state: dict,
@@ -770,7 +764,7 @@ def interactive_capture_args(
     print(f"Capture artifacts will be saved to: {output}")
     return source, destination, output
 
-
+# Initialize and run the Phase 2 capture process, handling command-line arguments, interactive prompts, and error reporting.
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="SRv6 Phase 2 safe PCAP capture")
     parser.add_argument(

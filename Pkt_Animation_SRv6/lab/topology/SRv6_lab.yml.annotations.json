@@ -187,6 +187,7 @@
     "gridLineWidth": 0.5,
     "gridStyle": "quadratic",
     "gridColor": "#121314",
-    "gridBgColor": "#ffffff"
+    "gridBgColor": "#ffffff",
+    "linkCurvature": 0.5
   }
 }
