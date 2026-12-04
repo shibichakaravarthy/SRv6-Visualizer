@@ -85,12 +85,13 @@ VALUE_COMMANDS = {
 # PART 1: small helper functions
 # ---------------------------------------------------------------------------
 
+# Generate a timestamp
 
 def utc_now():
     """Return the current time in UTC as text, e.g. 2026-11-12T10:15:00+00:00"""
     return datetime.now(UTC).isoformat()
 
-
+# Calculate a file hash
 def sha256_of_file(path):
     """Return the SHA-256 hash of a file (read in 1 MB pieces)."""
     digest = hashlib.sha256()
@@ -102,7 +103,7 @@ def sha256_of_file(path):
             digest.update(chunk)
     return digest.hexdigest()
 
-
+# Save a dictionary to a JSON file
 def save_json(path, data):
     """Write data to a JSON file. Missing folders are created."""
     folder = os.path.dirname(path)
@@ -113,21 +114,18 @@ def save_json(path, data):
     with open(path, "w", encoding="utf-8") as stream:
         stream.write(text + "\n")
 
-
+# Shorten a path relative to the repository root, if possible
 def make_relative(path, repo_root):
-    """Shorten a path relative to repo_root if it lies inside it."""
+  
     full_path = os.path.abspath(path)
     full_root = os.path.abspath(repo_root)
     if full_path.startswith(full_root + os.sep):
         return full_path[len(full_root) + 1 :]
     return path
 
-
+# Run a command and return a dictionary describing what happened
 def run_command(args, timeout=20):
-    """Run a command and return a dictionary describing what happened.
-
-    This function never crashes: problems are returned as status 'error'.
-    """
+   
     started = utc_now()
     try:
         completed = subprocess.run(
@@ -166,9 +164,9 @@ def run_command(args, timeout=20):
 # PART 2: read the declared network (the Containerlab YAML file)
 # ---------------------------------------------------------------------------
 
-
+# Parse one endpoint of a link, e.g. "r1:eth1" or {"node": "r1", "interface": "eth1"}.
 def parse_endpoint(endpoint, node_ids, link_number):
-    """Turn 'r1:eth1' (or {node: r1, interface: eth1}) into a dictionary."""
+
     if isinstance(endpoint, dict):
         node = endpoint.get("node")
         interface = endpoint.get("interface")
@@ -200,7 +198,7 @@ def parse_endpoint(endpoint, node_ids, link_number):
         )
     return {"node": node, "interface": interface}
 
-
+# Read the topology from a YAML file and return a dictionary with nodes and links.
 def read_topology(path):
     """Read the YAML file. No container is touched here."""
     with open(path, "r", encoding="utf-8") as stream:
@@ -278,9 +276,9 @@ def read_topology(path):
 # PART 3: inventory of config files and configuration hints
 # ---------------------------------------------------------------------------
 
-
+# Scan one text file for lines that contain interesting keywords. Return them as a list of dictionaries.
 def find_hints_in_file(path, shown_path):
-    """Return the interesting lines of one text file as a list."""
+    
     hints = []
     try:
         with open(path, "r", encoding="utf-8") as stream:
@@ -310,9 +308,9 @@ def find_hints_in_file(path, shown_path):
             )
     return hints
 
-
+# Scan all files in the given folders, record their size and hash, and collect configuration hints from text files.
 def scan_files(folders, repo_root):
-    """List all files in the folders and collect configuration hints."""
+    
     inventory = []
     hints = []
 
@@ -361,9 +359,9 @@ def scan_files(folders, repo_root):
 # PART 4: ask Docker and the routers (read-only)
 # ---------------------------------------------------------------------------
 
-
+# List all running Docker containers and return a dictionary of their names and details.
 def list_running_containers():
-    """Return (dictionary of running containers, status dictionary)."""
+    
     listing = run_command(["docker", "ps", "--format", "{{.Names}}"])
     if listing["status"] != "ok":
         return {}, listing
@@ -411,13 +409,9 @@ def list_running_containers():
         }
     return found, {"status": "ok", "count": len(found)}
 
-
+# Match a node name from the topology to a running Docker container, using both naming conventions and labels.
 def map_node(node, lab_name, containers):
-    """Find the container that belongs to one node of THIS lab.
-
-    Both the container name and the Containerlab labels are checked, so a
-    different lab with similar node names is never used by accident.
-    """
+    
     matches = []
     conventional = None
     if lab_name != "":
@@ -450,9 +444,9 @@ def map_node(node, lab_name, containers):
         "container_id": containers[matches[0]].get("id"),
     }
 
-
+# Run all read-only commands inside one router container and collect their results.
 def collect_router(container):
-    """Run all read-only commands inside one router container."""
+    
     results = {}
 
     for key, command in JSON_COMMANDS.items():
@@ -485,7 +479,7 @@ def collect_router(container):
 # PART 5: put everything together
 # ---------------------------------------------------------------------------
 
-
+# Run Phase 1: read the topology, scan files, query Docker and routers, and save all artifacts.
 def run_phase1(
     topology_path,
     configs_folder,
@@ -571,7 +565,6 @@ def run_phase1(
     save_json(os.path.join(output_folder, "manifest.json"), manifest)
 
     return report
-
 
 def main():
     parser = argparse.ArgumentParser(
