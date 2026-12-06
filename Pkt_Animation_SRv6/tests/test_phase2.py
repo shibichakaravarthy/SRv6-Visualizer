@@ -1,15 +1,48 @@
+"""Phase 2 tests. No Docker calls or live captures are made."""
+
+import hashlib
 import json
+import os
+import struct
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from lab.src.phase2 import (
     create_plan,
+    inspect_pcap,
     load_phase1,
     run_capture,
     wait_ready,
 )
+
+
+def _no_real_subprocess(*args, **kwargs):
+    raise AssertionError("Unexpected real subprocess in Phase 2 tests")
+
+
+# Replace only phase2's own reference to the subprocess module. Patching
+# "lab.src.phase2.subprocess.run" would change the shared subprocess module and
+# leak into other test files (e.g. Phase 3's tshark calls).
+_SUBPROCESS_GUARD = patch(
+    "lab.src.phase2.subprocess",
+    SimpleNamespace(
+        run=_no_real_subprocess, TimeoutExpired=subprocess.TimeoutExpired
+    ),
+)
+
+
+def setUpModule():
+    _SUBPROCESS_GUARD.start()
+
+
+def tearDownModule():
+    # tearDownModule (not addModuleCleanup) so pytest also removes the guard.
+    _SUBPROCESS_GUARD.stop()
+
 
 TOPO = {
     "lab_name": "test",
@@ -81,7 +114,7 @@ class Phase2Tests(unittest.TestCase):
 
 
 class CaptureHarness(unittest.TestCase):
-    """Fake Docker runner and a one-link Phase 1 snapshot; no tests of its own."""
+    """Fake Docker runner and a two-link Phase 1 snapshot; no tests of its own."""
 
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -92,13 +125,10 @@ class CaptureHarness(unittest.TestCase):
         (self.p1 / "topology.json").write_text(json.dumps(TOPO))
         (self.p1 / "network_state.json").write_text(json.dumps(STATE))
         self.commands = []
-        self.limit = False
         self.fail_start = False
 
     @staticmethod
     def pcap(packet=False):
-        import struct
-
         header = struct.pack("<IHHIIII", 0xA1B2C3D4, 2, 4, 0, 0, 262144, 1)
         return header + (struct.pack("<IIII", 1, 0, 1, 1) + b"x" if packet else b"")
 
@@ -331,8 +361,45 @@ class CaptureEvidenceTests(CaptureHarness):
             self.capture()
         self.assertFalse(any(c[:2] == ["docker", "run"] for c in self.commands))
 
+    def test_readiness_failure_blocks_probe_and_cleans_all_helpers(self):
+        def not_ready(names, runner):
+            return {name: "readiness_timeout" for name in names}
+
+        with patch(
+            "lab.src.phase2.wait_ready",
+            side_effect=not_ready,
+        ):
+            result = self.capture()
+
+        self.assertEqual(result["status"], "incomplete")
+        self.assertEqual(result["probe"]["status"], "not_started")
+        self.assertTrue(any("readiness failed" in error for error in result["errors"]))
+        self.assertFalse(any("ping" in command for command in self.commands))
+
+        started = {
+            command[command.index("--name") + 1]
+            for command in self.commands
+            if command[:2] == ["docker", "run"]
+        }
+        removed = {
+            command[-1]
+            for command in self.commands
+            if command[:3] == ["docker", "rm", "-f"]
+        }
+
+        self.assertEqual(len(started), 4)
+        self.assertEqual(removed, started)
+
+        saved = json.loads((self.root / "session/capture_manifest.json").read_text())
+        self.assertEqual(saved["status"], "incomplete")
+
 
 class InteractiveStartupTests(unittest.TestCase):
+    def setUp(self):
+        handler = patch("lab.src.phase2.signal.signal")
+        handler.start()
+        self.addCleanup(handler.stop)
+
     @patch("lab.src.phase2.run_capture")
     @patch("lab.src.phase2.load_phase1", return_value=(TOPO, STATE))
     @patch(
@@ -400,17 +467,20 @@ class InteractiveStartupTests(unittest.TestCase):
         inputs.assert_not_called()
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class OrphanCleanupTests(unittest.TestCase):
     """Leftover capture helpers are removed only when nothing owns them (audit M4)."""
 
     # owner 111 is gone (orphan); 222 is still capturing; one unlabelled legacy helper;
     # and a foreign name that only substring-matches docker's name filter.
     LISTING = (
-        "srv6cap-aaa-0\t111\nsrv6cap-bbb-0\t222\nsrv6cap-old-0\t\nother-srv6cap-x\t111"
+        "srv6cap-aaa-0\t111\t1\n"
+        "srv6cap-bbb-0\t222\t1\n"
+        "srv6cap-old-0\t\t\n"
+        "other-srv6cap-x\t111\t1\n"
+        "srv6cap-foreign-0\t111\t\n"
+        "srv6cap-unknown-0\tunknown\t1\n"
+        "srv6cap-zero-0\t0\t1\n"
+        "srv6cap-malformed-0"
     )
 
     def run_cleanup(self, active):
@@ -423,7 +493,8 @@ class OrphanCleanupTests(unittest.TestCase):
             out = self.LISTING if args[:2] == ["docker", "ps"] else ""
             return {"ok": True, "stdout": out, "stderr": "", "code": 0}
 
-        result = cleanup_orphans(runner, lambda: active)
+        with patch("lab.src.phase2.os.getpid", return_value=999):
+            result = cleanup_orphans(runner, lambda: active)
         removed = [c[-1] for c in calls if c[:3] == ["docker", "rm", "-f"]]
         return result, removed, calls[0]
 
@@ -431,10 +502,11 @@ class OrphanCleanupTests(unittest.TestCase):
         _, removed, listing = self.run_cleanup(active={222})
         self.assertEqual(removed, ["srv6cap-aaa-0"])
         self.assertIn("name=srv6cap-", listing)
+        self.assertIn("label=io.srv6-packet-studio.capture=1", listing)
 
-    def test_unlabelled_helpers_removed_only_when_no_capture_runs(self):
+    def test_unknown_or_unlabelled_helpers_are_preserved(self):
         _, removed, _ = self.run_cleanup(active=set())
-        self.assertEqual(removed, ["srv6cap-aaa-0", "srv6cap-bbb-0", "srv6cap-old-0"])
+        self.assertEqual(removed, ["srv6cap-aaa-0", "srv6cap-bbb-0"])
 
     def test_listing_failure_removes_nothing(self):
         from lab.src.phase2 import cleanup_orphans
@@ -445,8 +517,6 @@ class OrphanCleanupTests(unittest.TestCase):
         self.assertIn("error", cleanup_orphans(runner, set)[0])
 
     def test_new_helpers_carry_owner_labels(self):
-        import os
-
         from lab.src.phase2 import start_sidecar
 
         calls = []
@@ -462,6 +532,32 @@ class OrphanCleanupTests(unittest.TestCase):
             ),
         )
         self.assertIn(f"io.srv6-packet-studio.owner-pid={os.getpid()}", calls[0])
+
+    def test_cleanup_preserves_helper_owned_by_current_process(self):
+        from lab.src.phase2 import cleanup_orphans
+
+        commands = []
+        helper = "srv6cap-current-session-0"
+
+        def runner(args, timeout=20):
+            commands.append(args)
+            stdout = ""
+            if args[:2] == ["docker", "ps"]:
+                stdout = f"{helper}\t{os.getpid()}\t1\n"
+            return {
+                "ok": True,
+                "stdout": stdout,
+                "stderr": "",
+                "code": 0,
+            }
+
+        # Protect the current owner even if the supplied snapshot omits it.
+        cleanup_orphans(runner, live_pids=lambda: set())
+
+        removals = [
+            command for command in commands if command[:3] == ["docker", "rm", "-f"]
+        ]
+        self.assertEqual(removals, [])
 
 
 class InterruptTests(CaptureHarness):
@@ -493,3 +589,149 @@ class InterruptTests(CaptureHarness):
             ]
         )
         self.assertEqual(code, 130)
+
+
+class Phase1InputTests(unittest.TestCase):
+    """Validate evidence hashes when a manifest is present."""
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.topology = {"lab_name": "sample", "nodes": [], "links": []}
+        self.state = {"nodes": {}}
+        documents = {
+            "topology.json": self.topology,
+            "network_state.json": self.state,
+        }
+        files = {}
+        for name, value in documents.items():
+            data = json.dumps(value).encode("utf-8")
+            (self.root / name).write_bytes(data)
+            files[name] = {"sha256": hashlib.sha256(data).hexdigest()}
+        (self.root / "manifest.json").write_text(
+            json.dumps({"files": files}), encoding="utf-8"
+        )
+
+    def test_valid_manifest_loads_exact_snapshot(self):
+        snapshot = {}
+        topology, state = load_phase1(self.root, snapshot)
+        self.assertEqual(topology, self.topology)
+        self.assertEqual(state, self.state)
+        for name in ("topology.json", "network_state.json"):
+            self.assertEqual(snapshot[name], (self.root / name).read_bytes())
+
+    def test_modified_evidence_is_rejected(self):
+        (self.root / "network_state.json").write_text(
+            '{"nodes": {}, "changed": true}', encoding="utf-8"
+        )
+        with self.assertRaisesRegex(ValueError, "integrity check failed"):
+            load_phase1(self.root)
+
+    def test_missing_required_file_is_rejected(self):
+        (self.root / "topology.json").unlink()
+        with self.assertRaises(FileNotFoundError):
+            load_phase1(self.root)
+
+    def test_manifest_missing_hash_is_rejected(self):
+        (self.root / "manifest.json").write_text('{"files": {}}', encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "integrity check failed"):
+            load_phase1(self.root)
+
+
+class PcapFramingTests(unittest.TestCase):
+    """Classic-PCAP framing checks on synthetic bytes."""
+
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.path = Path(temporary.name) / "capture.pcap"
+
+    @staticmethod
+    def header():
+        # Classic little-endian PCAP, version 2.4, Ethernet, microseconds.
+        return struct.pack("<IHHIIII", 0xA1B2C3D4, 2, 4, 0, 0, 65535, 1)
+
+    def inspect(self, data):
+        self.path.write_bytes(data)
+        return inspect_pcap(self.path)
+
+    def test_complete_record_is_valid_framing(self):
+        # Synthetic bytes test framing only, not Ethernet or IPv6 decoding.
+        payload = b"abcd"
+        record = struct.pack("<IIII", 1, 0, len(payload), len(payload))
+        result = self.inspect(self.header() + record + payload)
+        self.assertTrue(result["valid"])
+        self.assertEqual(result["packet_count"], 1)
+        self.assertEqual(result["truncated_packets"], 0)
+
+    def test_header_only_is_valid_but_contains_no_packets(self):
+        result = self.inspect(self.header())
+        self.assertTrue(result["valid"])
+        self.assertEqual(result["packet_count"], 0)
+
+    def test_zero_byte_file_is_invalid(self):
+        result = self.inspect(b"")
+        self.assertFalse(result["valid"])
+        self.assertIn("global header", result["error"])
+
+    def test_incomplete_packet_data_is_invalid(self):
+        record = struct.pack("<IIII", 1, 0, 8, 8)
+        result = self.inspect(self.header() + record + b"abcd")
+        self.assertFalse(result["valid"])
+        self.assertIn("Incomplete PCAP packet data", result["error"])
+
+    def test_snaplen_truncation_is_reported(self):
+        record = struct.pack("<IIII", 1, 0, 4, 8)
+        result = self.inspect(self.header() + record + b"abcd")
+        self.assertTrue(result["valid"])
+        self.assertEqual(result["truncated_packets"], 1)
+
+    def test_incomplete_record_header_is_invalid(self):
+        result = self.inspect(self.header() + b"abc")
+        self.assertFalse(result["valid"])
+        self.assertIn("Incomplete PCAP record header", result["error"])
+
+
+class OwnerDiscoveryTests(unittest.TestCase):
+    def test_all_visible_pids_are_preserved_regardless_of_command(self):
+        from lab.src.phase2 import live_capture_pids
+
+        entries = [Path("/proc/111"), Path("/proc/222"), Path("/proc/self")]
+        with (
+            patch("lab.src.phase2.Path.iterdir", return_value=iter(entries)),
+            patch(
+                "lab.src.phase2.Path.read_bytes",
+                side_effect=AssertionError(
+                    "Owner protection must not depend on process command lines"
+                ),
+            ),
+            patch("lab.src.phase2.os.getpid", return_value=111),
+        ):
+            self.assertEqual(live_capture_pids(), {111, 222})
+
+    def test_process_discovery_failure_prevents_removal(self):
+        from lab.src.phase2 import cleanup_orphans
+
+        commands = []
+
+        def runner(args, timeout=20):
+            commands.append(args)
+            return {
+                "ok": True,
+                "code": 0,
+                "stderr": "",
+                "stdout": "srv6cap-orphan-0\t111\t1\n",
+            }
+
+        def unavailable():
+            raise PermissionError("Cannot inspect /proc")
+
+        result = cleanup_orphans(runner, live_pids=unavailable)
+        self.assertIn("Cannot inspect capture owners", result[0]["error"])
+        self.assertEqual(len(commands), 1)
+        self.assertEqual(commands[0][:2], ["docker", "ps"])
+
+
+if __name__ == "__main__":
+    unittest.main()

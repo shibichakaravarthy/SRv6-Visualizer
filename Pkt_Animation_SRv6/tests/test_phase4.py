@@ -1,6 +1,7 @@
 import shutil
 import tempfile
 import unittest
+from copy import deepcopy
 from pathlib import Path
 
 from lab.src.phase4 import (
@@ -350,6 +351,57 @@ class JourneyTests(unittest.TestCase):
         self.assertEqual(step["status"], "observed")
 
 
+# Request/reply identity regression using the synthetic h1 -- r1 -- h2 topology.
+def test_different_payload_reply_is_not_paired():
+    request = full_path()
+    reply = deepcopy(list(reversed(request)))
+
+    for index, obs in enumerate(reply):
+        obs["id"] = "reply-" + obs["id"]
+        obs["timestamp_ns"] = str(200 + index)
+        obs["frame_sha256"] = "reply-" + obs["frame_sha256"]
+        eth = obs["ethernet"]
+        eth["src"], eth["dst"] = eth["dst"], eth["src"]
+        for header in obs["ipv6_headers"]:
+            header["src"], header["dst"] = header["dst"], header["src"]
+        probe = obs["probe"]
+        probe["type"] = "echo_reply"
+        probe["logical_src"], probe["logical_dst"] = (
+            probe["logical_dst"],
+            probe["logical_src"],
+        )
+        probe["payload_sha256"] = "different-payload"
+
+    result = build_journeys(request + reply, TOPOLOGY, STATE, {})
+    assert {j["direction"] for j in result["journeys"]} == {"request", "reply"}
+    assert not any(p["status"] == "replied" for p in result["pings"])
+
+
+def test_reused_icmp_identity_keeps_distinct_journeys():
+    first = full_path()
+    second = deepcopy(first)
+
+    for obs in second:
+        obs["id"] = "second-" + obs["id"]
+        obs["timestamp_ns"] = str(int(obs["timestamp_ns"]) + 100)
+        obs["frame_sha256"] = "second-" + obs["frame_sha256"]
+        obs["probe"]["payload_sha256"] = "second-payload"
+
+    result = build_journeys(first + second, TOPOLOGY, STATE, {})
+
+    journeys = result["journeys"]
+    assert len(journeys) == 2
+
+    # Different payloads must retain different journey identities.
+    assert len({journey["id"] for journey in journeys}) == 2
+
+    # Both requests must remain represented in the ping summary.
+    assert len(result["pings"]) == 2
+    assert {ping["request"] for ping in result["pings"]} == {
+        journey["id"] for journey in journeys
+    }
+
+
 SAVED = PROJECT / "data/sessions/phase2"
 
 
@@ -450,9 +502,6 @@ class SavedCaptureJourneyTests(unittest.TestCase):
     def test_all_sightings_explained(self):
         self.assertEqual(self.result["unexplained_observations"], [])
 
-
-if __name__ == "__main__":
-    unittest.main()
 
 
 def explained(code, behavior=None, srv6=None, link_in=None, before=None, after=None):
@@ -597,3 +646,7 @@ class EndXForwardingCheckTests(unittest.TestCase):
 
     def test_end_x_oif_takes_precedence_over_dev(self):
         self.assertEqual(self.visit("eth3", {"oif": "eth3"})["odp"], "consistent")
+
+
+if __name__ == "__main__":
+    unittest.main()

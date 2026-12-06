@@ -3,6 +3,11 @@
 # the two broad excepts record the error and still run cleanup.
 extend-ignore = ["TRY004", "BLE001"]
 
+[tool.pytest.ini_options]
+# Tests import "lab.src...", so the project folder must be on sys.path
+# even when pytest is started from the repository root.
+pythonpath = ["."]
+
 [tool.pyright]
 venvPath = "."
 venv = ".venv"

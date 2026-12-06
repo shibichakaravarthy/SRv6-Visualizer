@@ -70,6 +70,35 @@ JSON_COMMANDS = {
     "frr_isis_database": ["vtysh", "-c", "show isis database json"],
 }
 
+# Whether each declared node runs FRR. On False nodes the vtysh commands (the frr_* JSON
+# commands and frr_running_config) are skipped instead of being reported as failures.
+# Live collection refuses to start if a declared node is missing here.
+FRR_REQUIRED_BY_NODE = {
+    "edge1": True,
+    "edge4": True,
+    "R1": True,
+    "R2": True,
+    "R3": True,
+    "R4": True,
+    "R5": True,
+    "R6": True,
+    "R7": True,
+    "R8": True,
+    "R9": True,
+    "firewall": True,
+    "ids1": True,
+    "ce1": True,
+    "ce2": True,
+    "client1": False,
+    "client2": False,
+    "client3": False,
+    "webserver": False,
+    "backup-server": False,
+    "cloudserver": False,
+    "sw1": False,
+    "sw2": False,
+}
+
 # How many router containers are queried at the same time. Each node's commands still
 # run one after another; nodes are independent, so their order does not matter.
 MAX_PARALLEL_NODES = 8
@@ -444,12 +473,25 @@ def map_node(node, lab_name, containers):
         "container_id": containers[matches[0]].get("id"),
     }
 
+def skipped_frr(container, command):
+    """Result for an FRR command that is not run because the node has no FRR."""
+    return {
+        "status": "skipped",
+        "reason": "FRR not required on this node",
+        "command": ["docker", "exec", container] + command,
+    }
+
+
 # Run all read-only commands inside one router container and collect their results.
-def collect_router(container):
-    
+# With frr_required=False the vtysh (FRR) commands are recorded as skipped, not run.
+def collect_router(container, frr_required=True):
+
     results = {}
 
     for key, command in JSON_COMMANDS.items():
+        if not frr_required and command[0] == "vtysh":
+            results[key] = skipped_frr(container, command)
+            continue
         response = run_command(["docker", "exec", container] + command)
         if response["status"] == "ok":
             try:
@@ -469,15 +511,34 @@ def collect_router(container):
             del response["stdout"]
         results[key] = response
 
-    results["frr_running_config"] = run_command(
-        ["docker", "exec", container, "vtysh", "-c", "show running-config"]
-    )
+    running_config = ["vtysh", "-c", "show running-config"]
+    if frr_required:
+        results["frr_running_config"] = run_command(
+            ["docker", "exec", container] + running_config
+        )
+    else:
+        results["frr_running_config"] = skipped_frr(container, running_config)
     return {"container": container, "collected_at": utc_now(), "results": results}
 
 
 # ---------------------------------------------------------------------------
 # PART 5: put everything together
 # ---------------------------------------------------------------------------
+
+# Check that the FRR policy gives a True/False answer for every declared node.
+def validate_frr_policy(policy, node_ids):
+    missing = [node for node in node_ids if node not in policy]
+    if missing:
+        raise ValueError(
+            "FRR_REQUIRED_BY_NODE has no entry for: " + ", ".join(missing)
+        )
+    not_bool = [node for node in node_ids if not isinstance(policy[node], bool)]
+    if not_bool:
+        raise ValueError(
+            "FRR_REQUIRED_BY_NODE values must be True or False for: "
+            + ", ".join(not_bool)
+        )
+
 
 # Run Phase 1: read the topology, scan files, query Docker and routers, and save all artifacts.
 def run_phase1(
@@ -487,11 +548,21 @@ def run_phase1(
     output_folder,
     offline,
     workers=MAX_PARALLEL_NODES,
+    frr_required_by_node=None,
 ):
     repo_root = str(topology_path.resolve().parent.parent.parent)
+    if frr_required_by_node is None:
+        frr_required_by_node = FRR_REQUIRED_BY_NODE
 
     topology_data = read_topology(topology_path)
     inventory = scan_files([configs_folder, deployment_folder], repo_root)
+
+    # Offline mode runs no router commands, so the policy is only needed live.
+    # Checked before Docker is queried, so a bad policy fails fast.
+    if not offline:
+        validate_frr_policy(
+            frr_required_by_node, [node["id"] for node in topology_data["nodes"]]
+        )
 
     if offline:
         containers = {}
@@ -510,14 +581,17 @@ def run_phase1(
 
     # Query matched containers in parallel (bounded). Results are written back into the
     # dictionary built above, so the saved file keeps the topology's node order.
-    matched_nodes = [
-        entry
-        for entry in network_state["nodes"].values()
+    to_collect = [
+        (logical_id, entry)
+        for logical_id, entry in network_state["nodes"].items()
         if entry["mapping"]["status"] == "matched"
     ]
+    matched_nodes = [entry for _, entry in to_collect]
     with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
         states = pool.map(
-            collect_router, [e["mapping"]["container"] for e in matched_nodes]
+            collect_router,
+            [entry["mapping"]["container"] for _, entry in to_collect],
+            [frr_required_by_node[logical_id] for logical_id, _ in to_collect],
         )
         for entry, installed in zip(matched_nodes, states, strict=True):
             entry["installed_state"] = installed

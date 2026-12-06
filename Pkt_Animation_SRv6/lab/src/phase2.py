@@ -338,20 +338,15 @@ def stop_sidecars(names: list[str], runner: Callable = call) -> list[dict]:
     return outcomes
 
 
-# Identify the PIDs of other Phase 2 processes running on this host by inspecting the /proc filesystem, returning a set of PIDs.
+# List every PID visible in /proc, returning a set of PIDs.
 def live_capture_pids() -> set[int]:
-    """PIDs of other Phase 2 processes running on this host (Linux /proc)."""
-    pids = set()
-    for entry in Path("/proc").iterdir():
-        if not entry.name.isdigit() or int(entry.name) == os.getpid():
-            continue
-        try:
-            cmdline = (entry / "cmdline").read_bytes().split(b"\0")
-        except OSError:
-            continue
-        if any(part.endswith(b"phase2.py") for part in cmdline):
-            pids.add(int(entry.name))
-    return pids
+    """PIDs of all processes visible on this host (Linux /proc).
+
+    Any live PID protects the helpers it owns, whatever the process's command line:
+    command lines can be unreadable or misleading, and keeping a helper whose
+    owner is alive is always safe. Raises OSError if /proc cannot be listed.
+    """
+    return {int(entry.name) for entry in Path("/proc").iterdir() if entry.name.isdigit()}
 
 
 # Remove capture helpers left behind by a Phase 2 run that no longer exists, returning a list of dictionaries with removal results and metadata.
@@ -360,9 +355,11 @@ def cleanup_orphans(
 ) -> list[dict]:
     """Remove capture helpers left behind by a Phase 2 run that no longer exists.
 
-    Only containers named srv6cap-* are considered. A labelled helper is kept while
-    its owner PID is still a running Phase 2 process. An unlabelled helper (created
-    before labels existed) is removed only when no other Phase 2 process is running.
+    A helper is removed only when all of these hold: its name starts with srv6cap-,
+    it carries the capture label (value 1), its owner label is a positive PID, that
+    PID is not this process, and that PID is not alive. Anything unlabelled,
+    malformed or with an unknown owner is kept. If the live PIDs cannot be read,
+    nothing is removed.
     """
     listing = runner(
         [
@@ -371,22 +368,35 @@ def cleanup_orphans(
             "-a",
             "--filter",
             f"name={SIDECAR_PREFIX}",
+            "--filter",
+            f"label={CAPTURE_LABEL}=1",
             "--format",
-            '{{.Names}}\t{{.Label "' + OWNER_LABEL + '"}}',
+            '{{.Names}}\t{{.Label "'
+            + OWNER_LABEL
+            + '"}}\t{{.Label "'
+            + CAPTURE_LABEL
+            + '"}}',
         ]
     )
     if not listing["ok"]:
         return [{"error": "Cannot list capture helpers: " + listing["stderr"]}]
-    active = live_pids()
+    try:
+        active = live_pids()
+    except OSError as error:
+        return [{"error": f"Cannot inspect capture owners: {error}"}]
     removed = []
     for line in listing["stdout"].splitlines():
-        name, _, owner = line.partition("\t")
-        if not name.startswith(SIDECAR_PREFIX):
-            continue
-        if owner.isdigit() and int(owner) in active:
-            continue  # an active capture session still owns it
-        if not owner.isdigit() and active:
-            continue  # unlabelled: owner unknown while another capture runs
+        fields = line.split("\t")
+        if len(fields) != 3:
+            continue  # malformed listing line
+        name, owner, capture = fields
+        if not name.startswith(SIDECAR_PREFIX) or capture != "1":
+            continue  # not one of our capture helpers
+        if not owner.isdigit() or int(owner) <= 0:
+            continue  # owner unknown: never guess
+        pid = int(owner)
+        if pid == os.getpid() or pid in active:
+            continue  # its owner (possibly this process) is still running
         result = runner(["docker", "rm", "-f", name], timeout=15)
         removed.append(
             {"sidecar": name, "owner_pid": owner or None, "removed": result["ok"]}

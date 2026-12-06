@@ -1279,23 +1279,34 @@ def build_journeys(observations, topology, state, report3, phase3=None):
     events = build_wire_events(
         observations, topology, macs, {n for n, r in roles.items() if r == "bridge"}
     )
+    # key = (kind, icmp_id, sequence, payload, src, dst). The trailing str() fields
+    # only break ties, so packets that reuse an ICMP identity sort the same every run.
     keys = sorted(
-        {e["key"] for e in events}, key=lambda k: (k[2], k[1], k[0] != "echo_request")
+        {e["key"] for e in events},
+        key=lambda k: (
+            k[2], k[1], k[0] != "echo_request", str(k[3]), str(k[4]), str(k[5])
+        ),
     )
     journeys = []
+    seen_ids = {}
     for key in keys:
         journey = build_journey(key, events, owners, roles, state, sids)
         if journey:
-            journey["id"] = (
+            base = (
                 f"{journey['direction']}-{journey['packet']['icmp_id']}-{journey['packet']['sequence']}"
             )
+            # A reused ICMP id/sequence with another payload is a different packet:
+            # suffix its id instead of letting it overwrite the first journey's id.
+            seen_ids[base] = seen_ids.get(base, 0) + 1
+            journey["id"] = base if seen_ids[base] == 1 else f"{base}-{seen_ids[base]}"
             journeys.append(journey)
-    # Pair each request with the reply carrying the same identifier and sequence.
+    # Pair each request with the reply carrying the same identifier, sequence and
+    # payload: a reply only counts if it echoes the request's data (RFC 4443 4.2).
     pings = {}
     for j in journeys:
         p = j["packet"]
         entry = pings.setdefault(
-            (p["icmp_id"], p["sequence"]),
+            (p["icmp_id"], p["sequence"], p["payload_sha256"]),
             {
                 "icmp_id": p["icmp_id"],
                 "sequence": p["sequence"],
@@ -1312,6 +1323,7 @@ def build_journeys(observations, topology, state, report3, phase3=None):
             and rep
             and req["packet"]["src"] == rep["packet"]["dst"]
             and req["packet"]["dst"] == rep["packet"]["src"]
+            and req["packet"]["payload_sha256"] == rep["packet"]["payload_sha256"]
         ):
             entry["status"] = "replied"
             # The reply was sent by the destination itself: it really received the request.
@@ -1329,7 +1341,7 @@ def build_journeys(observations, topology, state, report3, phase3=None):
         known = {e["sequence"] for e in pings.values()}
         for seq in range(1, count + 1):
             if seq not in known:
-                pings[(None, seq)] = {
+                pings[(None, seq, None)] = {
                     "icmp_id": None,
                     "sequence": seq,
                     "request": None,
