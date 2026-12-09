@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from copy import deepcopy
 from pathlib import Path
+from typing import ClassVar
 
 from lab.src.phase4 import (
     build_journeys,
@@ -590,7 +591,11 @@ class ExplanationTests(unittest.TestCase):
 class EndXForwardingCheckTests(unittest.TestCase):
     """End.X forwards to its nh6 adjacency, not along the FIB route to the next SID."""
 
-    SEGMENTS = ["fcbb:2000:9::", "fcbb:2000:7::", "fcbb:2000:1::"]  # SRH order
+    SEGMENTS: ClassVar[list[str]] = [  # SRH order
+        "fcbb:2000:9::",
+        "fcbb:2000:7::",
+        "fcbb:2000:1::",
+    ]
 
     def visit(self, out_if, encap_extra=None):
         from lab.src.phase4 import classify_visit
