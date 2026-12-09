@@ -155,8 +155,3 @@ GitHub Actions runs the same checks (`.github/workflows/ci.yml`).
   been validated against the formal definitions of the five-level methodology.
 
 See [AUDIT.md](AUDIT.md) for the engineering audit, test results and open items.
-
-## Licence
-
-No licence has been chosen yet. Third-party notes: Scapy is GPL-2.0-only, and the web
-dependencies are MIT/ISC/BSD-3.
